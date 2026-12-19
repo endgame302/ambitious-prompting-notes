@@ -15,7 +15,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--pt) + 72px);scroll-padding-bottom:var(--pb)}
 html{overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs,17px)/1.65 Geist,system-ui,sans-serif;overflow-x:clip;overflow-wrap:anywhere;padding:var(--pt) calc(var(--pr) + var(--tocwr,0px)) var(--pb) calc(var(--pl) + var(--tocwl,0px));transition:padding .2s}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs,17px)/1.65 Geist,system-ui,sans-serif;overflow-x:clip;overflow-wrap:anywhere;padding:var(--pt) var(--pr) var(--pb) calc(var(--pl) + var(--tocwl,0px));transition:padding .2s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 h1,h2,h3{line-height:1.1;margin:0 0 .5em;font-weight:700;letter-spacing:-.01em}
 h1{font-size:clamp(30px,4.4vw,50px);font-weight:800;max-width:22ch;line-height:1.05}
@@ -68,17 +68,23 @@ button,select,input{font:inherit;color:inherit}
 #tocrs::before{content:"";position:absolute;top:calc(50% - 22px);left:2px;width:6px;height:44px;border-radius:4px;background:var(--line)}
 #tocrs:hover::before,#tocrs.act::before{background:var(--acc)}
 @media(hover:none){#tocrs{width:22px;right:-11px}}
-/* timeline rail: shown when the sidebar is hidden; hover it to peek at the contents */
-#rail{position:fixed;z-index:35;left:var(--pl);top:calc(var(--pt) + 62px);bottom:calc(var(--pb) + 12px);width:18px;display:none;cursor:pointer}
-.rail-on #rail{display:block}
-#rail::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;border-radius:2px;background:var(--line)}
-#rail .vw{position:absolute;left:5px;width:8px;border-radius:4px;background:color-mix(in srgb,var(--acc) 35%,transparent);min-height:6px}
-#rail .tk{position:absolute;left:4px;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--bg);border:2px solid var(--mute);padding:0}
-#rail .tk.ref{border-radius:2px;border-color:var(--line)}
-#rail .tk.read{background:var(--mute)}
-#rail .tk.on{border-color:var(--acc);background:var(--acc);transform:scale(1.25)}
-#rail .tk.live{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 40%,transparent)}
-#rail:hover::before{background:var(--mute)}
+/* Timelines map the same article on either edge. Contents always opens on the left. */
+.rail{position:fixed;z-index:35;top:calc(var(--pt) + 74px);bottom:calc(var(--pb) + 12px);width:16px;display:none;cursor:pointer;opacity:.45;transition:opacity .15s}
+.rail[data-edge=left]{left:var(--pl)}
+.rail[data-edge=right]{right:var(--pr)}
+.rail-on .rail{display:block}
+.toc-pin .rail,.toc-peek .rail{opacity:0}
+.toc-peek .rail[data-edge=left]{z-index:85}
+.rail-on .rail:hover{opacity:1}
+.rail::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;border-radius:2px;background:var(--line)}
+.rail .vw{position:absolute;left:4px;width:8px;border-radius:4px;background:color-mix(in srgb,var(--acc) 35%,transparent);min-height:6px}
+.rail .tk{position:absolute;left:3px;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--bg);border:2px solid var(--mute);padding:0;cursor:pointer}
+.rail .tk.ref{border-radius:2px;border-color:var(--line)}
+.rail .tk.read{background:var(--mute)}
+.rail .tk.on,.rail .tk:hover{border-color:var(--acc);background:var(--acc)}
+.rail .tk.live{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 40%,transparent)}
+.rail .tk:hover::after{content:attr(data-label);position:absolute;top:50%;transform:translateY(-50%);left:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);font:500 13px Geist,sans-serif;white-space:nowrap;pointer-events:none;padding:5px 9px;border-radius:7px}
+.rail[data-edge=right] .tk:hover::after{left:auto;right:16px}
 .peekoff{display:none}
 .toc-peek .peekoff{display:inline-flex}
 .toc-peek #tocx{display:none}
@@ -88,13 +94,8 @@ button,select,input{font:inherit;color:inherit}
 #viewm .row:hover{background:var(--card)}
 #viewm .row span small{display:block;color:var(--mute);font-size:12.5px}
 #viewm .grp{background:var(--card);flex-wrap:nowrap;flex:none}
-.rail-on:not(.toc-r) #totop{left:calc(var(--pl) + 30px)}
-/* contents on the right (the default): sidebar, hover panel and timeline all move together */
-.toc-r #toc{left:auto;right:var(--pr);border-right:0;border-left:1px solid var(--line)}
-.toc-r #tocrs{right:auto;left:-5px}
-.toc-r #rail{left:auto;right:var(--pr)}
-.toc-r.toc-peek #toc{box-shadow:-12px 0 50px #000b;animation-name:peekinr}
-@keyframes peekinr{from{transform:translateX(12px);opacity:0}}
+.rail-on:not(.toc-pin) #totop{left:calc(var(--pl) + 26px)}
+#sidegrp button[aria-pressed=true]{color:var(--on-button);background:var(--button)}
 .sw{position:relative;width:44px;height:26px;border-radius:13px;border:1px solid var(--line);background:var(--card);flex:none;cursor:pointer}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--mute);transition:left .15s,background .15s}
 .sw[aria-checked=true]{background:var(--acc);border-color:var(--acc)}
@@ -427,16 +428,19 @@ footer.end{color:var(--mute);font-size:15px}
 
   <nav id="toclist" aria-label="Sections"></nav>
   <div class="toc-p"><span id="tocpct">0% read</span></div>
-  <div class="toc-f"><button class="btn sm" id="tocpin" title="Toggle sidebar" type="button">Hide</button><button class="btn sm" id="tocside" type="button" title="Move the contents to the other side (S)">⇄ Left</button><button class="btn sm peekoff" id="peekoff" type="button" title="Stop showing the contents on hover. Turn it back on with H or the View menu.">Turn off hover</button><button class="btn sm" type="button" data-keys title="Keyboard shortcuts" aria-label="Keyboard shortcuts">Keys</button></div>
+  <div class="toc-f"><button class="btn sm" id="tocpin" title="Toggle sidebar" type="button">Hide</button><button class="btn sm peekoff" id="peekoff" type="button" title="Stop showing the contents on hover. Turn it back on with H or the View menu.">Turn off hover</button><button class="btn sm" type="button" data-keys title="Keyboard shortcuts" aria-label="Keyboard shortcuts">Keys</button></div>
   <div id="tocrs" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the contents. Drag, or use the arrow keys; double-click resets." title="Drag to resize"></div>
 </aside>
 <div id="tocbg" hidden></div>
-<div id="rail" aria-hidden="true"></div>
+<div class="rail" data-edge="left" aria-hidden="true"></div>
+<div class="rail" data-edge="right" aria-hidden="true"></div>
 <div id="viewm" role="group" aria-label="View settings" hidden>
   <div class="row"><span>Contents sidebar<small>Pinned beside the notes <kbd>T</kbd></small></span><button type="button" class="sw" role="switch" id="swpin" aria-label="Contents sidebar"></button></div>
-  <div class="row"><span>Contents on hover<small>A timeline at the left edge; hover it to peek <kbd>H</kbd></small></span><button type="button" class="sw" role="switch" id="swpeek" aria-label="Contents on hover"></button></div>
+  <div class="row"><span>Hover timeline <kbd>H</kbd><small>Hover to show Contents on the left.</small></span><button type="button" class="sw" role="switch" id="swpeek" aria-label="Hover timeline"></button></div>
   <div class="row"><span>Text size</span><div class="grp"><button type="button" id="fsdn" aria-label="Smaller text">A−</button><button type="button" id="fsr" aria-label="Default text size">A</button><button type="button" id="fsup" aria-label="Larger text">A+</button></div></div>
-  <div class="row"><span>Contents side<small>Sidebar, hover panel and timeline <kbd>S</kbd></small></span><div class="grp" id="sidegrp"><button type="button" data-side="left" aria-pressed="false">Left</button><button type="button" data-side="right" aria-pressed="true">Right</button></div></div>
+  <div class="row"><span>Timeline <kbd>S</kbd></span><div class="grp" id="sidegrp" role="group" aria-label="Timeline edges">
+    <button type="button" data-side="left">Left</button><button type="button" data-side="right">Right</button><button type="button" data-side="both">Both</button>
+  </div></div>
   <div class="row"><span>Sidebar width<small>Or drag the sidebar’s edge</small></span><div class="grp"><button type="button" data-tocw="240">S</button><button type="button" data-tocw="300">M</button><button type="button" data-tocw="400">L</button></div></div>
   <div class="row"><span>Chapter descriptions</span><button class="sw" id="showDesc" type="button" role="switch" aria-label="Chapter descriptions"></button></div>
   <div class="row"><span>Keyboard shortcuts</span><button type="button" class="btn sm" data-keys>Show</button></div>
@@ -450,8 +454,8 @@ footer.end{color:var(--mute);font-size:15px}
     <tr><td><kbd>C</kbd></td><td>Captions on the video</td></tr>
     <tr><td><kbd>F</kbd></td><td>Full screen video</td></tr>
     <tr><td><kbd>T</kbd></td><td>Pin or hide the contents sidebar</td></tr>
-    <tr><td><kbd>H</kbd></td><td>Contents on hover (the timeline at the left edge) on or off</td></tr>
-    <tr><td><kbd>S</kbd></td><td>Move the contents and timeline to the other side</td></tr>
+    <tr><td><kbd>H</kbd></td><td>Turn the hover timeline on or off</td></tr>
+    <tr><td><kbd>S</kbd></td><td>Cycle timeline edges (left, right, both)</td></tr>
     <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>Narrower or wider sidebar</td></tr>
     <tr><td><kbd>N</kbd> / <kbd>P</kbd></td><td>Next or previous section</td></tr>
     <tr><td><kbd>G</kbd></td><td>Go to the video</td></tr>
@@ -1255,7 +1259,10 @@ const onScroll=()=>{const doc=document.documentElement,max=doc.scrollHeight-inne
 let sTick=false;addEventListener('scroll',()=>{if(!sTick){sTick=true;requestAnimationFrame(()=>{sTick=false;onScroll()})}},{passive:true});
 /* sidebar: pinned beside the notes when there is room, a drawer otherwise, and a hover timeline when hidden */
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
-let tocPref=LS('apn-toc')!=='off',peekPref=LS('apn-peek')!=='off',tocW=+LS('apn-tocw')||274,tocSide=LS('apn-tocside')==='right'?'right':'left';
+let tocPref=LS('apn-toc')!=='off',peekPref=LS('apn-peek')!=='off',tocW=+LS('apn-tocw')||274;
+const rails=$$('.rail'),edges=['left','right','both'];
+let timelineEdge=LS('apn-timeline-edge');
+if(!edges.includes(timelineEdge))timelineEdge='both';
 const canHover=matchMedia('(hover:hover) and (pointer:fine)');
 const tocPinned=()=>root.classList.contains('toc-pin');
 const avail=()=>innerWidth-padNow.l-padNow.r;
@@ -1273,20 +1280,31 @@ const layoutToc=()=>{
   const restore=readingAnchor();
   tocW=Math.round(clamp(tocW,220,Math.min(520,innerWidth-80)));root.style.setProperty('--tocpw',tocW+'px');
   const pin=tocPref&&roomFor(tocW);
-  root.classList.toggle('toc-pin',pin);root.classList.toggle('toc-r',tocSide==='right');
-  root.style.setProperty('--tocwl',pin&&tocSide==='left'?tocW+'px':'0px');root.style.setProperty('--tocwr',pin&&tocSide==='right'?tocW+'px':'0px');
-  $('#tocside').textContent='⇄ '+(tocSide==='right'?'Left':'Right');$('#tocside').setAttribute('aria-label','Move the contents to the '+(tocSide==='right'?'left':'right'));
-  $$('#sidegrp button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.side===tocSide)));
-  if(pin){closeToc();closePeek(true)}
-  root.classList.toggle('rail-on',!pin&&peekPref&&canHover.matches&&mode!=='cinema'&&avail()>=700);
+  root.classList.toggle('toc-pin',pin);
+  root.style.setProperty('--tocwl',pin?tocW+'px':'0px');
+  if(pin)closeToc();
+  const enabled=peekPref&&canHover.matches&&mode!=='cinema'&&avail()>=700;
+  if(pin||!enabled)closePeek(true);
+  root.classList.toggle('rail-on',enabled);
+  rails.forEach(rail=>rail.hidden=timelineEdge!=='both'&&rail.dataset.edge!==timelineEdge);
+  $$('#sidegrp button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.side===timelineEdge)));
   $('#tocpin').textContent=pin?'Hide':'Pin sidebar';$('#tocpin').hidden=!pin&&!roomFor(tocW);
   $('#swpin').setAttribute('aria-checked',String(tocPref));$('#swpeek').setAttribute('aria-checked',String(peekPref));
   $('#tocbtn').setAttribute('aria-expanded',String(pin||root.classList.contains('toc-open')));
   restore?.();onScroll();buildRail()};
-const setSide=s=>{tocSide=s;LS('apn-tocside',s);layoutToc()};
-$('#tocside').addEventListener('click',()=>setSide(tocSide==='right'?'left':'right'));
+const setTimelineEdge=edge=>{
+  closePeek(true);
+  timelineEdge=edge;
+  LS('apn-timeline-edge',edge);
+  layoutToc();
+};
 const setPin=v=>{tocPref=v;LS('apn-toc',v?'on':'off');if(v&&!roomFor(tocW))toast('There isn’t room to pin the sidebar at this window size. It opens from the Contents button instead.');layoutToc()};
-const setPeek=v=>{peekPref=v;LS('apn-peek',v?'on':'off');if(!v){closePeek(true);toast('Contents on hover is off. Turn it back on with <kbd>H</kbd> or the View menu.')}else if(!tocPinned())toast('Contents on hover is on: point at the timeline on the left edge.');layoutToc()};
+const setPeek=v=>{
+  peekPref=v;
+  LS('apn-peek',v?'on':'off');
+  layoutToc();
+  toast(v?'Hover timeline enabled.':'Hover timeline off. Press <kbd>H</kbd> to turn it back on.');
+};
 const openToc=()=>{closePeek(true);root.classList.add('toc-open');$('#tocbg').hidden=false;$('#tocbtn').setAttribute('aria-expanded','true');($('#toclist .ti.on')||$('#toclist .ti')).focus({preventScroll:true});$('#toclist .ti.on')?.scrollIntoView({block:'center'})};
 const closeToc=()=>{if(!root.classList.contains('toc-open'))return;root.classList.remove('toc-open');$('#tocbg').hidden=true;$('#tocbtn').focus({preventScroll:true});$('#tocbtn').setAttribute('aria-expanded','false')};
 /* the Contents button: hides a pinned sidebar, pins it again when there is room, or opens the drawer */
@@ -1299,29 +1317,72 @@ $('#toclist').addEventListener('click',e=>{if(e.target.closest('.tm'))return;if(
 let peekT=null;
 const openPeek=()=>{clearTimeout(peekT);if(document.body.classList.contains('dragging')||tocPinned()||root.classList.contains('toc-open')||!root.classList.contains('rail-on'))return;
   if(!root.classList.contains('toc-peek')){root.classList.add('toc-peek');$('#toclist .ti.on')?.scrollIntoView({block:'center'})}};
-const closePeek=now=>{clearTimeout(peekT);if(now)root.classList.remove('toc-peek');else peekT=setTimeout(()=>root.classList.remove('toc-peek'),350)};
-const rail=$('#rail');
-rail.addEventListener('pointerenter',()=>{clearTimeout(peekT);peekT=setTimeout(openPeek,120)});
-rail.addEventListener('pointerleave',()=>{if(root.classList.contains('toc-peek'))closePeek();else clearTimeout(peekT)});
+const closePeek=(now=false,delay=350)=>{
+  clearTimeout(peekT);
+  if(now)root.classList.remove('toc-peek');
+  else peekT=setTimeout(()=>root.classList.remove('toc-peek'),delay);
+};
+rails.forEach(rail=>{
+  rail.addEventListener('pointerenter',()=>{
+    clearTimeout(peekT);
+    if(!tocPinned())peekT=setTimeout(openPeek,120);
+  });
+  rail.addEventListener('pointerleave',e=>{
+    clearTimeout(peekT);
+    if(!root.classList.contains('toc-peek')||$('#toc').contains(e.relatedTarget))return;
+    // Give readers time to cross the page from the right timeline to the left panel.
+    closePeek(false,rail.dataset.edge==='right'?1600:350);
+  });
+  rail.addEventListener('click',e=>{
+    closePeek(true);
+    const tk=e.target.closest('.tk');
+    if(tk){document.getElementById(tk.dataset.id).scrollIntoView({behavior:smooth});return}
+    const r=rail.getBoundingClientRect();
+    scrollTo({top:(e.clientY-r.top)/r.height*document.documentElement.scrollHeight-innerHeight/3,behavior:smooth});
+  });
+});
 $('#toc').addEventListener('pointerenter',()=>clearTimeout(peekT));
-$('#toc').addEventListener('pointerleave',()=>{if(root.classList.contains('toc-peek')&&!document.body.classList.contains('dragging'))closePeek()});
-rail.addEventListener('click',e=>{const tk=e.target.closest('.tk');if(tk){document.getElementById(tk.dataset.id).scrollIntoView({behavior:smooth});return}
-  const r=rail.getBoundingClientRect();scrollTo({top:(e.clientY-r.top)/r.height*(document.documentElement.scrollHeight)-innerHeight/3,behavior:smooth})});
-/* the rail is a map of the whole page: one mark per section at its place, plus the part you are looking at */
-const buildRail=()=>{if(!root.classList.contains('rail-on'))return;const H=document.documentElement.scrollHeight;
-  rail.innerHTML='<div class="vw"></div>'+allS.filter(Boolean).map(s=>{const st=storyS.includes(s),nm=st?SHORT[s.id]:s.id==='watch'?'The video':(refS.find(r=>r[0]===s.id)||[,s.id])[1];
-    return `<button type="button" class="tk${st?'':' ref'}" data-id="${s.id}" style="top:${(s.getBoundingClientRect().top+scrollY)/H*100}%" title="${esc(nm)}" tabindex="-1"></button>`}).join('');railMark()};
-const railMark=()=>{if(!root.classList.contains('rail-on'))return;const H=document.documentElement.scrollHeight,vw=rail.querySelector('.vw');
-  if(vw){vw.style.top=scrollY/H*100+'%';vw.style.height=innerHeight/H*100+'%'}
-  rail.querySelectorAll('.tk').forEach(k=>{k.classList.toggle('on',k.dataset.id===curSec);k.classList.toggle('read',readSet.has(k.dataset.id));k.classList.toggle('live',!!$('#toclist .ti.live[data-id="'+k.dataset.id+'"]'))})};
+$('#toc').addEventListener('pointerleave',()=>{
+  if(root.classList.contains('toc-peek')&&!document.body.classList.contains('dragging'))closePeek();
+});
+document.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('#toc,.rail'))closePeek(true);
+});
+const buildRail=()=>{
+  if(!root.classList.contains('rail-on'))return;
+  const height=document.documentElement.scrollHeight;
+  const marks=allS.filter(Boolean).map(s=>{
+    const chapter=storyS.includes(s);
+    const label=chapter?fmt(+s.dataset.ch)+' · '+SHORT[s.id]:s.id==='watch'?'Overview':(refS.find(r=>r[0]===s.id)||[,s.id])[1];
+    const top=(s.getBoundingClientRect().top+scrollY)/height*100;
+    return `<button type="button" class="tk${chapter?'':' ref'}" data-id="${s.id}" style="top:${top}%" data-label="${esc(label)}" tabindex="-1"></button>`;
+  }).join('');
+  rails.forEach(rail=>rail.innerHTML='<div class="vw"></div>'+marks);
+  railMark();
+};
+const railMark=()=>{
+  if(!root.classList.contains('rail-on'))return;
+  const height=document.documentElement.scrollHeight;
+  const live=$('#toclist .ti.live')?.dataset.id;
+  rails.forEach(rail=>{
+    const vw=rail.querySelector('.vw');
+    if(!vw||rail.hidden)return;
+    vw.style.top=scrollY/height*100+'%';
+    vw.style.height=innerHeight/height*100+'%';
+    rail.querySelectorAll('.tk').forEach(k=>{
+      k.classList.toggle('on',k.dataset.id===curSec);
+      k.classList.toggle('read',readSet.has(k.dataset.id));
+      k.classList.toggle('live',k.dataset.id===live);
+    });
+  });
+};
 let rbT;new ResizeObserver(()=>{clearTimeout(rbT);rbT=setTimeout(buildRail,200)}).observe(document.body);
-addEventListener('scroll',railMark,{passive:true});
 /* resize the sidebar by dragging its edge */
 const tocrs=$('#tocrs');
 tocrs.addEventListener('pointerdown',e=>{if(e.button!==0)return;const tr=$('#toc').getBoundingClientRect();tocrs.classList.add('act');
-  drag(e,ev=>{tocW=tocSide==='right'?tr.right-ev.clientX:ev.clientX-tr.left;layoutToc()},()=>{tocrs.classList.remove('act');LS('apn-tocw',tocW);if(!$('#toc').matches(':hover'))closePeek()})});
+  drag(e,ev=>{tocW=ev.clientX-tr.left;layoutToc()},()=>{tocrs.classList.remove('act');LS('apn-tocw',tocW);if(!$('#toc').matches(':hover'))closePeek()})});
 tocrs.addEventListener('dblclick',()=>{tocW=300;LS('apn-tocw',300);layoutToc()});
-tocrs.addEventListener('keydown',e=>{const d=({ArrowLeft:-20,ArrowRight:20}[e.key]||0)*(tocSide==='right'?-1:1)||undefined;if(!d)return;e.preventDefault();tocW+=d;LS('apn-tocw',tocW);layoutToc()});
+tocrs.addEventListener('keydown',e=>{const d=({ArrowLeft:-20,ArrowRight:20})[e.key];if(!d)return;e.preventDefault();tocW+=d;LS('apn-tocw',tocW);layoutToc()});
 const setTocW=w=>{tocW=w;LS('apn-tocw',tocW);layoutToc();if(!tocPinned()&&!root.classList.contains('toc-open'))toast('Sidebar width set. It shows when the sidebar is pinned, peeked or opened.')};
 /* view menu */
 const viewm=$('#viewm'),vbtn=$('#viewbtn');
@@ -1339,7 +1400,7 @@ showDesc.onclick=()=>toggleDesc(!root.classList.contains('descriptions'));
 toggleDesc(LS('apn-descriptions')==='on');
 $('#swpin').addEventListener('click',()=>setPin(!tocPref));
 $('#swpeek').addEventListener('click',()=>setPeek(!peekPref));
-viewm.addEventListener('click',e=>{const b=e.target.closest('[data-tocw]');if(b)setTocW(+b.dataset.tocw);const sd=e.target.closest('[data-side]');if(sd)setSide(sd.dataset.side)});
+viewm.addEventListener('click',e=>{const b=e.target.closest('[data-tocw]');if(b)setTocW(+b.dataset.tocw);const sd=e.target.closest('[data-side]');if(sd)setTimelineEdge(sd.dataset.side)});
 canHover.addEventListener?.('change',layoutToc);
 addEventListener('resize',layoutToc);window.__lt=layoutToc;
 /* previous / next at the end of each story part, and a link icon on every heading */
@@ -1406,7 +1467,7 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.m
   const k=e.key.toLowerCase();
   if(k==='k')P.yt?P.toggle():go(0);else if(k==='j')P.seek(P.time()-10,P.playing());else if(k==='l')P.seek(P.time()+10,P.playing());
   else if(k==='c'){S.cc=!S.cc;save();ccSync()}else if(k==='f'&&P.yt)fullscreen()
-  else if(k==='t')toggleToc();else if(k==='h')setPeek(!peekPref);else if(k==='s')setSide(tocSide==='right'?'left':'right');else if(e.key==='['||e.key===']'){tocW+=e.key===']'?20:-20;LS('apn-tocw',tocW);layoutToc()}else if(k==='g')(P.yt?slot:$('#watch')).scrollIntoView({behavior:smooth});
+  else if(k==='t')toggleToc();else if(k==='h')setPeek(!peekPref);else if(k==='s')setTimelineEdge(edges[(edges.indexOf(timelineEdge)+1)%edges.length]);else if(e.key==='['||e.key===']'){tocW+=e.key===']'?20:-20;LS('apn-tocw',tocW);layoutToc()}else if(k==='g')(P.yt?slot:$('#watch')).scrollIntoView({behavior:smooth});
   else if(k==='n'||k==='p'){const L=allS.filter(Boolean),i=L.findIndex(s=>s.id===curSec),nx=L[Math.max(0,Math.min(L.length-1,i+(k==='n'?1:-1)))];nx.scrollIntoView({behavior:smooth})}});
 
 /* lightbox */
