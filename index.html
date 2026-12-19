@@ -435,6 +435,7 @@ footer.end{color:var(--mute);font-size:15px}
 <div class="rail" data-edge="left" aria-hidden="true"></div>
 <div class="rail" data-edge="right" aria-hidden="true"></div>
 <div id="viewm" role="group" aria-label="View settings" hidden>
+  <div id="article-visuals"></div>
   <div class="row"><span>Contents sidebar<small>Pinned beside the notes <kbd>T</kbd></small></span><button type="button" class="sw" role="switch" id="swpin" aria-label="Contents sidebar"></button></div>
   <div class="row"><span>Hover timeline <kbd>H</kbd><small>Hover to show Contents on the left.</small></span><button type="button" class="sw" role="switch" id="swpeek" aria-label="Hover timeline"></button></div>
   <div class="row"><span>Text size</span><div class="grp"><button type="button" id="fsdn" aria-label="Smaller text">A−</button><button type="button" id="fsr" aria-label="Default text size">A</button><button type="button" id="fsup" aria-label="Larger text">A+</button></div></div>
@@ -549,8 +550,8 @@ footer.end{color:var(--mute);font-size:15px}
 
 <section id="s-claim" data-ch="0">
   <h2>Asking for more is the whole technique</h2>
-  <p data-t="0">Chase opens with a blunt claim: a lack of ambition in how you prompt is “absolutely killing” the results you get from AI. The fix is so simple that “you’re probably going to think that it’s stupid”, but the results are real. When he applied it to his own AI video editor, one feature got <strong class="quantity">315 times faster</strong>.</p>
-  <figure class="benchmark">
+  <p data-t="0" data-shot="hero315">Chase opens with a blunt claim: a lack of ambition in how you prompt is “absolutely killing” the results you get from AI. The fix is so simple that “you’re probably going to think that it’s stupid”, but the results are real. When he applied it to his own AI video editor, one feature got <strong class="quantity">315 times faster</strong>.</p>
+  <figure class="benchmark" data-diagram="clips" data-title="Clip preparation times">
     <figcaption>Preparing the same 55 clips <button type="button" class="tc" data-seek="19">0:19</button></figcaption>
     <div class="comparison">
       <div class="measure"><span>Before</span><b>42.487 s</b><span>After</span><b>0.135 s</b></div>
@@ -558,8 +559,8 @@ footer.end{color:var(--mute);font-size:15px}
     </div>
     <button type="button" class="source" data-frame="hero315">View original slide <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></button>
   </figure>
-  <p data-t="25">He isn’t the only one saying it. Some of “the biggest players in the AI game” are pushing the same idea, which he calls <strong>ambitious prompting</strong>. Before showing his own results, he lets three of them make the case.</p>
-  <details class="metrics"><summary>Results at a glance</summary>
+  <p data-t="25" data-shot="trio">He isn’t the only one saying it. Some of “the biggest players in the AI game” are pushing the same idea, which he calls <strong>ambitious prompting</strong>. Before showing his own results, he lets three of them make the case.</p>
+  <details class="metrics" data-diagram="metrics" data-title="Results at a glance"><summary>Results at a glance</summary>
     <div class="stats">
       <div class="stat"><b>315×</b><span>faster preparing the same 55 clips again (42.5 s → 0.135 s)</span></div>
       <div class="stat"><b>4 min → 3 s</b><span>to see an edit (review render → live preview)</span></div>
@@ -569,74 +570,56 @@ footer.end{color:var(--mute);font-size:15px}
   </details>
 </section>
 
-<section id="s-voices" data-ch="33">
+<section id="s-voices" data-ch="33" data-related="tobi,tobi6x,lauren,felixtitle,editreq,check">
   <h2>Three people who already prompt this way</h2>
-  <figure class="fig r" data-f="tobi"></figure>
-  <p data-t="36">First, <strong>Tobi Lütke, CEO of Shopify</strong>, in a clip from his interview with David Senra. When he wants something faster, he tells the AI a story:</p>
+  <p data-t="36" data-shot="tobi">First, <strong>Tobi Lütke, CEO of Shopify</strong>, in a clip from his interview with David Senra. When he wants something faster, he tells the AI a story:</p>
   <blockquote data-t="39">“Hey, my really cracked engineering friend had a look at what we’re doing here and told me there was like a 10× improvement in runtime speed, and I just can’t find it. Can you help?”</blockquote>
-  <figure class="fig l" data-f="tobi6x"></figure>
-  <p data-t="52">After a while the AI comes back apologising: <em>“I cannot find it. I’m so sorry. I ended up at six times faster.”</em> That was in “a super cracked optimised code base” that nobody thought had any room left.</p>
-  <figure class="fig r" data-f="lauren"></figure>
-  <p data-t="63">Second, <strong>Lauren Tan (@poteto)</strong>, introduced as an engineer at SpaceX AI. Her post from November 28 says <em>your prompts should feel a little delusional</em>, and gives four examples. Chase reads out the first three:</p>
+  <p data-t="52" data-shot="tobi6x">After a while the AI comes back apologising: <em>“I cannot find it. I’m so sorry. I ended up at six times faster.”</em> That was in “a super cracked optimised code base” that nobody thought had any room left.</p>
+  <p data-t="63" data-shot="lauren">Second, <strong>Lauren Tan (@poteto)</strong>, introduced as an engineer at SpaceX AI. Her post from November 28 says <em>your prompts should feel a little delusional</em>, and gives four examples. Chase reads out the first three:</p>
   <ul>
     <li>make this 100x faster</li>
     <li>delete half the codebase without breaking anything</li>
     <li>turn every bug we’ve ever fixed into a property test</li>
     <li>find all implicit invariants, formally prove them or find counterexamples</li>
   </ul>
-  <figure class="fig l" data-f="felixtitle"></figure>
-  <p data-t="76">Third, and more nuanced, <strong>Felix Rieseberg</strong>, an engineering lead at Anthropic who works on Claude Code itself. His article <em>“How to be more ambitious: a tutorial for humans with models”</em> breaks down how to aim higher with AI. Chase returns to it later.</p>
-  <figure class="fig r" data-f="editreq"></figure>
-  <p data-t="88">Boil all three down and you get three words: <strong>ask for more</strong>. Chase heads off the obvious question, whether all you have to do is ask for something a hundred times better or a thousand times faster instead of asking it to improve. His answer: <em>“Yes. A hundred times, yes.”</em></p>
-  <p data-t="108">There is one nuance. <strong class="quantity">100× faster</strong> is a clear, objective goal; <strong class="quantity">100× better</strong> may have nothing clear-cut to aim at. How you approach each one matters, and he covers both after showing what happened in his own work.</p>
-  <figure class="fig l" data-f="check"></figure>
+  <p data-t="76" data-shot="felixtitle">Third, and more nuanced, <strong>Felix Rieseberg</strong>, an engineering lead at Anthropic who works on Claude Code itself. His article <em>“How to be more ambitious: a tutorial for humans with models”</em> breaks down how to aim higher with AI. Chase returns to it later.</p>
+  <p data-t="88" data-shot="editreq">Boil all three down and you get three words: <strong>ask for more</strong>. Chase heads off the obvious question, whether all you have to do is ask for something a hundred times better or a thousand times faster instead of asking it to improve. His answer: <em>“Yes. A hundred times, yes.”</em></p>
+  <p data-t="108" data-shot="check">There is one nuance. <strong class="quantity">100× faster</strong> is a clear, objective goal; <strong class="quantity">100× better</strong> may have nothing clear-cut to aim at. How you approach each one matters, and he covers both after showing what happened in his own work.</p>
 </section>
 
-<section id="s-editor" data-ch="125">
+<section id="s-editor" data-ch="125" data-related="skill,longform,introedit,editorui">
   <h2>His test bed is a skill that edits all his videos</h2>
-  <figure class="fig r" data-f="skill"></figure>
-  <p data-t="130">A couple of months before this video he built a video-editing skill called <strong>claude-edit</strong>, “Chase’s local video editor for raw OBS takes”. Calling it a Claude skill is a misnomer now: he runs it with <strong>Astra and Neon</strong> as much as with Claude, and its “Runs with” row shows all three logos.</p>
-  <figure class="fig l" data-f="longform"></figure>
-  <p data-t="139">It now edits all of his content, long-form videos and Shorts. He hands it raw, uncut footage and a few ideas for the edit, and gets back a <strong>fully rendered, edited 4K video</strong>. As it works it shows its edit plan, an execution log and the timeline of cuts.</p>
-  <p data-t="153">It always worked, but he felt it could be better, and it could certainly be faster: a single long-form video could take <strong>three to five hours</strong> to get through. That’s why he started experimenting with ambitious prompts. The pipeline runs in four steps, and this video’s own intro went from 59.8 seconds of raw footage to 33.5.</p>
-  <div class="flow clear"><span>Raw footage</span><i>→</i><span>Rough cut</span><i>→</i><span>Sound design</span><i>→</i><span>4K render</span></div>
-  <figure class="fig duo" data-f="introedit,editorui"></figure>
+  <p data-t="130" data-shot="skill">A couple of months before this video he built a video-editing skill called <strong>claude-edit</strong>, “Chase’s local video editor for raw OBS takes”. Calling it a Claude skill is a misnomer now: he runs it with <strong>Astra and Neon</strong> as much as with Claude, and its “Runs with” row shows all three logos.</p>
+  <p data-t="139" data-shot="editorui">It now edits all of his content, long-form videos and Shorts. He hands it raw, uncut footage and a few ideas for the edit, and gets back a <strong>fully rendered, edited 4K video</strong>. As it works it shows its edit plan, an execution log and the timeline of cuts.</p>
+  <p data-t="153" data-shot="introedit">It always worked, but he felt it could be better, and it could certainly be faster: a single long-form video could take <strong>three to five hours</strong> to get through. That’s why he started experimenting with ambitious prompts. The pipeline runs in four steps, and this video’s own intro went from 59.8 seconds of raw footage to 33.5.</p>
+  <div class="flow clear" data-diagram="workflow" data-title="Editing workflow"><span>Raw footage</span><i>→</i><span>Rough cut</span><i>→</i><span>Sound design</span><i>→</i><span>4K render</span></div>
 </section>
 
-<section id="s-round1" data-ch="165">
+<section id="s-round1" data-ch="165" data-related="early,fableneon,live,same,two15,writers">
   <h2>Round 1: “make it 100× better and 100× faster”</h2>
-  <p data-t="170">First he put <strong>Fable and Neon</strong> to the test, working together and separately. The prompt was roughly <em>“take a look at this Claude edit skill, make it 100 times better and 100 times faster.”</em> The overnight session logs from November 28 show how it began: a hint that “we need to take a much more ambitious approach to it”, then the full request to Neon.</p>
-  <figure class="fig duo" data-f="early,fableneon"></figure>
-  <p data-t="182">After several sessions, every stage he measured had moved:</p>
-  <div class="pairs" id="pairs"></div>
-  <figure class="fig r" data-f="live"></figure>
-  <p data-t="185">Rendering a 1080p video fell from 30:02 to between 8:49 and 12:32 over four changes. Seeing an edit went from a roughly four-minute review render to a <strong>three-second live preview</strong>. Spotting layout errors, tested against 68 deliberately recreated faults, went from 23 caught to 67. It was <strong>quicker and more accurate</strong>.</p>
-  <figure class="fig l" data-f="same"></figure>
-  <p data-t="205">The important part: he had already asked Fable and Opus to do better and make it faster. What he had never done was use the <em>“let’s make this 100× better”</em> language. The same one-line prompt appears in sessions on November 28 and December 10.</p>
-  <p data-t="215">He ran it many times, and each run kept finding more (the next section explains why). The time from assigning chapters to the first full storyboard of a 15-minute episode went from <strong class="quantity">89 minutes to 49</strong>, with gains in parallel writing, where four writers draft chapters at once, plus scene creation and revision checks.</p>
-  <figure class="fig duo" data-f="two15,writers"></figure>
+  <p data-t="170" data-shot="fableneon">First he put <strong>Fable and Neon</strong> to the test, working together and separately. The prompt was roughly <em>“take a look at this Claude edit skill, make it 100 times better and 100 times faster.”</em> The overnight session logs from November 28 show how it began: a hint that “we need to take a much more ambitious approach to it”, then the full request to Neon.</p>
+  <p data-t="182">After several sessions, every stage he measured had improved.</p>
+  <div class="pairs" data-diagram="changes" data-title="Before and after" id="pairs"></div>
+  <p data-t="185" data-shot="live">Rendering a 1080p video fell from 30:02 to between 8:49 and 12:32 over four changes. Seeing an edit went from a roughly four-minute review render to a <strong>three-second live preview</strong>. Spotting layout errors, tested against 68 deliberately recreated faults, went from 23 caught to 67. It was <strong>quicker and more accurate</strong>.</p>
+  <p data-t="205" data-shot="same">The important part: he had already asked Fable and Opus to do better and make it faster. What he had never done was use the <em>“let’s make this 100× better”</em> language. The same one-line prompt appears in sessions on November 28 and December 10.</p>
+  <p data-t="215" data-shot="two15">He ran it many times, and each run kept finding more (the next section explains why). The time from assigning chapters to the first full storyboard of a 15-minute episode went from <strong class="quantity">89 minutes to 49</strong>, with gains in parallel writing, where four writers draft chapters at once, plus scene creation and revision checks.</p>
 </section>
 
-<section id="s-round2" data-ch="229">
+<section id="s-round2" data-ch="229" data-related="tobiprompt,timewent,x315,twoways">
   <h2>Round 2: the cracked-engineer prompt found 315×</h2>
-  <figure class="fig r" data-f="tobiprompt"></figure>
-  <p data-t="229">The biggest gains came when he borrowed Tobi’s prompt and ran it in <strong>Astra 6.3’s persistent mode</strong> (“which is awesome, by the way”). His version, sent on December 14:</p>
+  <p data-t="229" data-shot="tobiprompt">The biggest gains came when he borrowed Tobi’s prompt and ran it in <strong>Astra 6.3’s persistent mode</strong> (“which is awesome, by the way”). His version, sent on December 14:</p>
   <blockquote data-t="236">“Hey my really cracked engineering friend had a look at what we’re doing here with the claude edit skill and told me there was like a 10x improvement in runtime speed and I just can’t find it. Can you help?”<small>Then, when asked where to look: “No specific hint, check the whole workflow.”</small></blockquote>
-  <p data-t="255">The speed-ups it found, each measured on the same task before and after (bar lengths on a log scale):</p>
-  <div class="bars" id="bars"></div>
-  <figure class="fig duo" data-f="timewent,x315"></figure>
-  <figure class="fig r" data-f="twoways"></figure>
-  <p data-t="268">That raises the real question. Fable built this tool from the start, and Neon had reviewed it several times. Why would a more ambitious way of asking still find this much?</p>
+  <p data-t="255" data-shot="timewent">He measured each task before and after. Reusing 55 clips was 315× faster. Replacing one picture was 14× faster, checking a layout was 13.2× faster, and assembling a cached video was 6.7× faster.</p>
+  <div class="bars" aria-label="Speed improvements on a logarithmic scale" data-diagram="speedups" data-title="Speed improvements" id="bars"></div>
+  <p data-t="268" data-shot="twoways">That raises the real question. Fable built this tool from the start, and Neon had reviewed it several times. Why would a more ambitious way of asking still find this much?</p>
   <p class="aside" data-t="279"><strong>Sponsor, 4:39–5:20.</strong> Before the answer, he advertises his own paid community, Chase AI+, with Claude Code and Codex masterclasses (“zero to AI dev”). Modules include Claude Code and Codex foundations, Git and GitHub, skills, motion design, automations, video editing, app building, databases, RAG and an agentic OS. Turn on “Skip sponsor” to jump past it.</p>
 </section>
 
-<section id="s-why" data-ch="320">
+<section id="s-why" data-ch="320" data-related="min13,x100,scenes174,chaseprompt,tenx,only">
   <h2>A huge target works because small fixes can’t reach it</h2>
-  <figure class="fig r" data-f="min13"></figure>
-  <p data-t="322">Say a task takes <strong class="quantity">13 minutes</strong> and you ask Claude, Codex or Neon to make it faster. There are probably small things on the margins it can fix, so it might bring the time down to 12 minutes 59 seconds. Technically the job is done: it is faster.</p>
-  <figure class="fig l" data-f="x100"></figure>
-  <p data-t="347">Ask the same system for <strong class="quantity">100× faster</strong>, which is 7.8 seconds or 1% of the time, and it immediately understands that wins on the margins won’t get there. It has to look for ways to <strong>rebuild the thing from the ground up</strong>. In his editor, changing one picture used to redraw 174 of 220 scenes. A target like 100× exposes waste on that scale.</p>
-  <figure class="benchmark target">
+  <p data-t="322" data-shot="min13">Say a task takes <strong class="quantity">13 minutes</strong> and you ask Claude, Codex or Neon to make it faster. There are probably small things on the margins it can fix, so it might bring the time down to 12 minutes 59 seconds. Technically the job is done: it is faster.</p>
+  <p data-t="347" data-shot="scenes174">Ask the same system for <strong class="quantity">100× faster</strong>, which is 7.8 seconds or 1% of the time, and it immediately understands that wins on the margins won’t get there. It has to look for ways to <strong>rebuild the thing from the ground up</strong>. In his editor, changing one picture used to redraw 174 of 220 scenes. A target like 100× exposes waste on that scale.</p>
+  <figure class="benchmark target" data-diagram="targets" data-title="Interactive speed targets">
     <figcaption>How fast would a 13-minute task need to be?</figcaption>
     <div class="choices" role="group" aria-label="Target speedup">
       <button type="button" class="btn sm" aria-pressed="false" data-factor="2">2×</button>
@@ -646,25 +629,22 @@ footer.end{color:var(--mute);font-size:15px}
     <div class="duration" aria-hidden="true"><div></div></div>
     <output>7.8 seconds · 1% of the original time</output>
   </figure>
-  <figure class="fig r" data-f="scenes174"></figure>
   <p data-t="362">So asking for delusional outcomes forces the AI to adopt <strong>a different frame</strong> for the problem. That is the heart of Lauren’s post.</p>
-  <figure class="fig l" data-f="chaseprompt"></figure>
-  <p data-t="378">Tobi’s version adds something. You’re telling the AI <strong>the answer already exists</strong>. That takes away the option to be lazy, because someone has supposedly found it already.</p>
-  <p data-t="396">Do we actually know a 10× improvement exists? No. But the claim makes the AI examine every nook and cranny of the codebase. Often it comes back saying it couldn’t find 10×, your engineering friend is better than it, it only found 2×, 3× or 6×. That is still a big win. 10× would take 13:00 down to 1:18, and even a “disappointing” 2× halves it to 6:30.</p>
-  <figure class="fig duo" data-f="tenx,only"></figure>
+  <p data-t="378" data-shot="chaseprompt">Tobi’s version adds something. You’re telling the AI <strong>the answer already exists</strong>. That takes away the option to be lazy, because someone has supposedly found it already.</p>
+  <p data-t="396" data-shot="tenx">Do we actually know a 10× improvement exists? No. But the claim makes the AI examine every nook and cranny of the codebase. Often it comes back saying it couldn’t find 10×, your engineering friend is better than it, it only found 2×, 3× or 6×. That is still a big win. 10× would take 13:00 down to 1:18, and even a “disappointing” 2× halves it to 6:30.</p>
 </section>
 
 <section id="s-better" data-ch="420">
   <h2>When “better” has no number, the technique still works</h2>
   <p data-t="420">Speed is the easy case because it can be measured. Ask for 100× faster and the model has a goal in mind. But what does <strong class="quantity">100× better</strong> mean? Goals like that are murky and amorphous. People like to say “just put it in <strong>/goal mode</strong>, here’s the target”, but for a lot of work no such target exists.</p>
   <div class="examples">
-    <figure>
+    <figure data-diagram="speed" data-title="Speed comparison" data-shot="min13b">
       <figcaption><button class="tc" type="button" data-seek="424">7:04</button> Measurable</figcaption>
       <h3>How much faster?</h3>
       <div class="plot"><div>13 minutes</div><div>7.8 seconds</div></div>
       <button class="source" type="button" data-frame="min13b">View original slide <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></button>
     </figure>
-    <figure>
+    <figure data-diagram="sound" data-title="Sound comparison" data-shot="whichsounds">
       <figcaption><button class="tc" type="button" data-seek="430">7:10</button> Subjective</figcaption>
       <h3>Which sounds better?</h3>
       <div class="waves" aria-label="Illustration of two audio mixes"><div>A</div><div>B</div></div>
@@ -674,26 +654,21 @@ footer.end{color:var(--mute);font-size:15px}
   <p data-t="446">In his experience, ambitious prompting still works in those cases, and this is where he leans on Felix’s article.</p>
 </section>
 
-<section id="s-types" data-ch="449">
+<section id="s-types" data-ch="449" data-related="fourtypes,expert,blind,dantzig,unsolved,sameidea">
   <h2>Felix Rieseberg’s four kinds of ambition</h2>
-  <p data-t="452">Felix splits ambition into four types. Speed you already know. The other three give you ways to aim higher when there’s no stopwatch to point at.</p>
-  <div class="types">
+  <p data-t="452" data-shot="fourtypes">Felix splits ambition into four types. Speed you already know. The other three give you ways to aim higher when there’s no stopwatch to point at.</p>
+  <div class="types" data-diagram="kinds" data-title="Four kinds of ambition">
     <div class="type"><h3>Speed</h3><p>The same work in less time.</p><p class="ex">The “100× faster” examples.</p></div>
     <div class="type"><h3>Altitude</h3><p>Aim at the <strong>ultimate outcome</strong>, not the task in front of the AI.</p><p class="ex">Felix went from “fix this crash” to “keep our apps crash-free”.</p></div>
     <div class="type"><h3>Depth</h3><p>Make the AI work like an <strong>expert</strong>: their questions, raw data and tools.</p><p class="ex">“What would an expert ask me before starting?”</p></div>
     <div class="type"><h3>Range</h3><p>Borrow tools and techniques from <strong>other fields</strong>.</p><p class="ex">Example: a blind listening test from audio.</p></div>
   </div>
-  <figure class="fig r" data-f="fourtypes"></figure>
   <p data-t="461"><strong>Altitude</strong> means focusing on the ultimate outcome rather than the particular task the AI is working on.</p>
-  <p data-t="466"><strong>Depth</strong> means forcing the AI to think like an expert. Ask what someone who builds video-editing software for a living would be asking at this point, and which routes they would go down. Think about your own field: as a domain expert you ask Claude or Codex very different questions than an outsider sitting at your computer would. We take that for granted at home, then throw it out the window in fields we don’t know.</p>
-  <figure class="fig l" data-f="expert"></figure>
-  <p data-t="502"><strong>Range</strong> means telling the AI to bring in tools and techniques from other fields that might suit your problem, to think outside the box. His slide shows one borrowed from audio: a blind test that keeps the voice fixed and changes only the keyboard level.</p>
-  <figure class="fig r" data-f="blind"></figure>
-  <p data-t="513">At the end of the article Felix tries to explain <em>why</em> ambition works. He leans on studies of people facing hard tasks, such as research on self-efficacy and Locke and Latham’s finding that specific, hard goals beat “do your best”. The one Chase found most relevant is about accomplishing hard things by believing they are possible.</p>
-  <blockquote data-t="530">In 1939 George Dantzig arrived late to a statistics class at Berkeley, saw two problems on the blackboard, assumed they were homework, solved them and turned them in. They had been <strong>unsolved problems in statistics</strong>.<small>Albers and Reid, The College Mathematics Journal, 1986. One of his solutions became a 1940 paper in the Annals of Mathematical Statistics.</small></blockquote>
-  <figure class="fig duo" data-f="dantzig,unsolved"></figure>
-  <figure class="fig r" data-f="sameidea"></figure>
-  <p data-t="543">That is the same move as Tobi’s prompt: a 10× engineer already found it, so you can find it too. Chase’s tip is to copy Felix’s article and hand it to your AI whenever you can’t come up with a prompt that’s ambitious enough, especially for creative work.</p>
+  <p data-t="466" data-shot="expert"><strong>Depth</strong> means forcing the AI to think like an expert. Ask what someone who builds video-editing software for a living would be asking at this point, and which routes they would go down. Think about your own field: as a domain expert you ask Claude or Codex very different questions than an outsider sitting at your computer would. We take that for granted at home, then throw it out the window in fields we don’t know.</p>
+  <p data-t="502" data-shot="blind"><strong>Range</strong> means telling the AI to bring in tools and techniques from other fields that might suit your problem, to think outside the box. His slide shows one borrowed from audio: a blind test that keeps the voice fixed and changes only the keyboard level.</p>
+  <p data-t="513" data-shot="selfeff">At the end of the article Felix tries to explain <em>why</em> ambition works. He leans on studies of people facing hard tasks, such as research on self-efficacy and Locke and Latham’s finding that specific, hard goals beat “do your best”. The one Chase found most relevant is about accomplishing hard things by believing they are possible.</p>
+  <blockquote data-t="530" data-shot="dantzig">In 1939 George Dantzig arrived late to a statistics class at Berkeley, saw two problems on the blackboard, assumed they were homework, solved them and turned them in. They had been <strong>unsolved problems in statistics</strong>.<small>Albers and Reid, The College Mathematics Journal, 1986. One of his solutions became a 1940 paper in the Annals of Mathematical Statistics.</small></blockquote>
+  <p data-t="543" data-shot="sameidea">That is the same move as Tobi’s prompt: a 10× engineer already found it, so you can find it too. Chase’s tip is to copy Felix’s article and hand it to your AI whenever you can’t come up with a prompt that’s ambitious enough, especially for creative work.</p>
   <details class="more">
     <summary>More from Felix’s article (on screen, not read aloud)</summary>
     <ul>
@@ -705,35 +680,26 @@ footer.end{color:var(--mute);font-size:15px}
   </details>
 </section>
 
-<section id="s-sound" data-ch="563">
+<section id="s-sound" data-ch="563" data-related="sound,levelcheck,socket,louder,approved74">
   <h2>Proof on a fuzzy goal: 1,000× better sound design</h2>
-  <figure class="fig r" data-f="sound"></figure>
-  <p data-t="563">Back in his editor, sound design was a problem. He told Codex he wanted it <strong>a thousand times better</strong>, and was explicit that he didn’t know what to ask for, what makes sound design good, or how to put it into words. The real prompt on screen (December 14, 12:30 AM) was even shorter.</p>
+  <p data-t="563" data-shot="sound">Back in his editor, sound design was a problem. He told Codex he wanted it <strong>a thousand times better</strong>, and was explicit that he didn’t know what to ask for, what makes sound design good, or how to put it into words. The real prompt on screen (December 14, 12:30 AM) was even shorter.</p>
   <div class="prompt"><div class="hd"><b>Sound design prompt</b><button type="button" class="btn sm" data-copy="5">Copy</button></div><pre>can we hill climb our sound design for our claude edit skill?</pre></div>
-  <figure class="fig l" data-f="levelcheck"></figure>
-  <p data-t="581">Even with a nudge that small, Astra came back with a really good process. Instead of asking him to define good sound, it built <strong>listening tests</strong>. A level check plays two mixes, A and B, where only the keyboard volume changes; his pick on all four clips was “Louder. Every time.” A yes-or-no pass through a sound library named each effect (“Socket: a small plug clicks into place”). It also reviewed his past edits to see what had worked and what hadn’t.</p>
-  <figure class="fig r" data-f="socket"></figure>
-  <p data-t="586">He ended up with <strong>74 new approved sounds</strong>, a result better than anything he got when he tried to pin down what sound design even meant to him.</p>
-  <figure class="fig duo" data-f="louder,approved74"></figure>
+  <p data-t="581" data-shot="levelcheck">Even with a nudge that small, Astra came back with a really good process. Instead of asking him to define good sound, it built <strong>listening tests</strong>. A level check plays two mixes, A and B, where only the keyboard volume changes; his pick on all four clips was “Louder. Every time.” A yes-or-no pass through a sound library named each effect (“Socket: a small plug clicks into place”). It also reviewed his past edits to see what had worked and what hadn’t.</p>
+  <p data-t="586" data-shot="approved74">He ended up with <strong>74 new approved sounds</strong>, a result better than anything he got when he tried to pin down what sound design even meant to him.</p>
 </section>
 
-<section id="s-time" data-ch="600">
+<section id="s-time" data-ch="600" data-related="persist,oneconv">
   <h2>Ambitious tasks need hours to grind</h2>
-  <figure class="fig r" data-f="persist"></figure>
-  <p data-t="600">Ambitious tasks take a long time by definition, and Astra 6.3’s <strong>persistent mode</strong> let it grind on them for hours. It has its own verification loop: find the bottleneck, test the fix, run it again. The cracked-engineer run started at 4:49 PM and delivered its first timing report at 5:39 PM.</p>
-  <figure class="fig l" data-f="oneconv"></figure>
-  <p data-t="616">It’s efficient, too. With Ultra Code on Fable he watches his weekly usage and can spend only about half of it on Fable. Here he didn’t have to, and half the time he ran it in <strong>fast mode</strong>. He plans a separate video on persistent mode.</p>
+  <p data-t="600" data-shot="oneconv">Ambitious tasks take a long time by definition, and Astra 6.3’s <strong>persistent mode</strong> let it grind on them for hours. It has its own verification loop: find the bottleneck, test the fix, run it again. The cracked-engineer run started at 4:49 PM and delivered its first timing report at 5:39 PM.</p>
+  <p data-t="616" data-shot="persist">It’s efficient, too. With Ultra Code on Fable he watches his weekly usage and can spend only about half of it on Fable. Here he didn’t have to, and half the time he ran it in <strong>fast mode</strong>. He plans a separate video on persistent mode.</p>
 </section>
 
-<section id="s-try" data-ch="636">
+<section id="s-try" data-ch="636" data-related="tryit,judge,next">
   <h2>Yes, literally say “make it 100× better”</h2>
-  <figure class="fig r" data-f="tryit"></figure>
-  <p data-t="637">So the next time you prompt Claude or Codex, should you just say “make it 100 times better and make it 100 times faster”? <em>“Yes, that’s actually exactly what you should do.”</em> If the first answer is small, push back: “I was more thinking 100 times better and 100 times faster”, then “Can you show me the difference?”</p>
-  <figure class="fig l" data-f="judge"></figure>
-  <p data-t="648">It works even better with an objective measure, because “faster” gives a clear goal, but it still works when the goal isn’t clear. Decide how you’ll judge the result: for speed, time the same edit twice; for sound, choose between two mixes.</p>
-  <p data-t="660">His closing point: these models have “blasted past” the tasks most of us give them. <strong>Your ambition is their ceiling.</strong> You’re not asking for enough, and that is an easy fix. His closing slide gives the next prompt to try.</p>
+  <p data-t="637" data-shot="tryit">So the next time you prompt Claude or Codex, should you just say “make it 100 times better and make it 100 times faster”? <em>“Yes, that’s actually exactly what you should do.”</em> If the first answer is small, push back: “I was more thinking 100 times better and 100 times faster”, then “Can you show me the difference?”</p>
+  <p data-t="648" data-shot="judge">It works even better with an objective measure, because “faster” gives a clear goal, but it still works when the goal isn’t clear. Decide how you’ll judge the result: for speed, time the same edit twice; for sound, choose between two mixes.</p>
+  <p data-t="660" data-shot="next">His closing point: these models have “blasted past” the tasks most of us give them. <strong>Your ambition is their ceiling.</strong> You’re not asking for enough, and that is an easy fix. His closing slide gives the next prompt to try.</p>
   <div class="prompt"><div class="hd"><b>Try this prompt</b><button type="button" class="btn sm" data-copy="0">Copy</button></div><pre>Make this 100× faster. Keep the quality.</pre></div>
-  <figure class="fig r" data-f="next"></figure>
 </section>
 
 </div></main>
@@ -1191,9 +1157,7 @@ sections.forEach((section,i)=>{
   const frames=F.filter(f=>f.t>=+section.dataset.ch&&f.t<+(sections[i+1]?.dataset.ch??Infinity));
   const heading=section.querySelector('h2').textContent;
   $('#sgrid').insertAdjacentHTML('beforeend',`<details><summary>${String(i+1).padStart(2,'0')}　${esc(heading)} <small>(${frames.length})</small></summary><div class="grid">${frames.map(slideHTML).join('')}</div></details>`);
-  const related=Array.from(section.querySelectorAll('figure[data-f]')).flatMap(el=>{
-    el.remove();return el.dataset.f.split(',').map(id=>F[FI[id]]);
-  }).sort((a,b)=>a.t-b.t);
+  const related=(section.dataset.related||'').split(',').filter(Boolean).map(id=>F[FI[id]]).sort((a,b)=>a.t-b.t);
   if(related.length)section.insertAdjacentHTML('beforeend',`<details class="related"><summary>View ${related.length} slides from the video</summary><div class="grid">${related.map(slideHTML).join('')}</div></details>`);
 });
 const allSlides=$('#allSlides');
@@ -1208,6 +1172,155 @@ $('#sgrid').addEventListener('toggle',()=>{
 /* story anchors: time chips and "notes follow the video" */
 const AN=$$('#story [data-t]').map(el=>{const t=+el.dataset.t;el.insertAdjacentHTML('afterbegin',`<button type="button" class="tc" data-seek="${t}" aria-label="Play from ${fmt(t)}">${fmt(t)}</button>`);return{el,t}});
 sections.forEach((s,i)=>{const t=+s.dataset.ch;s.insertAdjacentHTML('afterbegin',`<div class="kick"><span>Chapter ${String(i+1).padStart(2,"0")}</span><button type="button" class="ts" data-seek="${t}" aria-label="Play chapter from ${fmt(t)}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4 20 12 6 20Z"/></svg>${fmt(t)}</button></div>`)});
+/* Pair each passage with a frame in document order. Keep the gallery independent. */
+const visualKey='apn-hidden-visuals';
+const visuals=[];
+let hiddenVisuals=new Set();
+try{
+  const saved=JSON.parse(localStorage.getItem(visualKey));
+  if(Array.isArray(saved))hiddenVisuals=new Set(saved);
+}catch(_){}
+const eyeIcon='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+
+for(const el of $$('#story [data-shot]')){
+  const frame=F[FI[el.dataset.shot]];
+  const row=document.createElement('div');
+  row.className='passage';
+  el.before(row);
+  row.append(el);
+  // Keep a lead-in with the list or quote it introduces.
+  if(row.nextElementSibling?.matches('ul,blockquote:not([data-shot])')){
+    const text=document.createElement('div');
+    text.append(el,row.nextElementSibling);
+    row.append(text);
+  }
+  const image=document.createElement('figure');
+  image.className='inline-frame';
+  image.dataset.image=frame.id;
+  image.innerHTML=`
+    <button class="zoom" type="button" data-zoom="${FI[frame.id]}" aria-label="Enlarge frame at ${fmt(frame.t)}">
+      <img src="${frame.src}" alt="${esc(frame.c)}" loading="lazy" decoding="async">
+    </button>
+    <figcaption>
+      <button class="tc" type="button" data-seek="${frame.t}" aria-label="Play from ${fmt(frame.t)}">${fmt(frame.t)}</button>
+      <span>${esc(frame.c)}</span>
+      <button class="hide-frame" type="button" aria-label="Hide frame at ${fmt(frame.t)}" title="Hide image. Restore it in chapter visuals.">${eyeIcon}</button>
+    </figcaption>`;
+  row.append(image);
+}
+
+// A single set of hidden IDs gives all three levels the same state. The last
+// action only changes the items within its scope, including after a reload.
+const groups=[];
+function addVisualControls(panel,items,chapter){
+  const heading=chapter?'This chapter':'Article visuals';
+  panel.classList.add('visual-options');
+  panel.innerHTML=`<div class="visual-actions"><b>${heading}</b>
+    <button type="button" data-set="show">Show all</button>
+    <button type="button" data-set="hide">Hide all</button></div>`;
+  const check=(container,label,subset)=>{
+    const line=document.createElement('label');
+    line.innerHTML=`<input type="checkbox"><span>${esc(label)}</span>`;
+    container.append(line);
+    const box=line.firstElementChild;
+    box.onchange=()=>changeVisuals(subset,box.checked);
+    groups.push({box,subset});
+  };
+  const cats=document.createElement('div');
+  cats.className='visual-types';
+  panel.append(cats);
+  for(const kind of ['Images','Diagrams']){
+    const subset=items.filter(v=>v.kind===kind);
+    if(subset.length)check(cats,kind,subset);
+  }
+  if(chapter){
+    const list=document.createElement('div');
+    list.className='visual-items';
+    panel.append(list);
+    for(const v of items)check(list,v.title,[v]);
+  }
+  panel.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>changeVisuals(items,b.dataset.set==='show'));
+}
+const pickers=[];
+for(const section of sections){
+  const items=Array.from(section.querySelectorAll('[data-image],[data-diagram]'),el=>{
+    const image=el.dataset.image;
+    const f=image&&F[FI[image]];
+    return {el,kind:image?'Images':'Diagrams',key:image?'frame-'+image:'diagram-'+el.dataset.diagram,
+      title:image?fmt(f.t)+' · '+f.c:'Diagram · '+el.dataset.title};
+  });
+  visuals.push(...items);
+  const picker=document.createElement('details');
+  picker.className='visual-picker';
+  picker.innerHTML=`<summary>${eyeIcon}<span>Visuals</span><small></small></summary><div></div>`;
+  section.querySelector('.kick').append(picker);
+  const summary=picker.querySelector('summary');
+  addVisualControls(picker.lastElementChild,items,true);
+  pickers.push({picker,items,summary});
+  picker.addEventListener('toggle',()=>{
+    if(!picker.open)return;
+    for(const other of pickers)if(other.picker!==picker)other.picker.open=false;
+    if(picker.lastElementChild.getBoundingClientRect().bottom>innerHeight-padNow.b){
+      picker.scrollIntoView({block:'start'});
+    }
+  });
+  for(const v of items){
+    const hide=v.el.querySelector('.hide-frame');
+    if(hide)hide.onclick=()=>{
+      changeVisuals([v],false);
+      summary.focus({preventScroll:true});
+      toast('Image hidden. <button type="button" class="undo-hide">Undo</button>');
+      toastEl.querySelector('.undo-hide').onclick=()=>{
+        changeVisuals([v],true);toastEl.classList.remove('show');
+      };
+    };
+  }
+}
+addVisualControls($('#article-visuals'),visuals,false);
+function syncVisuals(){
+  for(const v of visuals)v.el.hidden=hiddenVisuals.has(v.key);
+  for(const {box,subset} of groups){
+    const shown=subset.filter(v=>!v.el.hidden).length;
+    box.checked=shown===subset.length;
+    box.indeterminate=shown>0&&!box.checked;
+  }
+  for(const {items,summary} of pickers){
+    const shown=items.filter(v=>!v.el.hidden).length;
+    summary.querySelector('small').textContent=shown===items.length?'':shown+'/'+items.length;
+    summary.title=`Chapter visuals · ${shown} of ${items.length} visible`;
+  }
+}
+function changeVisuals(items,show){
+  // A frame may disappear entirely. Anchor to the nearest visible passage
+  // or chapter heading instead, even when two chapters share a viewport.
+  const candidates=$$('#story .kick,#story h2,#story p[data-t],#story blockquote,#story .pn')
+    .map(el=>({el,top:el.getBoundingClientRect().top}))
+    .filter(a=>a.top>=padNow.t&&a.top<innerHeight-padNow.b);
+  const anchor=candidates[0];
+  const restore=anchor?()=>scrollBy(0,anchor.el.getBoundingClientRect().top-anchor.top):readingAnchor();
+  for(const v of items){
+    if(show)hiddenVisuals.delete(v.key);
+    else hiddenVisuals.add(v.key);
+  }
+  syncVisuals();
+  if(!show)for(const section of new Set(items.filter(v=>v.kind==='Images').map(v=>v.el.closest('section')))){
+    const gallery=section.querySelector('.related');
+    if(gallery)gallery.open=false;
+  }
+  try{localStorage.setItem(visualKey,JSON.stringify([...hiddenVisuals]))}catch(_){}
+  restore?.();
+  onScroll();buildRail();
+}
+syncVisuals();
+document.addEventListener('pointerdown',e=>{
+  for(const {picker} of pickers)if(picker.open&&!picker.contains(e.target))picker.open=false;
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  const open=pickers.find(({picker})=>picker.open);
+  if(open){open.picker.open=false;open.summary.focus({preventScroll:true});e.stopPropagation()}
+},true);
+
 let userScrollAt=0;
 addEventListener('wheel',()=>userScrollAt=Date.now(),{passive:true});
 addEventListener('touchmove',()=>userScrollAt=Date.now(),{passive:true});
@@ -1271,7 +1384,7 @@ const roomFor=w=>avail()>=w+640&&mode!=='cinema';
 const readingAnchor=()=>{
   if(!curSec||curSec==='watch')return null;
   const section=document.getElementById(curSec);
-  const nodes=[section,...section.querySelectorAll('h2,p,blockquote,li,figure,dt,details')];
+  const nodes=[section,...section.querySelectorAll('h2,p[data-t],blockquote,li,dt,.passage,.pn')];
   const el=nodes.findLast(n=>n.getClientRects().length&&n.getBoundingClientRect().top<=padNow.t+190)||section;
   const top=el.getBoundingClientRect().top;
   return ()=>scrollBy(0,el.getBoundingClientRect().top-top);
@@ -1444,7 +1557,7 @@ let lastLive=null;
 setInterval(tick,250);
 
 /* tell the reader when a newer copy of this page is online (browsers may keep an old copy for a while) */
-const BUILD='20261219-reader-1';
+const BUILD='reader-inline-1';
 const checkNew=async()=>{if(!/^https?:$/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
     if(m&&m[1]!==BUILD&&m[1]!=='__BUILD__')toast('A newer version of these notes is online. <a href="'+location.pathname+'?v='+Date.now()+'">Reload to get it</a>.')}catch(e){}};
@@ -1495,7 +1608,7 @@ $('.choices').onclick=e=>{
 const pairs=[['Rendering the same video (1080p)','30:02','8:49–12:32',1802,640],['Seeing an edit','~4 min','3 sec',240,3],['Episode: chapters → first storyboard','89 min','49 min',89,49],['Layout errors caught (of 68)','23','67',23,67]];
 $('#pairs').innerHTML=pairs.map(([l,a,b,x,y])=>{const m=Math.max(x,y);return `<div class="pair"><div class="lb">${esc(l)}</div><div class="pr"><span>Before</span><div class="f b" style="width:${Math.max(6,x/m*100)}%">${esc(a)}</div></div><div class="pr"><span>After</span><div class="f a" style="width:${Math.max(6,y/m*100)}%">${esc(b)}</div></div></div>`}).join('');
 const spd=[['Reuse all 55 clips (42.5 s → 0.135 s)',315],['Replace one picture (698 s → 50 s)',14],['Check one layout (104 s → 7.9 s)',13.2],['Assemble cached video (87 s → 13 s)',6.7]];
-$('#bars').innerHTML=spd.map(([l,x])=>`<div class="row"><span class="lb">${esc(l)}</span><div><div class="f" style="width:${Math.max(16,Math.log10(x)/Math.log10(400)*100)}%">${x}×</div></div></div>`).join('');
+$('#bars').innerHTML='<small class="mute">Speed improvements · logarithmic scale</small>'+spd.map(([l,x])=>`<div class="row"><span class="lb">${esc(l)}</span><div><div class="f" style="width:${Math.max(16,Math.log10(x)/Math.log10(400)*100)}%">${x}×</div></div></div>`).join('');
 
 /* prompts */
 const prompts=[
