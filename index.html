@@ -56,9 +56,44 @@ button,select,input{font:inherit;color:inherit}
 @media(max-width:560px){#tocbtn .t,.tools .fsb{display:none}}
 
 /* contents sidebar */
-#toc{position:fixed;z-index:30;left:var(--pl);top:var(--pt);bottom:var(--pb);width:var(--tocw,300px);background:var(--bg);border-right:1px solid var(--line);display:none;flex-direction:column;transition:left .2s}
+#toc{position:fixed;z-index:30;left:var(--pl);top:var(--pt);bottom:var(--pb);width:var(--tocpw,300px);background:var(--bg);border-right:1px solid var(--line);display:none;flex-direction:column;transition:left .2s}
 .toc-pin #toc{display:flex}
-.toc-open #toc{display:flex;z-index:86;width:min(330px,88vw);box-shadow:0 0 60px #000c}
+.toc-open #toc{display:flex;z-index:86;width:min(var(--tocpw,330px),88vw);box-shadow:0 0 60px #000c}
+.toc-peek #toc{display:flex;z-index:84;box-shadow:12px 0 50px #000b;animation:peekin .14s ease-out}
+@keyframes peekin{from{transform:translateX(-12px);opacity:0}}
+/* drag the sidebar's edge to resize it */
+#tocrs{position:absolute;top:0;bottom:0;right:-5px;width:10px;cursor:col-resize;touch-action:none;z-index:2}
+#tocrs::after{content:"";position:absolute;top:0;bottom:0;left:4px;width:2px;background:var(--acc);opacity:0;transition:opacity .15s}
+#tocrs:hover::after,#tocrs.act::after,#tocrs:focus-visible::after{opacity:1}
+#tocrs::before{content:"";position:absolute;top:calc(50% - 22px);left:2px;width:6px;height:44px;border-radius:4px;background:var(--line)}
+#tocrs:hover::before,#tocrs.act::before{background:var(--acc)}
+@media(hover:none){#tocrs{width:22px;right:-11px}}
+/* timeline rail: shown when the sidebar is hidden; hover it to peek at the contents */
+#rail{position:fixed;z-index:35;left:var(--pl);top:calc(var(--pt) + 62px);bottom:calc(var(--pb) + 12px);width:18px;display:none;cursor:pointer}
+.rail-on #rail{display:block}
+#rail::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;border-radius:2px;background:var(--line)}
+#rail .vw{position:absolute;left:5px;width:8px;border-radius:4px;background:color-mix(in srgb,var(--acc) 35%,transparent);min-height:6px}
+#rail .tk{position:absolute;left:4px;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--bg);border:2px solid var(--mute);padding:0}
+#rail .tk.ref{border-radius:2px;border-color:var(--line)}
+#rail .tk.read{background:var(--mute)}
+#rail .tk.on{border-color:var(--acc);background:var(--acc);transform:scale(1.25)}
+#rail .tk.live{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 40%,transparent)}
+#rail:hover::before{background:var(--mute)}
+.peekoff{display:none}
+.toc-peek .peekoff{display:inline-flex}
+.toc-peek #tocx{display:none}
+/* view menu */
+#viewm{position:fixed;z-index:90;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 20px 60px #000b;width:min(320px,calc(100vw - 16px))}
+#viewm .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 8px;min-height:44px;border-radius:10px}
+#viewm .row:hover{background:var(--card)}
+#viewm .row span small{display:block;color:var(--mute);font-size:12.5px}
+#viewm .grp{background:var(--card);flex-wrap:nowrap;flex:none}
+.rail-on #totop{left:calc(var(--pl) + 30px)}
+.sw{position:relative;width:44px;height:26px;border-radius:13px;border:1px solid var(--line);background:var(--card);flex:none;cursor:pointer}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--mute);transition:left .15s,background .15s}
+.sw[aria-checked=true]{background:var(--acc);border-color:var(--acc)}
+.sw[aria-checked=true]::after{left:21px;background:#fff}
+#viewm kbd{font-size:11px;padding:1px 5px}
 #tocbg{position:fixed;inset:0;z-index:85;background:#0008}
 .toc-h{display:flex;align-items:center;gap:8px;padding:12px 14px 6px}
 .toc-h b{flex:1;font-size:16px}
@@ -128,7 +163,8 @@ kbd{font:600 13px "Geist Mono",monospace;background:var(--card);border:1px solid
 #slot{position:relative;margin:0 auto}
 .m-inline{grid-template-areas:"bar" "stage"}
 #dock{--dw:400px;--dh:210px;--fw:400px;display:grid;background:#0b0b0b;color:#f1ece4;border-radius:16px;overflow:hidden}
-.dk-stage{grid-area:stage;position:relative;aspect-ratio:16/9;width:100%;background:#000}
+/* YouTube requires every embedded player to be at least 200 by 200 pixels, so no layout goes smaller */
+.dk-stage{grid-area:stage;position:relative;aspect-ratio:16/9;width:100%;background:#000;min-width:200px;min-height:200px}
 .dk-stage iframe,#yt{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .dk-stage:fullscreen{aspect-ratio:auto;width:100vw;height:100vh}
 .cc{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);max-width:86%;text-align:center;background:#000c;color:#fff;font-size:clamp(14px,2.2vw,22px);line-height:1.35;padding:4px 12px;border-radius:6px;pointer-events:none;z-index:2}
@@ -216,7 +252,7 @@ body.dragging,body.dragging .dk-bar{cursor:grabbing}
 .m-audio{left:0;right:0;bottom:0;grid-template-areas:"bar" "seek"}
 .m-mini .dk-seek,.m-audio .dk-seek{display:flex}
 /* audio-only and mini keep the video on screen but invisible: browsers stall players that sit off screen */
-.m-mini .dk-stage,.m-audio .dk-stage{position:fixed;left:auto;top:auto;right:0;bottom:0;width:256px;height:144px;opacity:.01;pointer-events:none;z-index:-1}
+.m-mini .dk-stage,.m-audio .dk-stage{position:fixed;left:auto;top:auto;right:0;bottom:0;width:480px;height:270px;opacity:.01;pointer-events:none;z-index:-1}
 .m-cinema{inset:0;z-index:70!important;background:#050505f5;grid-template-areas:"bar" "stage" "side";grid-template-rows:auto auto minmax(0,1fr);grid-template-columns:min(100%,1200px,calc((100vh - 240px) * 16 / 9));justify-content:center;align-content:start;gap:10px;padding:10px 16px}
 .m-cinema .dk-bar{border-radius:10px}
 .m-cinema .dk-side{border-radius:10px;max-height:200px}
@@ -358,7 +394,7 @@ dt{font-weight:650;padding-right:16px}
 .list .cue .tm{font:500 12.5px "Geist Mono",monospace;padding-top:2px;color:var(--acc)}
 .list .cue.now{opacity:1;background:#ff6a4a2e}
 .list .cue.sp{opacity:.45}
-#ftr{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px;margin-top:10px}
+#ftr{max-height:none;height:520px;min-height:160px;resize:vertical;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px;margin-top:10px}
 .search{width:100%;max-width:420px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
 
 /* lightbox */
@@ -380,9 +416,7 @@ footer.end{color:var(--mute);font-size:15px}
   <button class="btn sm" id="tocbtn" type="button" aria-controls="toc" aria-expanded="false" title="Contents (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="t">Contents</span></button>
   <div class="where" aria-live="polite"><b id="wt">Video</b><span id="ws">Ambitious prompting · Chase AI</span></div>
   <div class="tools">
-    <button class="btn sm fsb" id="fsdn" type="button" aria-label="Smaller text" title="Smaller text">A−</button>
-    <button class="btn sm fsb" id="fsup" type="button" aria-label="Larger text" title="Larger text">A+</button>
-    <button class="btn sm" type="button" data-keys aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+    <button class="btn sm" id="viewbtn" type="button" aria-haspopup="true" aria-expanded="false" title="View settings">View ▾</button>
     <button class="btn sm" id="theme" type="button">Light</button>
   </div>
   <div class="prog" id="prog"></div>
@@ -391,9 +425,18 @@ footer.end{color:var(--mute);font-size:15px}
   <div class="toc-h"><b>Contents</b><button class="x" id="tocx" type="button" aria-label="Close contents">×</button></div>
   <div class="toc-p"><div class="bar"><i id="tocbar"></i></div><span id="tocpct">0% read</span></div>
   <nav id="toclist" aria-label="Sections"></nav>
-  <div class="toc-f"><button class="btn sm" id="tocpin" type="button">Hide sidebar</button><button class="btn sm" type="button" data-keys>Shortcuts</button></div>
+  <div class="toc-f"><button class="btn sm" id="tocpin" type="button">Hide sidebar</button><button class="btn sm peekoff" id="peekoff" type="button" title="Stop showing the contents on hover. Turn it back on with H or the View menu.">Turn off hover</button><button class="btn sm" type="button" data-keys>Shortcuts</button></div>
+  <div id="tocrs" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the contents. Drag, or use the arrow keys; double-click resets." title="Drag to resize"></div>
 </aside>
 <div id="tocbg" hidden></div>
+<div id="rail" aria-hidden="true"></div>
+<div id="viewm" role="menu" aria-label="View settings" hidden>
+  <div class="row"><span>Contents sidebar<small>Pinned beside the notes <kbd>T</kbd></small></span><button type="button" class="sw" role="switch" id="swpin" aria-label="Contents sidebar"></button></div>
+  <div class="row"><span>Contents on hover<small>A timeline at the left edge; hover it to peek <kbd>H</kbd></small></span><button type="button" class="sw" role="switch" id="swpeek" aria-label="Contents on hover"></button></div>
+  <div class="row"><span>Text size</span><div class="grp"><button type="button" id="fsdn" aria-label="Smaller text">A−</button><button type="button" id="fsr" aria-label="Default text size">A</button><button type="button" id="fsup" aria-label="Larger text">A+</button></div></div>
+  <div class="row"><span>Sidebar width<small>Or drag the sidebar’s edge</small></span><div class="grp"><button type="button" data-tocw="240">S</button><button type="button" data-tocw="300">M</button><button type="button" data-tocw="400">L</button></div></div>
+  <div class="row"><span>Keyboard shortcuts</span><button type="button" class="btn sm" data-keys>Show</button></div>
+</div>
 <button id="totop" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
 <dialog id="keysd" aria-label="Keyboard shortcuts">
   <h3 style="margin-top:0">Keyboard shortcuts</h3>
@@ -402,7 +445,9 @@ footer.end{color:var(--mute);font-size:15px}
     <tr><td><kbd>J</kbd> / <kbd>L</kbd></td><td>Back or forward 10 seconds</td></tr>
     <tr><td><kbd>C</kbd></td><td>Captions on the video</td></tr>
     <tr><td><kbd>F</kbd></td><td>Full screen video</td></tr>
-    <tr><td><kbd>T</kbd></td><td>Show or hide the contents</td></tr>
+    <tr><td><kbd>T</kbd></td><td>Pin or hide the contents sidebar</td></tr>
+    <tr><td><kbd>H</kbd></td><td>Contents on hover (the timeline at the left edge) on or off</td></tr>
+    <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>Narrower or wider sidebar</td></tr>
     <tr><td><kbd>N</kbd> / <kbd>P</kbd></td><td>Next or previous section</td></tr>
     <tr><td><kbd>G</kbd></td><td>Go to the video</td></tr>
     <tr><td><kbd>+</kbd> / <kbd>−</kbd></td><td>Larger or smaller text</td></tr>
@@ -828,9 +873,9 @@ const copyLog=async()=>{const txt=['build '+BUILD,navigator.userAgent,location.h
 const P={yt:null,ready:false,
  time(){try{return this.ready?this.yt.getCurrentTime()||0:0}catch(e){return 0}},
  playing(){try{return this.ready&&this.yt.getPlayerState()===1}catch(e){return false}},
- play(){if(this.ready){this.yt.playVideo();watch()}},pause(){WD.on=0;if(this.ready)this.yt.pauseVideo()},
+ play(){if(this.ready)this.yt.playVideo()},pause(){if(this.ready)this.yt.pauseVideo()},
  toggle(){this.playing()?this.pause():this.play()},
- seek(t,go=true){if(!this.ready)return;this.yt.seekTo(Math.max(0,t),true);if(go){this.yt.playVideo();watch()}},
+ seek(t,go=true){if(!this.ready)return;this.yt.seekTo(Math.max(0,t),true);if(go)this.yt.playVideo()},
  rate(r){if(this.ready)this.yt.setPlaybackRate(r)}};
 let api=null,apiBlocked=false,pending=null,curId=VID;
 const loadApi=()=>api||(api=new Promise((res,rej)=>{
@@ -861,14 +906,21 @@ $('#ytf').addEventListener('submit',async e=>{e.preventDefault();
   curId=id;
   if(P.yt&&P.ready){P.yt.cueVideoById(id);$('#setup').hidden=true;dock.hidden=false;err.textContent='';return}
   $('#setup').hidden=true;dock.hidden=false;$('#newlink').hidden=false;
-  P.yt=new YT.Player('yt',{width:'100%',height:'100%',videoId:id,
-    playerVars:Object.assign({playsinline:1,rel:0},/^https?:$/.test(location.protocol)?{origin:location.origin}:{}),
-    events:{onReady:()=>{P.ready=true;lg('ready',fsz(),'mode='+mode);bounce(1,false);err.textContent='';P.rate(S.rate);if(pending!=null){P.seek(pending);pending=null}tick()},
-      onStateChange:ev=>{lg('state',ev.data,'t='+P.time().toFixed(1),fsz(),'mode='+mode,document.hidden?'tab-hidden':'');if(ev.data===1||ev.data===2||ev.data===0)WD.on=0;else if(ev.data===3&&!WD.on)watch();updPlay();autoCheck()},
+  /* the embed YouTube documents: our own iframe with the API enabled, our origin, a referrer YouTube can read, and the
+     permissions the player needs; the API then attaches to it. */
+  const q=new URLSearchParams({enablejsapi:1,playsinline:1,rel:0});if(/^https?:$/.test(location.protocol))q.set('origin',location.origin);
+  const fr=document.createElement('iframe');fr.id='yt';fr.title='YouTube video player';fr.src='https://www.youtube.com/embed/'+id+'?'+q;
+  fr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  fr.referrerPolicy='strict-origin-when-cross-origin';fr.allowFullscreen=true;$('#yt').replaceWith(fr);
+  P.yt=new YT.Player(fr,{
+    events:{onReady:()=>{P.ready=true;lg('ready',fsz(),'mode='+mode);err.textContent='';P.rate(S.rate);if(pending!=null){P.seek(pending);pending=null}tick()},
+      onStateChange:ev=>{lg('state',ev.data,'t='+P.time().toFixed(1),fsz(),'mode='+mode,document.hidden?'tab-hidden':'');updPlay();autoCheck()},
+      onAutoplayBlocked:()=>{lg('autoplay blocked');toast('Your browser wants the first play to come from the video itself: press ▶ on the video once. After that, every button here works.')},
       onPlaybackRateChange:syncRate,
       onError:ev=>{lg('error',ev.data);ytError(ev.data)}}});
-  lg('player created',id,fsz(),'mode='+S.mode);
+  /* same task as creating the iframe, so it never renders or loads at another size */
   setMode(['inline','top','bottom','left','right','float','mini','audio'].includes(S.mode)?S.mode:'inline');
+  lg('player created',id,fsz(),'mode='+mode);
 });
 $('#newlink').addEventListener('click',()=>{$('#setup').hidden=false;setMode('inline');dock.hidden=true;$('#ytin').focus()});
 const go=t=>{if(P.ready){P.seek(t);return}
@@ -886,13 +938,13 @@ const clamp=(v,a,b)=>Math.min(Math.max(v,a),Math.max(a,b));
 const PK={float:['fx','fy'],mini:['mx','my']};
 const geom=()=>{const e=eff();
   if(S.ndw==null)S.ndw=Math.round(innerWidth*0.5);if(S.ndh==null)S.ndh=Math.round(innerWidth*9/16+49+12+150);
-  S.dw=clamp(S.dw,260,innerWidth*0.6);S.dh=clamp(S.dh,120,innerHeight*0.5);S.ndw=clamp(S.ndw,140,innerWidth*0.7);S.ndh=clamp(S.ndh,160,innerHeight*0.75);S.fw=clamp(S.fw,240,innerWidth-16);S.mw=clamp(S.mw,260,innerWidth-16);
+  S.dw=clamp(S.dw,260,innerWidth*0.6);S.dh=clamp(S.dh,200,innerHeight*0.5);S.ndw=clamp(S.ndw,210,innerWidth*0.7);S.ndh=clamp(S.ndh,49+200+14+60,innerHeight*0.8);S.fw=clamp(S.fw,Math.min(356,innerWidth-16),innerWidth-16);S.mw=clamp(S.mw,260,innerWidth-16);
   if(S.iw!=null&&S.iw<360)S.iw=360;
   slot.style.maxWidth=S.iw!=null?S.iw+'px':'';
   for(const [k,v] of [['--dw',S[DW()]],['--dh',S[DH()]],['--fw',S.fw],['--mw',S.mw]])dock.style.setProperty(k,v+'px');
   const bar=$('#dkbar').offsetHeight||49,col=(e==='top'||e==='bottom')&&!narrow();
-  if(S.sw!=null)S.sw=clamp(S.sw,160,innerWidth-220);
-  const hmax=(e==='left'||e==='right'?innerHeight:S[DH()])-bar-14-60;if(S.sh!=null)S.sh=clamp(S.sh,90,hmax);
+  if(S.sw!=null)S.sw=clamp(S.sw,200,innerWidth-220);
+  const hmax=(e==='left'||e==='right'?innerHeight:S[DH()])-bar-14-60;if(S.sh!=null)S.sh=clamp(S.sh,200,hmax);
   if(col&&S.sw!=null)dock.style.setProperty('--sw',S.sw+'px');else dock.style.removeProperty('--sw');
   if(!col&&S.sh!=null)dock.style.setProperty('--sh',S.sh+'px');else dock.style.removeProperty('--sh');
   dock.style.setProperty('--op',S.op);
@@ -970,7 +1022,7 @@ $('#hs').addEventListener('pointerdown',e=>{const el=e.target.closest('.h');if(!
     else if(m==='inline')S.iw=Math.round(2*(x-(r.left+r.width/2)));
     else if(m==='mini'){if(hd==='e')S.mw=x-r.left;else{S.mw=clamp(r.right-x,260,innerWidth-16);S.mx=r.right-S.mw}}
     else if(m==='float'){let w=hd.includes('e')?x-r.left:hd.includes('w')?r.right-x:hd==='s'?(y-r.top-barH)*16/9:(r.bottom-y-barH)*16/9;
-      w=clamp(w,240,innerWidth-16);const nh=w*9/16+barH;S.fw=w;S.fx=hd.includes('w')?r.right-w:r.left;S.fy=hd.includes('n')?r.bottom-nh:r.top}
+      w=clamp(w,Math.min(356,innerWidth-16),innerWidth-16);const nh=w*9/16+barH;S.fw=w;S.fx=hd.includes('w')?r.right-w:r.left;S.fy=hd.includes('n')?r.bottom-nh:r.top}
     geom()},()=>el.classList.remove('act'))});
 /* divider between the video and the transcript */
 const sp=$('#dksp'),spCol=()=>{const e=eff();return(e==='top'||e==='bottom')&&!narrow()};
@@ -984,7 +1036,7 @@ $('#grip').addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[
   if(!PK[eff()])setMode('float');const k=PK[eff()];
   if(e.shiftKey){const key=eff()==='mini'?'mw':'fw';S[key]+=(d[0]||-d[1])*40}else{S[k[0]]+=d[0]*30;S[k[1]]+=d[1]*30}geom();save()});
 /* size presets, corners, see-through */
-const SIZES={s:{fw:320,mw:300,dw:320,dh:150,iw:640,ndw:.38,ndh:.45},m:{fw:480,mw:380,dw:420,dh:220,iw:900,ndw:.5,ndh:.58},l:{fw:720,mw:480,dw:560,dh:300,iw:null,ndw:.65,ndh:.72}};
+const SIZES={s:{fw:356,mw:300,dw:320,dh:200,iw:640,ndw:.38,ndh:.45},m:{fw:480,mw:380,dw:420,dh:220,iw:900,ndw:.5,ndh:.58},l:{fw:720,mw:480,dw:560,dh:300,iw:null,ndw:.65,ndh:.72}};
 const setSize=s=>{const z=SIZES[s],e=eff();if(e==='float')S.fw=z.fw;else if(e==='mini')S.mw=z.mw;else if(e==='left'||e==='right'){if(narrow())S.ndw=Math.round(z.ndw*innerWidth);else S.dw=z.dw}else if(e==='top'||e==='bottom'){if(narrow())S.ndh=Math.round(z.ndh*innerHeight);else S.dh=z.dh}else S.iw=z.iw;save();geom();geom();layoutPad()};
 const corner=c=>{if(!PK[eff()])setMode('float');const k=PK[eff()],w=dock.offsetWidth,h=dock.offsetHeight;
   S[k[0]]=c[1]==='l'?8:innerWidth-w-8;S[k[1]]=c[0]==='t'?8:innerHeight-h-8;geom();save()};
@@ -1044,7 +1096,7 @@ const buildToc=()=>{const nCheck=$$('#clist input').length,done=$$('#clist input
   $('#toclist').innerHTML=`<div class="tg">Watch</div>${tocItem('watch','▶','The video','Load it, dock it, play it','')}
   <div class="tg">The story · ${storyS.length} parts</div>${storyS.map((s,i)=>tocItem(s.id,i+1,SHORT[s.id]||s.id,s.querySelector('h2').dataset.t,`<button type="button" class="tm" data-seek="${s.dataset.ch}" aria-label="Play ${esc(SHORT[s.id])} from ${fmt(+s.dataset.ch)}">${fmt(+s.dataset.ch)}</button>`)).join('')}
   <div class="tg">Reference</div>${refS.map(([id,ti,sub])=>{const c=id==='prompts'?$$('#plist .prompt').length:id==='checklist'?done+'/'+nCheck:id==='glossary'?$$('#gl dt').length:id==='slides'?F.length:id==='transcript'?TR.length+' lines':'';
-    return tocItem(id,'§',ti,sub,c!==''?`<span class="c">${c}</span>`:'')}).join('')}`;
+    return tocItem(id,'•',ti,sub,c!==''?`<span class="c">${c}</span>`:'')}).join('')}`;
   markToc()};
 let curSec=null;
 const markToc=()=>{$$('#toclist .ti').forEach(a=>{a.classList.toggle('on',a.dataset.id===curSec);a.classList.toggle('read',readSet.has(a.dataset.id))})};
@@ -1064,23 +1116,72 @@ const onScroll=()=>{const doc=document.documentElement,max=doc.scrollHeight-inne
     const i=storyS.indexOf(c);$('#wt').textContent=i>=0?SHORT[c.id]:c.id==='watch'?'Video':(refS.find(r=>r[0]===c.id)||[,'Notes'])[1];
     $('#ws').textContent=i>=0?`Part ${i+1} of ${storyS.length} · ${c.querySelector('h2').dataset.t}`:c.id==='watch'?'Ambitious prompting · Chase AI':'Reference';
     const on=$('#toclist .ti.on');if(on&&tocPinned())on.scrollIntoView({block:'nearest'})}
-  $('#totop').hidden=scrollY<innerHeight*1.5;
+  $('#totop').hidden=scrollY<innerHeight*1.5;railMark();
   if(curSec&&curSec!==lastSaved){lastSaved=curSec;try{localStorage.setItem('apn-pos',curSec)}catch(e){}}};
 let sTick=false;addEventListener('scroll',()=>{if(!sTick){sTick=true;requestAnimationFrame(()=>{sTick=false;onScroll()})}},{passive:true});
-/* sidebar: pinned beside the notes when there is room, a drawer otherwise */
-let tocPref=true;try{tocPref=localStorage.getItem('apn-toc')!=='off'}catch(e){}
+/* sidebar: pinned beside the notes when there is room, a drawer otherwise, and a hover timeline when hidden */
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let tocPref=LS('apn-toc')!=='off',peekPref=LS('apn-peek')!=='off',tocW=+LS('apn-tocw')||300;
+const canHover=matchMedia('(hover:hover) and (pointer:fine)');
 const tocPinned=()=>root.classList.contains('toc-pin');
-const layoutToc=()=>{const avail=innerWidth-padNow.l-padNow.r,pin=tocPref&&avail>=1000&&mode!=='cinema';
-  const was=tocPinned();root.classList.toggle('toc-pin',pin);root.style.setProperty('--tocw',pin?(avail>=1400?'320px':'280px'):'0px');
-  if(pin)closeToc();$('#tocpin').textContent=pin?'Hide sidebar':'Keep sidebar open';$('#tocpin').hidden=!pin&&avail<1000;
-  if(was!==pin)requestAnimationFrame(onScroll)};
-const openToc=()=>{if(tocPinned()){tocPref=false;try{localStorage.setItem('apn-toc','off')}catch(e){}layoutToc();return}
-  root.classList.add('toc-open');$('#tocbg').hidden=false;$('#tocbtn').setAttribute('aria-expanded','true');($('#toclist .ti.on')||$('#toclist .ti')).focus({preventScroll:true});$('#toclist .ti.on')?.scrollIntoView({block:'center'})};
+const avail=()=>innerWidth-padNow.l-padNow.r;
+const roomFor=w=>avail()>=w+640&&mode!=='cinema';
+const layoutToc=()=>{tocW=Math.round(clamp(tocW,220,Math.min(520,innerWidth-80)));root.style.setProperty('--tocpw',tocW+'px');
+  const pin=tocPref&&roomFor(tocW),was=tocPinned();
+  root.classList.toggle('toc-pin',pin);root.style.setProperty('--tocw',pin?tocW+'px':'0px');
+  if(pin){closeToc();closePeek(true)}
+  root.classList.toggle('rail-on',!pin&&peekPref&&canHover.matches&&mode!=='cinema'&&avail()>=700);
+  $('#tocpin').textContent=pin?'Hide sidebar':'Pin sidebar';$('#tocpin').hidden=!pin&&!roomFor(tocW);
+  $('#swpin').setAttribute('aria-checked',String(tocPref));$('#swpeek').setAttribute('aria-checked',String(peekPref));
+  if(was!==pin)requestAnimationFrame(()=>{onScroll();buildRail()});else buildRail()};
+const setPin=v=>{tocPref=v;LS('apn-toc',v?'on':'off');if(v&&!roomFor(tocW))toast('There isn’t room to pin the sidebar at this window size. It opens from the Contents button instead.');layoutToc()};
+const setPeek=v=>{peekPref=v;LS('apn-peek',v?'on':'off');if(!v){closePeek(true);toast('Contents on hover is off. Turn it back on with <kbd>H</kbd> or the View menu.')}else if(!tocPinned())toast('Contents on hover is on: point at the timeline on the left edge.');layoutToc()};
+const openToc=()=>{closePeek(true);root.classList.add('toc-open');$('#tocbg').hidden=false;$('#tocbtn').setAttribute('aria-expanded','true');($('#toclist .ti.on')||$('#toclist .ti')).focus({preventScroll:true});$('#toclist .ti.on')?.scrollIntoView({block:'center'})};
 const closeToc=()=>{if(!root.classList.contains('toc-open'))return;root.classList.remove('toc-open');$('#tocbg').hidden=true;$('#tocbtn').setAttribute('aria-expanded','false')};
-const toggleToc=()=>{if(root.classList.contains('toc-open'))closeToc();else if(!tocPinned()&&tocPref===false&&innerWidth-padNow.l-padNow.r>=1000){tocPref=true;try{localStorage.setItem('apn-toc','on')}catch(e){}layoutToc()}else openToc()};
+/* the Contents button: hides a pinned sidebar, pins it again when there is room, or opens the drawer */
+const toggleToc=()=>{if(root.classList.contains('toc-open'))return closeToc();if(tocPinned())return setPin(false);if(roomFor(tocW))return setPin(true);openToc()};
 $('#tocbtn').addEventListener('click',toggleToc);$('#tocx').addEventListener('click',closeToc);$('#tocbg').addEventListener('click',closeToc);
-$('#tocpin').addEventListener('click',()=>{tocPref=!tocPinned();try{localStorage.setItem('apn-toc',tocPref?'on':'off')}catch(e){}if(tocPref)closeToc();layoutToc()});
-$('#toclist').addEventListener('click',e=>{if(e.target.closest('.tm'))return;if(e.target.closest('.ti'))closeToc()});
+$('#tocpin').addEventListener('click',()=>{closePeek(true);setPin(!tocPinned())});
+$('#peekoff').addEventListener('click',()=>setPeek(false));
+$('#toclist').addEventListener('click',e=>{if(e.target.closest('.tm'))return;if(e.target.closest('.ti')){closeToc();closePeek(true)}});
+/* peek: hover the rail to slide the contents out; leave it to slide back */
+let peekT=null;
+const openPeek=()=>{clearTimeout(peekT);if(tocPinned()||root.classList.contains('toc-open')||!root.classList.contains('rail-on'))return;
+  if(!root.classList.contains('toc-peek')){root.classList.add('toc-peek');$('#toclist .ti.on')?.scrollIntoView({block:'center'})}};
+const closePeek=now=>{clearTimeout(peekT);if(now)root.classList.remove('toc-peek');else peekT=setTimeout(()=>root.classList.remove('toc-peek'),350)};
+const rail=$('#rail');
+rail.addEventListener('pointerenter',()=>{clearTimeout(peekT);peekT=setTimeout(openPeek,120)});
+rail.addEventListener('pointerleave',()=>{if(root.classList.contains('toc-peek'))closePeek();else clearTimeout(peekT)});
+$('#toc').addEventListener('pointerenter',()=>clearTimeout(peekT));
+$('#toc').addEventListener('pointerleave',()=>{if(root.classList.contains('toc-peek')&&!document.body.classList.contains('dragging'))closePeek()});
+rail.addEventListener('click',e=>{const tk=e.target.closest('.tk');if(tk){document.getElementById(tk.dataset.id).scrollIntoView({behavior:smooth});return}
+  const r=rail.getBoundingClientRect();scrollTo({top:(e.clientY-r.top)/r.height*(document.documentElement.scrollHeight)-innerHeight/3,behavior:smooth})});
+/* the rail is a map of the whole page: one mark per section at its place, plus the part you are looking at */
+const buildRail=()=>{if(!root.classList.contains('rail-on'))return;const H=document.documentElement.scrollHeight;
+  rail.innerHTML='<div class="vw"></div>'+allS.filter(Boolean).map(s=>{const st=storyS.includes(s),nm=st?SHORT[s.id]:s.id==='watch'?'The video':(refS.find(r=>r[0]===s.id)||[,s.id])[1];
+    return `<button type="button" class="tk${st?'':' ref'}" data-id="${s.id}" style="top:${(s.getBoundingClientRect().top+scrollY)/H*100}%" title="${esc(nm)}" tabindex="-1"></button>`}).join('');railMark()};
+const railMark=()=>{if(!root.classList.contains('rail-on'))return;const H=document.documentElement.scrollHeight,vw=rail.querySelector('.vw');
+  if(vw){vw.style.top=scrollY/H*100+'%';vw.style.height=innerHeight/H*100+'%'}
+  rail.querySelectorAll('.tk').forEach(k=>{k.classList.toggle('on',k.dataset.id===curSec);k.classList.toggle('read',readSet.has(k.dataset.id));k.classList.toggle('live',!!$('#toclist .ti.live[data-id="'+k.dataset.id+'"]'))})};
+let rbT;new ResizeObserver(()=>{clearTimeout(rbT);rbT=setTimeout(buildRail,200)}).observe(document.body);
+addEventListener('scroll',railMark,{passive:true});
+/* resize the sidebar by dragging its edge */
+const tocrs=$('#tocrs');
+tocrs.addEventListener('pointerdown',e=>{if(e.button!==0)return;const left=$('#toc').getBoundingClientRect().left;tocrs.classList.add('act');
+  drag(e,ev=>{tocW=ev.clientX-left;layoutToc()},()=>{tocrs.classList.remove('act');LS('apn-tocw',tocW);if(!$('#toc').matches(':hover'))closePeek()})});
+tocrs.addEventListener('dblclick',()=>{tocW=300;LS('apn-tocw',300);layoutToc()});
+tocrs.addEventListener('keydown',e=>{const d={ArrowLeft:-20,ArrowRight:20}[e.key];if(!d)return;e.preventDefault();tocW+=d;LS('apn-tocw',tocW);layoutToc()});
+const setTocW=w=>{tocW=w;LS('apn-tocw',tocW);layoutToc();if(!tocPinned()&&!root.classList.contains('toc-open'))toast('Sidebar width set. It shows when the sidebar is pinned, peeked or opened.')};
+/* view menu */
+const viewm=$('#viewm'),vbtn=$('#viewbtn');
+const closeView=()=>{viewm.hidden=true;vbtn.setAttribute('aria-expanded','false')};
+vbtn.addEventListener('click',e=>{e.stopPropagation();if(!viewm.hidden)return closeView();viewm.hidden=false;vbtn.setAttribute('aria-expanded','true');
+  const r=vbtn.getBoundingClientRect();viewm.style.left=Math.max(8,Math.min(r.right-viewm.offsetWidth,innerWidth-viewm.offsetWidth-8))+'px';viewm.style.top=(r.bottom+6)+'px'});
+document.addEventListener('click',e=>{if(!viewm.hidden&&!viewm.contains(e.target)&&e.target!==vbtn)closeView()});
+$('#swpin').addEventListener('click',()=>setPin(!tocPref));
+$('#swpeek').addEventListener('click',()=>setPeek(!peekPref));
+viewm.addEventListener('click',e=>{const b=e.target.closest('[data-tocw]');if(b)setTocW(+b.dataset.tocw)});
+canHover.addEventListener?.('change',layoutToc);
 addEventListener('resize',layoutToc);window.__lt=layoutToc;
 /* previous / next at the end of each story part, and a link icon on every heading */
 storyS.forEach((s,i)=>{const pv=storyS[i-1],nx=storyS[i+1];
@@ -1092,8 +1193,8 @@ document.addEventListener('click',async e=>{const a=e.target.closest('.anc');if(
 $('#totop').addEventListener('click',()=>scrollTo({top:0,behavior:smooth}));
 let fs=17;try{fs=+localStorage.getItem('apn-fs')||17}catch(e){}
 const setFs=v=>{fs=Math.max(14,Math.min(22,v));root.style.setProperty('--fs',fs+'px');try{localStorage.setItem('apn-fs',fs)}catch(e){}};setFs(fs);
-$('#fsup').addEventListener('click',()=>setFs(fs+1));$('#fsdn').addEventListener('click',()=>setFs(fs-1));
-const keysd=$('#keysd');document.addEventListener('click',e=>{if(e.target.closest('[data-keys]')){closeToc();keysd.showModal()}});
+$('#fsup').addEventListener('click',()=>setFs(fs+1));$('#fsdn').addEventListener('click',()=>setFs(fs-1));$('#fsr').addEventListener('click',()=>setFs(17));
+const keysd=$('#keysd');document.addEventListener('click',e=>{if(e.target.closest('[data-keys]')){closeToc();closePeek(true);closeView();keysd.showModal()}});
 /* pick up where you left off */
 setTimeout(()=>{let pos=null;try{pos=localStorage.getItem('apn-pos')}catch(e){}
   const s=pos&&pos!=='watch'&&!location.hash&&document.getElementById(pos);
@@ -1102,20 +1203,7 @@ setTimeout(()=>{let pos=null;try{pos=localStorage.getItem('apn-pos')}catch(e){}
 /* the clock: everything that follows the video */
 const smooth=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 const cc=$('#cc'),dkline=$('#dkline'),dktr=$('#dktr'),nowEl=$('#now'),ytl=$('#ytlink');
-/* stall watchdog: if a play request is still loading after a few seconds, nudge the player the way a layout change does, then reload the stream, then explain */
-const WD={on:0,step:0};
-const watch=()=>{WD.on=Date.now();WD.step=0};
-/* shrink the player and restore it, n times: the same thing a layout change does to it */
-const bounce=(n,play)=>{const f=ifr();if(!f)return;let i=0;lg('bounce',n,play?'+play':'');
-  const step=()=>{const shrink=i%2===0;f.style.width=shrink?'55%':'';f.style.height=shrink?'55%':'';i++;
-    if(i<n*2)setTimeout(step,800);else if(play){try{P.yt.playVideo()}catch(e){}}};step()};
-const wdTick=()=>{if(!WD.on||!P.ready)return;let s;try{s=P.yt.getPlayerState()}catch(e){return}
-  if(s===1){WD.on=0;return}const age=Date.now()-WD.on;
-  if(WD.step===0&&age>3000){WD.step=1;lg('stuck: bounce');bounce(2,true)}
-  else if(WD.step===1&&age>9000){WD.step=2;lg('stuck: reload stream');try{P.yt.loadVideoById({videoId:curId,startSeconds:P.time()})}catch(e){}}
-  else if(WD.step===2&&age>16000){WD.on=0;lg('stuck: gave up');if(mode==='mini'||mode==='audio')setMode('float');
-    toast(`The video is stuck loading. Tap the ▶ inside the video itself (some phones only start it from there), or <a href="${ytAt(P.time())}" target="_blank" rel="noopener">open it on YouTube</a>. <button type="button" class="btn" data-copylog>Copy player log</button>`)}};
-const tick=()=>{if(!P.ready)return;wdTick();const t=P.time();
+const tick=()=>{if(!P.ready)return;const t=P.time();
   if(S.skip&&t>=SP[0]&&t<SP[1]-0.5){P.yt.seekTo(SP[1],true);return}
   nowEl.textContent=fmt(t)+' / '+fmt(DUR);
   if(!seeking){seekR.value=t;$('#dktime').textContent=fmt(t)+' / '+fmt(DUR)}
@@ -1128,13 +1216,13 @@ const tick=()=>{if(!P.ready)return;wdTick();const t=P.time();
   const ai=idxAt(AN,t+0.2,a=>a.t);
   if(ai!==lastA){AN[lastA]?.el.classList.remove('here');const was=lastA;lastA=ai;const a=AN[ai];
     if(a){a.el.classList.add('here');if(was!==-1&&S.follow&&P.playing()&&Date.now()-userScrollAt>5000&&mode!=='cinema')a.el.scrollIntoView({block:'center',behavior:smooth})}}
-  const lc=CH[ch]?CH[ch].t:-1;if(lc!==lastLive){lastLive=lc;let best=null;storyS.forEach(s=>{if(+s.dataset.ch<=t+0.5)best=s.id});$$('#toclist .ti').forEach(a=>a.classList.toggle('live',a.dataset.id===best&&P.time()>0))}
+  const lc=CH[ch]?CH[ch].t:-1;if(lc!==lastLive){lastLive=lc;let best=null;storyS.forEach(s=>{if(+s.dataset.ch<=t+0.5)best=s.id});$$('#toclist .ti').forEach(a=>a.classList.toggle('live',a.dataset.id===best&&P.time()>0));railMark()}
   ytl.href=ytAt(t);updPlay()};
 let lastLive=null;
 setInterval(tick,250);
 
 /* tell the reader when a newer copy of this page is online (browsers may keep an old copy for a while) */
-const BUILD='20261219200347';
+const BUILD='20261219202354';
 const checkNew=async()=>{if(!/^https?:$/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
     if(m&&m[1]!==BUILD&&m[1]!=='__BUILD__')toast('A newer version of these notes is online. <a href="'+location.pathname+'?v='+Date.now()+'">Reload to get it</a>.')}catch(e){}};
@@ -1152,12 +1240,12 @@ document.addEventListener('click',e=>{
 /* keys */
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;
   if(lb.classList.contains('show')){if(e.key==='ArrowRight')show(cur+1);else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='Escape')closeLb();return}
-  if(e.key==='Escape'){if(root.classList.contains('toc-open'))closeToc();else if(!lmenu.hidden)closeMenu();else if(mode==='cinema')setMode(prevMode==='cinema'?'inline':prevMode);return}
+  if(e.key==='Escape'){if(!viewm.hidden)closeView();else if(root.classList.contains('toc-peek'))closePeek(true);else if(root.classList.contains('toc-open'))closeToc();else if(!lmenu.hidden)closeMenu();else if(mode==='cinema')setMode(prevMode==='cinema'?'inline':prevMode);return}
   if(e.key==='?'){keysd.showModal();return}if(e.key==='+'||e.key==='='){setFs(fs+1);return}if(e.key==='-'){setFs(fs-1);return}
   const k=e.key.toLowerCase();
   if(k==='k')P.toggle();else if(k==='j')P.seek(P.time()-10,P.playing());else if(k==='l')P.seek(P.time()+10,P.playing());
   else if(k==='c'){S.cc=!S.cc;save();ccSync()}else if(k==='f'&&P.yt)fullscreen()
-  else if(k==='t')toggleToc();else if(k==='g')$('#watch').scrollIntoView({behavior:smooth});
+  else if(k==='t')toggleToc();else if(k==='h')setPeek(!peekPref);else if(e.key==='['||e.key===']'){tocW+=e.key===']'?20:-20;LS('apn-tocw',tocW);layoutToc()}else if(k==='g')$('#watch').scrollIntoView({behavior:smooth});
   else if(k==='n'||k==='p'){const L=allS.filter(Boolean),i=L.findIndex(s=>s.id===curSec),nx=L[Math.max(0,Math.min(L.length-1,i+(k==='n'?1:-1)))];nx.scrollIntoView({behavior:smooth})}});
 
 /* lightbox */
