@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Ambitious prompting video notes</title>
-<meta name="claude:search" content="Study notes for an 11-minute video on ambitious prompting: asking AI for 100x results instead of small improvements. Paste the YouTube link to play the video, then dock it top, bottom, left or right, float it, shrink it to audio only, or open it in cinema view while the notes scroll along with the narration. Dark charcoal page with coral accents, slides from the video beside each paragraph, charts, copyable prompts, a checklist and a glossary.">
+<meta name="claude:search" content="Study notes for an 11-minute video on ambitious prompting: asking AI for 100x results instead of small improvements. Press Play video, then dock it top, bottom, left or right, float it, shrink it to audio only, or open it in cinema view while the notes scroll along with the narration. Dark charcoal page with coral accents, slides from the video beside each paragraph, charts, copyable prompts, a checklist and a glossary.">
 <script>try{const m=localStorage.getItem('apn-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
@@ -140,7 +140,7 @@ h2:hover .anc,.anc:focus{opacity:1}
 #keysd table{border-collapse:collapse;width:100%;margin:8px 0 14px}
 #keysd td{padding:6px 8px;border-bottom:1px solid var(--line);font-size:15px}
 kbd{font:600 13px "Geist Mono",monospace;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px}
-@media print{.top,#toc,#tocbg,#dock,#watch,#totop,#dz,#lmenu,.pn,.anc,.tc,#transcript .search{display:none!important}body{padding:0!important;background:#fff;color:#000}.alt{background:none}}
+@media print{.top,#toc,#tocbg,#dock,#player,#totop,#dz,#lmenu,.pn,.anc,.tc,#transcript .search{display:none!important}body{padding:0!important;background:#fff;color:#000}.alt{background:none}}
 
 /* hero */
 .hero{padding-top:clamp(20px,3vw,40px);padding-bottom:10px}
@@ -148,7 +148,7 @@ kbd{font:600 13px "Geist Mono",monospace;background:var(--card);border:1px solid
 .lede{font-size:19px;max-width:64ch;margin:12px 0 0}
 
 /* setup card */
-#watch{padding-top:14px}
+
 .setup{position:relative;border-radius:16px;overflow:hidden;background:#0b0b0b;color:#f1ece4;aspect-ratio:16/9;display:grid;place-items:center;padding:clamp(16px,3vw,40px)}
 @media(max-width:700px){.setup{aspect-ratio:auto}}
 .setup>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18}
@@ -338,17 +338,9 @@ body.dragging,body.dragging .dk-bar{cursor:grabbing}
 blockquote{margin:14px 0;padding:12px 18px;border-left:4px solid var(--acc);background:var(--tint);border-radius:0 10px 10px 0;font-size:18px}
 blockquote[data-t]{margin-inline:0;padding:12px 18px}
 blockquote small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
-.fig{margin:6px 0 16px}
-.fig .imgs{display:grid;gap:8px}
-.fig.duo .imgs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .zoom{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;background:#000}
 .zoom:hover{border-color:var(--acc)}
 .zoom img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.fig figcaption{font-size:14px;color:var(--mute);line-height:1.45;margin-top:6px}
-@container (min-width:620px){
- .fig.r{float:right;width:46%;margin:6px 0 14px 26px}
- .fig.l{float:left;width:46%;margin:6px 26px 14px 0}
-}
 .clear{clear:both}
 .prose section::after{content:"";display:table;clear:both}
 .prose section+section{margin-top:clamp(36px,5vw,64px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
@@ -414,34 +406,39 @@ dt{font-weight:650;padding-right:16px}
 #lb .n{color:#aaa;font:500 13px "Geist Mono",monospace}
 footer.end{color:var(--mute);font-size:15px}
 </style>
+<link rel="stylesheet" href="reader.css">
+<script defer src="cover.js"></script>
 </head>
 <body>
 
 <a class="skip" href="#story">Skip to the notes</a>
 <div class="top"><div class="wrap">
-  <button class="btn sm" id="tocbtn" type="button" aria-controls="toc" aria-expanded="false" title="Contents (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="t">Contents</span></button>
-  <div class="where" aria-live="polite"><b id="wt">Video</b><span id="ws">Ambitious prompting · Chase AI</span></div>
+  <button class="btn sm" id="tocbtn" aria-label="Toggle contents" type="button" aria-controls="toc" aria-expanded="false" title="Contents (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="t">Contents</span></button>
+  <div class="where" aria-live="polite"><a href="#watch">Ambitious prompting</a><span id="ws"></span><b id="wt">Overview</b></div>
   <div class="tools">
-    <button class="btn sm" id="viewbtn" type="button" aria-haspopup="true" aria-expanded="false" title="View settings">View ▾</button>
-    <button class="btn sm" id="theme" type="button">Light</button>
+    <a class="btn sm transcript-link" href="#transcript" aria-label="Transcript"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5H20M5 10H20M5 15H15M5 20H11"/></svg><span>Transcript</span></a>
+    <button class="btn sm" id="viewbtn" type="button" aria-controls="viewm" aria-expanded="false" title="View settings" aria-label="View settings"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7H7M11 7H21M3 17H14M18 17H21M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg><span>View</span></button>
+    <button class="btn sm" id="theme" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button>
   </div>
   <div class="prog" id="prog"></div>
 </div></div>
 <aside id="toc" aria-label="Contents">
-  <div class="toc-h"><b>Contents</b><button class="x" id="tocx" type="button" aria-label="Close contents">×</button></div>
-  <div class="toc-p"><div class="bar"><i id="tocbar"></i></div><span id="tocpct">0% read</span></div>
+  <div class="toc-h"><a class="brand" href="#watch"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 6 14 9v20L2 25ZM30 6 18 9v20l12-4Z" fill="currentColor"/><path d="M11 2 23 5 16 7 4 4Z" fill="currentColor"/></svg>Video Notes</a><button class="x" id="tocx" type="button" aria-label="Close contents">×</button></div>
+
   <nav id="toclist" aria-label="Sections"></nav>
-  <div class="toc-f"><button class="btn sm" id="tocpin" type="button">Hide sidebar</button><button class="btn sm" id="tocside" type="button" title="Move the contents to the other side (S)">⇄ Left</button><button class="btn sm peekoff" id="peekoff" type="button" title="Stop showing the contents on hover. Turn it back on with H or the View menu.">Turn off hover</button><button class="btn sm" type="button" data-keys>Shortcuts</button></div>
+  <div class="toc-p"><span id="tocpct">0% read</span></div>
+  <div class="toc-f"><button class="btn sm" id="tocpin" title="Toggle sidebar" type="button">Hide</button><button class="btn sm" id="tocside" type="button" title="Move the contents to the other side (S)">⇄ Left</button><button class="btn sm peekoff" id="peekoff" type="button" title="Stop showing the contents on hover. Turn it back on with H or the View menu.">Turn off hover</button><button class="btn sm" type="button" data-keys title="Keyboard shortcuts" aria-label="Keyboard shortcuts">Keys</button></div>
   <div id="tocrs" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the contents. Drag, or use the arrow keys; double-click resets." title="Drag to resize"></div>
 </aside>
 <div id="tocbg" hidden></div>
 <div id="rail" aria-hidden="true"></div>
-<div id="viewm" role="menu" aria-label="View settings" hidden>
+<div id="viewm" role="group" aria-label="View settings" hidden>
   <div class="row"><span>Contents sidebar<small>Pinned beside the notes <kbd>T</kbd></small></span><button type="button" class="sw" role="switch" id="swpin" aria-label="Contents sidebar"></button></div>
   <div class="row"><span>Contents on hover<small>A timeline at the left edge; hover it to peek <kbd>H</kbd></small></span><button type="button" class="sw" role="switch" id="swpeek" aria-label="Contents on hover"></button></div>
   <div class="row"><span>Text size</span><div class="grp"><button type="button" id="fsdn" aria-label="Smaller text">A−</button><button type="button" id="fsr" aria-label="Default text size">A</button><button type="button" id="fsup" aria-label="Larger text">A+</button></div></div>
   <div class="row"><span>Contents side<small>Sidebar, hover panel and timeline <kbd>S</kbd></small></span><div class="grp" id="sidegrp"><button type="button" data-side="left" aria-pressed="false">Left</button><button type="button" data-side="right" aria-pressed="true">Right</button></div></div>
   <div class="row"><span>Sidebar width<small>Or drag the sidebar’s edge</small></span><div class="grp"><button type="button" data-tocw="240">S</button><button type="button" data-tocw="300">M</button><button type="button" data-tocw="400">L</button></div></div>
+  <div class="row"><span>Chapter descriptions</span><button class="sw" id="showDesc" type="button" role="switch" aria-label="Chapter descriptions"></button></div>
   <div class="row"><span>Keyboard shortcuts</span><button type="button" class="btn sm" data-keys>Show</button></div>
 </div>
 <button id="totop" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
@@ -465,28 +462,23 @@ footer.end{color:var(--mute);font-size:15px}
   <form method="dialog"><button class="btn">Close</button></form>
 </dialog>
 
-<header class="band hero"><div class="wrap">
-  <p class="meta">Video notes · Chase AI · 11:24</p>
-  <h1>Asking AI for “100× faster” instead of “faster” made his video editor up to 315× quicker</h1>
-  <p class="lede">The whole technique fits in three words: <strong>ask for more.</strong> Play the video below and dock it wherever you like. The notes scroll along with it, and every paragraph and picture jumps the video to its moment.</p>
+<header class="band hero" id="watch"><div class="wrap">
+  <canvas id="cover" aria-hidden="true"></canvas>
+  <div class="intro">
+    <p class="meta"><span>Chase AI</span><i></i><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2"/></svg> 11:24<i></i><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21"/></svg> 11 chapters</p>
+    <h1>Ambitious<br>prompting<span>.</span></h1>
+    <p class="lede">Asking AI for “100× faster” instead of “faster” made one task in Chase’s video editor up to <strong>315× quicker.</strong></p>
+    <div class="actions">
+      <button class="btn on" id="start" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4 20 12 6 20Z"/></svg><span>Play video</span></button>
+      <a class="btn" href="#s-claim"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21"/></svg> Read notes</a>
+      <button class="btn" id="settings" type="button" aria-controls="controls" aria-expanded="false" title="Player settings and video link" aria-label="Player settings and video link">···</button>
+    </div>
+    <div class="note" id="yterr" role="status"></div>
+  </div>
 </div></header>
 
-<section class="band" id="watch"><div class="wrap">
+<section class="band" id="player" aria-label="Video player"><div class="wrap">
   <div id="slot">
-    <div class="setup" id="setup">
-      <img src="frames/hero315.jpg" alt="">
-      <div class="in">
-        <h3>Load the video from YouTube</h3>
-        <p>Copy this link, paste it into the box below, and press Load. The video then plays straight from YouTube.</p>
-        <div class="lbl">The video’s link</div>
-        <div class="row"><input readonly value="https://www.youtube.com/watch?v=bs5dZr_g2NU" aria-label="The video’s link"><button class="btn" id="copylink" type="button">Copy link</button></div>
-        <form class="row" id="ytf" novalidate>
-          <input id="ytin" type="url" inputmode="url" autocomplete="off" placeholder="Paste the YouTube link here" aria-label="Paste the YouTube link here">
-          <button class="btn on" type="submit">Load video</button>
-        </form>
-        <div class="note" id="yterr" role="status"></div>
-      </div>
-    </div>
     <div id="dock" class="m-inline" hidden>
       <div class="dk-bar" id="dkbar">
         <span class="grip" id="grip" tabindex="0" role="button" aria-label="Move the player. Drag it, or use the arrow keys; Shift with arrows resizes."><svg viewBox="0 0 12 20" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="4" r="1.7"/><circle cx="9" cy="4" r="1.7"/><circle cx="3" cy="10" r="1.7"/><circle cx="9" cy="10" r="1.7"/><circle cx="3" cy="16" r="1.7"/><circle cx="9" cy="16" r="1.7"/></g></svg></span>
@@ -511,6 +503,21 @@ footer.end{color:var(--mute);font-size:15px}
     <div class="ph"><img src="frames/hero315.jpg" alt=""><div><p id="phmsg"></p><button class="btn on" id="phback" type="button">Bring the video back here</button></div></div>
   </div>
 
+  <div id="controls" hidden>
+    <div class="setup" id="setup">
+
+      <div class="in">
+        <h3>YouTube link</h3>
+        <p>Play the original video or enter another link. Timestamps match the original.</p>
+        <div class="lbl">The video’s link</div>
+        <div class="row"><input readonly value="https://www.youtube.com/watch?v=bs5dZr_g2NU" aria-label="The video’s link"><button class="btn" id="copylink" type="button">Copy link</button></div>
+        <form class="row" id="ytf" novalidate>
+          <input id="ytin" type="url" inputmode="url" autocomplete="off" placeholder="Paste the YouTube link here" aria-label="Paste the YouTube link here">
+          <button class="btn on" type="submit">Load video</button>
+        </form>
+
+      </div>
+    </div>
   <div class="tool">
     <div class="lbl">Where the video sits</div>
     <div class="modes" id="pmodes"></div>
@@ -529,22 +536,33 @@ footer.end{color:var(--mute);font-size:15px}
       <span class="clock" id="now">0:00 / 11:24</span>
     </div>
     <div class="chap" id="chap" aria-label="Chapters"></div>
-    <div class="stats">
-      <div class="stat"><b>315×</b><span>faster preparing the same 55 clips again (42.5 s → 0.135 s)</span></div>
-      <div class="stat"><b>4 min → 3 s</b><span>to see an edit (review render → live preview)</span></div>
-      <div class="stat"><b>23 → 67</b><span>of 68 layout errors caught</span></div>
-      <div class="stat"><b>89 → 49 min</b><span>chapter assignment to first full storyboard</span></div>
-    </div>
   </div>
+  </div>
+
 </div></section>
 
 <main class="band alt" id="story"><div class="prose">
 
 <section id="s-claim" data-ch="0">
   <h2>Asking for more is the whole technique</h2>
-  <p data-t="0">Chase opens with a blunt claim: a lack of ambition in how you prompt is “absolutely killing” the results you get from AI. The fix is so simple that “you’re probably going to think that it’s stupid”, but the results are real. When he applied it to his own AI video editor, one feature got <strong>315 times faster</strong>.</p>
-  <figure class="fig r" data-f="hero315"></figure>
+  <p data-t="0">Chase opens with a blunt claim: a lack of ambition in how you prompt is “absolutely killing” the results you get from AI. The fix is so simple that “you’re probably going to think that it’s stupid”, but the results are real. When he applied it to his own AI video editor, one feature got <strong class="quantity">315 times faster</strong>.</p>
+  <figure class="benchmark">
+    <figcaption>Preparing the same 55 clips <button type="button" class="tc" data-seek="19">0:19</button></figcaption>
+    <div class="comparison">
+      <div class="measure"><span>Before</span><b>42.487 s</b><span>After</span><b>0.135 s</b></div>
+      <strong>315× <small>faster</small></strong>
+    </div>
+    <button type="button" class="source" data-frame="hero315">View original slide <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></button>
+  </figure>
   <p data-t="25">He isn’t the only one saying it. Some of “the biggest players in the AI game” are pushing the same idea, which he calls <strong>ambitious prompting</strong>. Before showing his own results, he lets three of them make the case.</p>
+  <details class="metrics"><summary>Results at a glance</summary>
+    <div class="stats">
+      <div class="stat"><b>315×</b><span>faster preparing the same 55 clips again (42.5 s → 0.135 s)</span></div>
+      <div class="stat"><b>4 min → 3 s</b><span>to see an edit (review render → live preview)</span></div>
+      <div class="stat"><b>23 → 67</b><span>of 68 layout errors caught</span></div>
+      <div class="stat"><b>89 → 49 min</b><span>chapter assignment to first full storyboard</span></div>
+    </div>
+  </details>
 </section>
 
 <section id="s-voices" data-ch="33">
@@ -566,7 +584,7 @@ footer.end{color:var(--mute);font-size:15px}
   <p data-t="76">Third, and more nuanced, <strong>Felix Rieseberg</strong>, an engineering lead at Anthropic who works on Claude Code itself. His article <em>“How to be more ambitious: a tutorial for humans with models”</em> breaks down how to aim higher with AI. Chase returns to it later.</p>
   <figure class="fig r" data-f="editreq"></figure>
   <p data-t="88">Boil all three down and you get three words: <strong>ask for more</strong>. Chase heads off the obvious question, whether all you have to do is ask for something a hundred times better or a thousand times faster instead of asking it to improve. His answer: <em>“Yes. A hundred times, yes.”</em></p>
-  <p data-t="108">There is one nuance. <strong>100× faster</strong> is a clear, objective goal; <strong>100× better</strong> may have nothing clear-cut to aim at. How you approach each one matters, and he covers both after showing what happened in his own work.</p>
+  <p data-t="108">There is one nuance. <strong class="quantity">100× faster</strong> is a clear, objective goal; <strong class="quantity">100× better</strong> may have nothing clear-cut to aim at. How you approach each one matters, and he covers both after showing what happened in his own work.</p>
   <figure class="fig l" data-f="check"></figure>
 </section>
 
@@ -591,7 +609,7 @@ footer.end{color:var(--mute);font-size:15px}
   <p data-t="185">Rendering a 1080p video fell from 30:02 to between 8:49 and 12:32 over four changes. Seeing an edit went from a roughly four-minute review render to a <strong>three-second live preview</strong>. Spotting layout errors, tested against 68 deliberately recreated faults, went from 23 caught to 67. It was <strong>quicker and more accurate</strong>.</p>
   <figure class="fig l" data-f="same"></figure>
   <p data-t="205">The important part: he had already asked Fable and Opus to do better and make it faster. What he had never done was use the <em>“let’s make this 100× better”</em> language. The same one-line prompt appears in sessions on November 28 and December 10.</p>
-  <p data-t="215">He ran it many times, and each run kept finding more (the next section explains why). The time from assigning chapters to the first full storyboard of a 15-minute episode went from <strong>89 minutes to 49</strong>, with gains in parallel writing, where four writers draft chapters at once, plus scene creation and revision checks.</p>
+  <p data-t="215">He ran it many times, and each run kept finding more (the next section explains why). The time from assigning chapters to the first full storyboard of a 15-minute episode went from <strong class="quantity">89 minutes to 49</strong>, with gains in parallel writing, where four writers draft chapters at once, plus scene creation and revision checks.</p>
   <figure class="fig duo" data-f="two15,writers"></figure>
 </section>
 
@@ -611,9 +629,19 @@ footer.end{color:var(--mute);font-size:15px}
 <section id="s-why" data-ch="320">
   <h2>A huge target works because small fixes can’t reach it</h2>
   <figure class="fig r" data-f="min13"></figure>
-  <p data-t="322">Say a task takes <strong>13 minutes</strong> and you ask Claude, Codex or Neon to make it faster. There are probably small things on the margins it can fix, so it might bring the time down to 12 minutes 59 seconds. Technically the job is done: it is faster.</p>
+  <p data-t="322">Say a task takes <strong class="quantity">13 minutes</strong> and you ask Claude, Codex or Neon to make it faster. There are probably small things on the margins it can fix, so it might bring the time down to 12 minutes 59 seconds. Technically the job is done: it is faster.</p>
   <figure class="fig l" data-f="x100"></figure>
-  <p data-t="347">Ask the same system for <strong>100× faster</strong>, which is 7.8 seconds or 1% of the time, and it immediately understands that wins on the margins won’t get there. It has to look for ways to <strong>rebuild the thing from the ground up</strong>. In his editor, changing one picture used to redraw 174 of 220 scenes. A target like 100× exposes waste on that scale.</p>
+  <p data-t="347">Ask the same system for <strong class="quantity">100× faster</strong>, which is 7.8 seconds or 1% of the time, and it immediately understands that wins on the margins won’t get there. It has to look for ways to <strong>rebuild the thing from the ground up</strong>. In his editor, changing one picture used to redraw 174 of 220 scenes. A target like 100× exposes waste on that scale.</p>
+  <figure class="benchmark target">
+    <figcaption>How fast would a 13-minute task need to be?</figcaption>
+    <div class="choices" role="group" aria-label="Target speedup">
+      <button type="button" class="btn sm" aria-pressed="false" data-factor="2">2×</button>
+      <button type="button" class="btn sm" aria-pressed="false" data-factor="10">10×</button>
+      <button type="button" class="btn sm" aria-pressed="true" data-factor="100">100×</button>
+    </div>
+    <div class="duration" aria-hidden="true"><div></div></div>
+    <output>7.8 seconds · 1% of the original time</output>
+  </figure>
   <figure class="fig r" data-f="scenes174"></figure>
   <p data-t="362">So asking for delusional outcomes forces the AI to adopt <strong>a different frame</strong> for the problem. That is the heart of Lauren’s post.</p>
   <figure class="fig l" data-f="chaseprompt"></figure>
@@ -624,9 +652,21 @@ footer.end{color:var(--mute);font-size:15px}
 
 <section id="s-better" data-ch="420">
   <h2>When “better” has no number, the technique still works</h2>
-  <figure class="fig r" data-f="min13b"></figure>
-  <p data-t="420">Speed is the easy case because it can be measured. Ask for 100× faster and the model has a goal in mind. But what does <strong>100× better</strong> mean? Goals like that are murky and amorphous. People like to say “just put it in <strong>/goal mode</strong>, here’s the target”, but for a lot of work no such target exists.</p>
-  <figure class="fig l" data-f="whichsounds"></figure>
+  <p data-t="420">Speed is the easy case because it can be measured. Ask for 100× faster and the model has a goal in mind. But what does <strong class="quantity">100× better</strong> mean? Goals like that are murky and amorphous. People like to say “just put it in <strong>/goal mode</strong>, here’s the target”, but for a lot of work no such target exists.</p>
+  <div class="examples">
+    <figure>
+      <figcaption><button class="tc" type="button" data-seek="424">7:04</button> Measurable</figcaption>
+      <h3>How much faster?</h3>
+      <div class="plot"><div>13 minutes</div><div>7.8 seconds</div></div>
+      <button class="source" type="button" data-frame="min13b">View original slide <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></button>
+    </figure>
+    <figure>
+      <figcaption><button class="tc" type="button" data-seek="430">7:10</button> Subjective</figcaption>
+      <h3>Which sounds better?</h3>
+      <div class="waves" aria-label="Illustration of two audio mixes"><div>A</div><div>B</div></div>
+      <button class="source" type="button" data-frame="whichsounds">View original slide <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></button>
+    </figure>
+  </div>
   <p data-t="446">In his experience, ambitious prompting still works in those cases, and this is where he leans on Felix’s article.</p>
 </section>
 
@@ -664,7 +704,8 @@ footer.end{color:var(--mute);font-size:15px}
 <section id="s-sound" data-ch="563">
   <h2>Proof on a fuzzy goal: 1,000× better sound design</h2>
   <figure class="fig r" data-f="sound"></figure>
-  <p data-t="563">Back in his editor, sound design was a problem. He told Codex he wanted it <strong>a thousand times better</strong>, and was explicit that he didn’t know what to ask for, what makes sound design good, or how to put it into words. The real prompt on screen (December 14, 12:30 AM) was even shorter: <em>“can we hill climb our sound design for our claude edit skill?”</em></p>
+  <p data-t="563">Back in his editor, sound design was a problem. He told Codex he wanted it <strong>a thousand times better</strong>, and was explicit that he didn’t know what to ask for, what makes sound design good, or how to put it into words. The real prompt on screen (December 14, 12:30 AM) was even shorter.</p>
+  <div class="prompt"><div class="hd"><b>Sound design prompt</b><button type="button" class="btn sm" data-copy="5">Copy</button></div><pre>can we hill climb our sound design for our claude edit skill?</pre></div>
   <figure class="fig l" data-f="levelcheck"></figure>
   <p data-t="581">Even with a nudge that small, Astra came back with a really good process. Instead of asking him to define good sound, it built <strong>listening tests</strong>. A level check plays two mixes, A and B, where only the keyboard volume changes; his pick on all four clips was “Louder. Every time.” A yes-or-no pass through a sound library named each effect (“Socket: a small plug clicks into place”). It also reviewed his past edits to see what had worked and what hadn’t.</p>
   <figure class="fig r" data-f="socket"></figure>
@@ -686,7 +727,8 @@ footer.end{color:var(--mute);font-size:15px}
   <p data-t="637">So the next time you prompt Claude or Codex, should you just say “make it 100 times better and make it 100 times faster”? <em>“Yes, that’s actually exactly what you should do.”</em> If the first answer is small, push back: “I was more thinking 100 times better and 100 times faster”, then “Can you show me the difference?”</p>
   <figure class="fig l" data-f="judge"></figure>
   <p data-t="648">It works even better with an objective measure, because “faster” gives a clear goal, but it still works when the goal isn’t clear. Decide how you’ll judge the result: for speed, time the same edit twice; for sound, choose between two mixes.</p>
-  <p data-t="660">His closing point: these models have “blasted past” the tasks most of us give them. <strong>Your ambition is their ceiling.</strong> You’re not asking for enough, and that is an easy fix. His closing slide gives the next prompt to try: <em>“Make this 100× faster. Keep the quality.”</em></p>
+  <p data-t="660">His closing point: these models have “blasted past” the tasks most of us give them. <strong>Your ambition is their ceiling.</strong> You’re not asking for enough, and that is an easy fix. His closing slide gives the next prompt to try.</p>
+  <div class="prompt"><div class="hd"><b>Try this prompt</b><button type="button" class="btn sm" data-copy="0">Copy</button></div><pre>Make this 100× faster. Keep the quality.</pre></div>
   <figure class="fig r" data-f="next"></figure>
 </section>
 
@@ -724,7 +766,8 @@ footer.end{color:var(--mute);font-size:15px}
 <section class="band" id="slides"><div class="wrap">
   <h2>Every slide in the video</h2>
   <p class="mute">Click one to enlarge it, flip through with the arrow keys, or press “Play from here”.</p>
-  <div class="grid" id="sgrid"></div>
+  <button type="button" class="btn sm" id="allSlides">Expand all chapters</button>
+  <div id="sgrid"></div>
 </div></section>
 
 <section class="band alt" id="transcript"><div class="wrap">
@@ -841,14 +884,14 @@ const save=()=>{try{localStorage.setItem('apn-player2',JSON.stringify(S))}catch(
 
 /* theme */
 const root=document.documentElement,tb=$('#theme');
-const setTheme=m=>{root.dataset.mode=m;tb.textContent=m==='dark'?'Light':'Dark';try{localStorage.setItem('apn-mode',m)}catch(e){}};
+const setTheme=m=>{root.dataset.mode=m;tb.title=m==='dark'?'Light theme':'Dark theme';tb.setAttribute('aria-label',tb.title);try{localStorage.setItem('apn-mode',m)}catch(e){}};
 setTheme(root.dataset.mode==='light'?'light':'dark');
 tb.addEventListener('click',()=>setTheme(root.dataset.mode==='dark'?'light':'dark'));
 
 /* toast */
 const toastEl=$('#toast');let tt;
 const toast=h=>{toastEl.innerHTML=h;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),5000)};
-const ytAt=t=>YTURL+'&t='+Math.floor(t)+'s';
+const ytAt=t=>'https://www.youtube.com/watch?v='+curId+'&t='+Math.floor(t)+'s';
 
 /* icons */
 const ICON={inline:[3,4,18,10],top:[0,0,24,6],bottom:[0,12,24,6],left:[0,0,8,18],right:[16,0,8,18],float:[12,9,10,7],mini:[13,13,9,3],audio:[0,14,24,4],cinema:[0,0,24,18]};
@@ -885,7 +928,7 @@ const P={yt:null,ready:false,
  toggle(){this.playing()?this.pause():this.play()},
  seek(t,go=true){if(!this.ready)return;this.yt.seekTo(Math.max(0,t),true);if(go)this.yt.playVideo()},
  rate(r){if(this.ready)this.yt.setPlaybackRate(r)}};
-let api=null,apiBlocked=false,pending=null,curId=VID;
+let api=null,loading=false,pending=null,curId=VID;
 const loadApi=()=>api||(api=new Promise((res,rej)=>{
   if(window.YT&&YT.Player)return res();
   const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};
@@ -893,47 +936,96 @@ const loadApi=()=>api||(api=new Promise((res,rej)=>{
   setTimeout(()=>rej(new Error('timeout')),15000);}));
 const err=$('#yterr');
 const isFile=location.protocol==='file:';
-const FILEHELP='This page was opened straight from a file, and YouTube refuses to play in pages without a web address (it shows “Error 153”). Close it and double-click <strong>Open notes.bat</strong> in the same folder instead: it opens these notes at a local web address where YouTube plays.';
-const BLOCKHELP=`YouTube can’t load inside this page: claude.ai blocks players from other sites. Open the notes from the HTML package on your computer (double-click <strong>Open notes.bat</strong>), or <a href="${YTURL}" target="_blank" rel="noopener">watch on YouTube</a> and use the time links here.`;
-if(isFile)err.innerHTML=FILEHELP;
-loadApi().catch(()=>{apiBlocked=true;if(!isFile)err.innerHTML=BLOCKHELP});
-try{const l=localStorage.getItem('apn-yt');if(l)$('#ytin').value=l}catch(e){}
+const start=$('#start'), settings=$('#settings'), controls=$('#controls');
+const setControls=open=>{
+  controls.hidden=!open;
+  settings.setAttribute('aria-expanded',String(open));
+};
+settings.onclick=()=>{setControls(controls.hidden);if(!controls.hidden)controls.scrollIntoView({block:'nearest'})};
+const videoInput=$('#ytin');
+videoInput.value=YTURL;
+try{videoInput.value=localStorage.getItem('apn-yt')||YTURL}catch(e){}
+const showError=message=>{
+  const t=pending??0;
+  pending=null;
+  const url='https://www.youtube.com/watch?v='+encodeURIComponent(curId)+'&t='+Math.floor(t)+'s';
+  const help=esc(message)+' <a href="'+url+'" target="_blank" rel="noopener">Watch on YouTube at '+fmt(t)+' →</a>';
+  err.innerHTML=help;
+  if(err.getBoundingClientRect().top<0||err.getBoundingClientRect().bottom>innerHeight)toast(help);
+};
 $('#copylink').addEventListener('click',async e=>{const b=e.currentTarget,inp=b.previousElementSibling;try{await navigator.clipboard.writeText(inp.value);b.textContent='Copied'}catch(_){inp.select();b.textContent='Press Ctrl+C'}setTimeout(()=>b.textContent='Copy link',2200)});
 const parseId=u=>{u=u.trim();if(/^[\w-]{11}$/.test(u))return u;try{const x=new URL(u);if(/(^|\.)youtu\.be$/.test(x.hostname))return x.pathname.slice(1,12)||null;if(/(^|\.)youtube(-nocookie)?\.com$/.test(x.hostname)){if(x.searchParams.get('v'))return x.searchParams.get('v').slice(0,11);const m=x.pathname.match(/\/(embed|shorts|live|v)\/([\w-]{11})/);if(m)return m[2]}}catch(e){}return null};
 const ERRS={2:'YouTube says the link isn’t valid.',5:'YouTube’s player hit an error in this browser.',100:'That video was removed or is private.',101:'The owner doesn’t allow this video to play outside YouTube.',150:'The owner doesn’t allow this video to play outside YouTube.',153:'YouTube refused to play here because the page has no web address.'};
 const resetStage=()=>{const o=$('#yt');if(o)o.remove();$('#stage').insertAdjacentHTML('afterbegin','<div id="yt"></div>')};
-const ytError=c=>{P.ready=false;P.yt=null;resetStage();setMode('inline',{auto:true});dock.hidden=true;$('#setup').hidden=false;$('#newlink').hidden=true;
-  err.innerHTML=esc(ERRS[c]||('YouTube error '+c+'.'))+' '+(c===153||isFile?FILEHELP:`<a href="${YTURL}" target="_blank" rel="noopener">Watch on YouTube instead.</a>`);};
-$('#ytf').addEventListener('submit',async e=>{e.preventDefault();
-  const raw=$('#ytin').value,id=parseId(raw);
-  if(!id){err.textContent=raw.trim()?'That doesn’t look like a YouTube link. Copy the link above and paste it here.':'Paste the link first: copy it from the box above.';return}
-  try{localStorage.setItem('apn-yt',raw.trim())}catch(_){}
-  err.textContent=id!==VID?'That’s a different video from the one these notes describe. Loading it anyway…':'Loading YouTube…';
-  try{await loadApi()}catch(_){err.innerHTML=isFile?FILEHELP:BLOCKHELP;return}
-  if(P.yt&&!P.ready){err.textContent='Still loading YouTube…';return}
+let readyTimeout;
+const ytError=c=>{
+  clearTimeout(readyTimeout);
+  const restore=readingAnchor();
+  if(P.ready)pending=P.time();
+  P.ready=false;P.yt=null;resetStage();dock.hidden=true;setMode('inline',{auto:true});
+  $('#setup').hidden=false;$('#newlink').hidden=true;
+  start.querySelector('span').textContent='Play video';
+  showError(ERRS[c]||'The embedded player didn’t respond.');restore?.();
+};
+const playVideo=async (raw,t=0,fromNotes=false)=>{
+  const id=parseId(raw);
+  if(!id||!/^[\w-]{11}$/.test(id)){showError('Enter a valid YouTube link.');videoInput.focus();return}
+  pending=t;
+  if(loading||P.yt&&!P.ready)return;
+  if(P.yt&&P.ready&&id===curId){
+    P.seek(t);pending=null;$('#setup').hidden=true;return;
+  }
   curId=id;
-  if(P.yt&&P.ready){P.yt.cueVideoById(id);$('#setup').hidden=true;dock.hidden=false;err.textContent='';return}
+  try{localStorage.setItem('apn-yt',raw.trim())}catch(_){}
+  if(isFile){showError('YouTube needs a hosted page.');return}
+  loading=true;
+  start.disabled=true;
+  start.querySelector('span').textContent='Loading…';
+  try{await loadApi()}catch(_){
+    api=null;showError('YouTube couldn’t load here.');return;
+  }finally{
+    loading=false;start.disabled=false;start.querySelector('span').textContent='Play video';
+  }
+  const restore=fromNotes?readingAnchor():null;
+  err.textContent='';
   $('#setup').hidden=true;dock.hidden=false;$('#newlink').hidden=false;
+  if(P.ready){P.yt.loadVideoById(id,t);pending=null;setMode('inline');return}
+  if(!fromNotes)setControls(false);
   /* the embed YouTube documents: our own iframe with the API enabled, our origin, a referrer YouTube can read, and the
      permissions the player needs; the API then attaches to it. */
-  const q=new URLSearchParams({enablejsapi:1,playsinline:1,rel:0});if(/^https?:$/.test(location.protocol))q.set('origin',location.origin);
+  const q=new URLSearchParams({enablejsapi:1,playsinline:1,rel:0,autoplay:1,start:Math.floor(pending??0)});if(/^https?:$/.test(location.protocol))q.set('origin',location.origin);
   const fr=document.createElement('iframe');fr.id='yt';fr.title='YouTube video player';fr.src='https://www.youtube.com/embed/'+id+'?'+q;
   fr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   fr.referrerPolicy='strict-origin-when-cross-origin';fr.allowFullscreen=true;$('#yt').replaceWith(fr);
+  readyTimeout=setTimeout(()=>ytError(0),15000);
   P.yt=new YT.Player(fr,{
-    events:{onReady:()=>{P.ready=true;lg('ready',fsz(),'mode='+mode);err.textContent='';P.rate(S.rate);if(pending!=null){P.seek(pending);pending=null}tick()},
+    events:{onReady:()=>{clearTimeout(readyTimeout);P.ready=true;start.querySelector('span').textContent='Show video';lg('ready',fsz(),'mode='+mode);err.textContent='';P.rate(S.rate);if(pending!=null){P.seek(pending);pending=null}tick()},
       onStateChange:ev=>{lg('state',ev.data,'t='+P.time().toFixed(1),fsz(),'mode='+mode,document.hidden?'tab-hidden':'');updPlay();autoCheck()},
       onAutoplayBlocked:()=>{lg('autoplay blocked');toast('Your browser wants the first play to come from the video itself: press ▶ on the video once. After that, every button here works.')},
       onPlaybackRateChange:syncRate,
       onError:ev=>{lg('error',ev.data);ytError(ev.data)}}});
   /* same task as creating the iframe, so it never renders or loads at another size */
-  setMode(['inline','top','bottom','left','right','float','mini','audio'].includes(S.mode)?S.mode:'inline');
+  const saved=['inline','top','bottom','left','right','float','mini','audio'].includes(S.mode)?S.mode:'inline';
+  const position=fromNotes&&saved==='inline'&&S.auto!=='none'?S.auto:saved;
+  setMode(position,{auto:true});
+  autoDocked=position!==saved;
+  if(position==='inline')slot.scrollIntoView({block:'start'});
+  else restore?.();
   lg('player created',id,fsz(),'mode='+mode);
-});
-$('#newlink').addEventListener('click',()=>{$('#setup').hidden=false;setMode('inline');dock.hidden=true;$('#ytin').focus()});
-const go=t=>{if(P.ready){P.seek(t);return}
-  if(P.yt){pending=t;return}
-  toast(`The video isn’t loaded yet. Paste the link in the box at the top, or <a href="${ytAt(t)}" target="_blank" rel="noopener">open ${fmt(t)} on YouTube</a>.`);};
+};
+$('#ytf').addEventListener('submit',e=>{e.preventDefault();playVideo(videoInput.value)});
+$('#newlink').addEventListener('click',()=>{$('#setup').hidden=false;videoInput.focus()});
+start.onclick=()=>{
+  if(!P.yt){playVideo(YTURL);return}
+  if(!P.playing())P.play();
+  if(mode==='inline')slot.scrollIntoView({block:'start'});
+  else if(mode==='audio'||mode==='mini')setMode('float');
+};
+const go=t=>{
+  if(P.ready){P.seek(t);return}
+  if(P.yt||loading){pending=t;return}
+  playVideo(YTURL,t,true);
+};
 
 /* layouts */
 const dock=$('#dock'),slot=$('#slot');
@@ -974,7 +1066,7 @@ const apply=()=>{dock.className='m-'+eff()+(narrow()?' narrow':'');geom();geom()
 const fullscreen=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{if(mode==='mini'||mode==='audio')setMode('inline');await $('#stage').requestFullscreen()}}catch(e){toast('Full screen is blocked here. Try Cinema instead.')}};
 const setMode=(m,{auto=false}={})=>{closeMenu();lg('layout',m,auto?'(auto)':'');
   if(m==='fs')return fullscreen();
-  if(!P.yt&&m!=='inline'){toast('Load the video first: paste the link in the box at the top.');$('#watch').scrollIntoView({block:'start'});return}
+  if(!P.yt&&m!=='inline'){toast('Press Play video first.');$('#watch').scrollIntoView({block:'start'});return}
   if(m==='cinema'&&mode!=='cinema')prevMode=mode;
   mode=m;autoDocked=auto&&m!=='inline';
   if(!auto&&m!=='cinema'){S.mode=m;save()}
@@ -982,7 +1074,7 @@ const setMode=(m,{auto=false}={})=>{closeMenu();lg('layout',m,auto?'(auto)':'');
 addEventListener('resize',()=>{if(!dock.hidden)apply()});
 document.addEventListener('visibilitychange',()=>lg(document.hidden?'tab hidden':'tab visible'));
 $('#phback').addEventListener('click',()=>setMode('inline'));
-$('#dkback').addEventListener('click',()=>{if(mode==='cinema')setMode(prevMode==='cinema'?'inline':prevMode);else{setMode('inline');$('#watch').scrollIntoView({block:'start'})}});
+$('#dkback').addEventListener('click',()=>{if(mode==='cinema')setMode(prevMode==='cinema'?'inline':prevMode);else{setMode('inline');slot.scrollIntoView({block:'start'})}});
 
 /* scrolled away: dock automatically, and come back when the player's spot is visible again */
 let slotVis=true;
@@ -1021,7 +1113,7 @@ $('#dkbar').addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest
     const k=PK[eff()],w=dock.offsetWidth,h=dock.offsetHeight;let x=ev.clientX-ox,y=ev.clientY-oy;
     if(x<24)x=8;if(y<24)y=8;if(innerWidth-x-w<24)x=innerWidth-w-8;if(innerHeight-y-h<24)y=innerHeight-h-8;
     S[k[0]]=x;S[k[1]]=y;geom();zone=zoneAt(ev.clientX,ev.clientY);showZones(zone)},
-  ()=>{dz.hidden=true;if(started&&zone){setMode(zone);if(zone==='inline')$('#watch').scrollIntoView({block:'start',behavior:smooth})}})});
+  ()=>{dz.hidden=true;if(started&&zone){setMode(zone);if(zone==='inline')slot.scrollIntoView({block:'start',behavior:smooth})}})});
 $('#dkbar').addEventListener('dblclick',e=>{if(e.target.closest('button')||mode==='cinema')return;setMode(mode==='inline'?'float':'inline')});
 $('#hs').addEventListener('pointerdown',e=>{const el=e.target.closest('.h');if(!el||e.button!==0)return;
   const hd=el.dataset.h,m=eff(),r=dock.getBoundingClientRect(),barH=$('#dkbar').offsetHeight;el.classList.add('act');
@@ -1081,35 +1173,69 @@ const dkCues=$$('#dktr .cue'),fCues=$$('#ftr .cue');
 $('#transcript .search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();fCues.forEach((c,i)=>c.style.display=!q||TR[i][1].toLowerCase().includes(q)?'':'none')});
 
 /* figures */
-const figHTML=ids=>`<div class="imgs">${ids.map(id=>`<button type="button" class="zoom" data-zoom="${FI[id]}" aria-label="Enlarge: ${esc(F[FI[id]].c)}"><img src="${F[FI[id]].src}" alt="${esc(F[FI[id]].c)}" loading="lazy"></button>`).join('')}</div><figcaption>${ids.map(id=>`<button type="button" class="tc" data-seek="${F[FI[id]].t}">${fmt(F[FI[id]].t)}</button>${esc(F[FI[id]].c)}`).join('<br>')}</figcaption>`;
-$$('figure[data-f]').forEach(el=>{el.innerHTML=figHTML(el.dataset.f.split(',').filter(id=>FI[id]!=null))});
-$('#sgrid').innerHTML=F.map((f,i)=>`<figure><button type="button" class="zoom" data-zoom="${i}" aria-label="Enlarge: ${esc(f.c)}"><img src="${f.src}" alt="${esc(f.c)}" loading="lazy"></button><figcaption><button type="button" class="tc" data-seek="${f.t}">${fmt(f.t)}</button>${esc(f.c)}</figcaption></figure>`).join('');
+const slideHTML=f=>`<figure><button type="button" class="zoom" data-zoom="${FI[f.id]}" aria-label="Enlarge: ${esc(f.c)}"><img src="${f.src}" alt="${esc(f.c)}" loading="lazy"></button><figcaption><button type="button" class="tc" data-seek="${f.t}">${fmt(f.t)}</button>${esc(f.c)}</figcaption></figure>`;
+const sections=$$('#story section[data-ch]');
+$$('[data-frame]').forEach(el=>el.dataset.zoom=FI[el.dataset.frame]);
+$$('.waves div').forEach((row,i)=>{
+  for(let j=0;j<52;j++){
+    const bar=document.createElement('i');
+    const amp=Math.abs(Math.sin(j*.23+i)*Math.cos(j*.52+i));
+    bar.style.height=(3+amp*30)+'px';row.append(bar);
+  }
+});
+sections.forEach((section,i)=>{
+  const frames=F.filter(f=>f.t>=+section.dataset.ch&&f.t<+(sections[i+1]?.dataset.ch??Infinity));
+  const heading=section.querySelector('h2').textContent;
+  $('#sgrid').insertAdjacentHTML('beforeend',`<details><summary>${String(i+1).padStart(2,'0')}　${esc(heading)} <small>(${frames.length})</small></summary><div class="grid">${frames.map(slideHTML).join('')}</div></details>`);
+  const related=Array.from(section.querySelectorAll('figure[data-f]')).flatMap(el=>{
+    el.remove();return el.dataset.f.split(',').map(id=>F[FI[id]]);
+  }).sort((a,b)=>a.t-b.t);
+  if(related.length)section.insertAdjacentHTML('beforeend',`<details class="related"><summary>View ${related.length} slides from the video</summary><div class="grid">${related.map(slideHTML).join('')}</div></details>`);
+});
+const allSlides=$('#allSlides');
+allSlides.onclick=()=>{
+  const open=$$('#sgrid details').some(d=>!d.open);
+  $$('#sgrid details').forEach(d=>d.open=open);
+};
+$('#sgrid').addEventListener('toggle',()=>{
+  allSlides.textContent=$$('#sgrid details').some(d=>!d.open)?'Expand all chapters':'Collapse all chapters';
+},true);
 
 /* story anchors: time chips and "notes follow the video" */
-const AN=$$('#story [data-t]').map(el=>{const t=+el.dataset.t;el.insertAdjacentHTML('afterbegin',`<button type="button" class="tc" data-seek="${t}" aria-label="Play from ${fmt(t)}">▶ ${fmt(t)}</button>`);return{el,t}});
-$$('#story section[data-ch]').forEach(s=>{const t=+s.dataset.ch;s.insertAdjacentHTML('afterbegin',`<div class="kick"><button type="button" class="ts" data-seek="${t}">▶ Watch from ${fmt(t)}</button></div>`)});
+const AN=$$('#story [data-t]').map(el=>{const t=+el.dataset.t;el.insertAdjacentHTML('afterbegin',`<button type="button" class="tc" data-seek="${t}" aria-label="Play from ${fmt(t)}">${fmt(t)}</button>`);return{el,t}});
+sections.forEach((s,i)=>{const t=+s.dataset.ch;s.insertAdjacentHTML('afterbegin',`<div class="kick"><span>Chapter ${String(i+1).padStart(2,"0")}</span><button type="button" class="ts" data-seek="${t}" aria-label="Play chapter from ${fmt(t)}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4 20 12 6 20Z"/></svg>${fmt(t)}</button></div>`)});
 let userScrollAt=0;
 addEventListener('wheel',()=>userScrollAt=Date.now(),{passive:true});
 addEventListener('touchmove',()=>userScrollAt=Date.now(),{passive:true});
 addEventListener('keydown',e=>{if(/Page|Arrow|Home|End|^ $/.test(e.key))userScrollAt=Date.now()});
 
 /* contents sidebar, reading progress, prev/next, resume */
-const SHORT={'s-claim':'The claim','s-voices':'Three voices','s-editor':'His editor','s-round1':'Round 1','s-round2':'Round 2','s-why':'Why it works','s-better':'“Better”','s-types':'Four kinds','s-sound':'Sound','s-time':'Time','s-try':'Try it'};
-const storyS=$$('#story section[id]');
+const SHORT={'s-claim':'The claim','s-voices':'Three voices','s-editor':'The video editor','s-round1':'Round 1','s-round2':'Round 2','s-why':'Why it works','s-better':'Defining “better”','s-types':'Four kinds of ambition','s-sound':'Sound design','s-time':'Time and effort','s-try':'Try it yourself'};
+const storyS=sections;
 const refS=[['recap','Recap','Seven key takeaways'],['prompts','Prompts to copy',''],['checklist','Action checklist',''],['glossary','Glossary',''],['slides','Every slide',''],['transcript','Full transcript',''],['sources','Sources','']];
 const allS=[$('#watch'),...storyS,...refS.map(r=>$('#'+r[0]))];
 let readSet=new Set();try{readSet=new Set(JSON.parse(localStorage.getItem('apn-read')||'[]'))}catch(e){}
-const tocItem=(id,n,title,sub,right)=>`<a class="ti${readSet.has(id)?' read':''}" href="#${id}" data-id="${id}"><span class="n">${n}</span><span><b>${esc(title)}</b>${sub?`<span class="s">${esc(sub)}</span>`:''}</span>${right||''}</a>`;
+const navIcons={
+  watch:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  recap:'M12 2l2.6 6.9 7.4.6-5.7 4.8 1.8 7.2L12 17.6l-6.1 3.9 1.8-7.2L2 9.5l7.4-.6Z',
+  prompts:'M9 9h12v12H9zM15 5V3H3v12h2',
+  checklist:'M3 12l6 6L21 5',
+  glossary:'M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21',
+  slides:'M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M15 8h1',
+  transcript:'M3 5h18M3 10h18M3 15h14M3 20h9',
+  sources:'M14 3h7v7M21 3 10 14M10 5H4v15h15v-6'
+};
+const tocItem=(id,n,title,sub,right)=>`<a class="ti${readSet.has(id)?' read':''}" href="#${id}" data-id="${id}"><span class="n">${navIcons[id]?`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${navIcons[id]}"/></svg>`:String(n).padStart(2,'0')}</span><span><b>${esc(title)}</b>${sub?`<span class="s">${esc(sub)}</span>`:''}</span>${right||''}</a>`;
 const buildToc=()=>{const nCheck=$$('#clist input').length,done=$$('#clist input:checked').length;
-  $('#toclist').innerHTML=`<div class="tg">Watch</div>${tocItem('watch','▶','The video','Load it, dock it, play it','')}
-  <div class="tg">The story · ${storyS.length} parts</div>${storyS.map((s,i)=>tocItem(s.id,i+1,SHORT[s.id]||s.id,s.querySelector('h2').dataset.t,`<button type="button" class="tm" data-seek="${s.dataset.ch}" aria-label="Play ${esc(SHORT[s.id])} from ${fmt(+s.dataset.ch)}">${fmt(+s.dataset.ch)}</button>`)).join('')}
+  $('#toclist').innerHTML=`${tocItem('watch','','Overview','Video and reading options','')}
+  <div class="tg">Chapters</div>${storyS.map((s,i)=>tocItem(s.id,i+1,SHORT[s.id]||s.id,s.querySelector('h2').dataset.t,`<button type="button" class="tm" data-seek="${s.dataset.ch}" aria-label="Play ${esc(SHORT[s.id])} from ${fmt(+s.dataset.ch)}">${fmt(+s.dataset.ch)}</button>`)).join('')}
   <div class="tg">Reference</div>${refS.map(([id,ti,sub])=>{const c=id==='prompts'?$$('#plist .prompt').length:id==='checklist'?done+'/'+nCheck:id==='glossary'?$$('#gl dt').length:id==='slides'?F.length:id==='transcript'?TR.length+' lines':'';
     return tocItem(id,'•',ti,sub,c!==''?`<span class="c">${c}</span>`:'')}).join('')}`;
   markToc()};
 let curSec=null;
-const markToc=()=>{$$('#toclist .ti').forEach(a=>{a.classList.toggle('on',a.dataset.id===curSec);a.classList.toggle('read',readSet.has(a.dataset.id))})};
-const where=()=>{const y=innerHeight*0.3;let c=allS[0];for(const s of allS){if(s&&s.getBoundingClientRect().top<=y)c=s}return c};
-let lastSaved='';
+const markToc=()=>{$$('#toclist .ti').forEach(a=>{a.setAttribute('aria-current',a.dataset.id===curSec?'location':'false');a.classList.toggle('on',a.dataset.id===curSec);a.classList.toggle('read',readSet.has(a.dataset.id))})};
+const where=()=>{const y=padNow.t+Math.max(80,(innerHeight-padNow.b-padNow.t)*0.3);let c=allS[0];for(const s of allS){if(s&&s.getBoundingClientRect().top<=y)c=s}return c};
+let lastSaved='',resumeAt=null;try{resumeAt=localStorage.getItem('apn-pos')}catch(e){}
 /* a part counts as read once you've spent 10 seconds in it and reached its end, so jumping past parts doesn't tick them */
 const dwell={},seenEnd={};
 const readCheck=()=>{const s=curSec&&document.getElementById(curSec);if(!s||curSec==='watch'||readSet.has(curSec))return false;
@@ -1117,43 +1243,55 @@ const readCheck=()=>{const s=curSec&&document.getElementById(curSec);if(!s||curS
   if(seenEnd[curSec]&&(dwell[curSec]||0)>=10){readSet.add(curSec);try{localStorage.setItem('apn-read',JSON.stringify([...readSet]))}catch(e){}return true}return false};
 setInterval(()=>{if(document.hidden||!curSec)return;dwell[curSec]=(dwell[curSec]||0)+1;if(readCheck()){markToc();onScroll()}},1000);
 const onScroll=()=>{const doc=document.documentElement,max=doc.scrollHeight-innerHeight,pct=max>0?Math.min(100,Math.round(scrollY/max*100)):0;
-  $('#prog').style.width=pct+'%';$('#tocbar').style.width=pct+'%';
+  $('#prog').style.width=pct+'%';
   const changed=readCheck();
-  const nRead=storyS.filter(s=>readSet.has(s.id)).length;$('#tocpct').textContent=`${pct}% of the page · ${nRead} of ${storyS.length} story parts read`;
+  const nRead=storyS.filter(s=>readSet.has(s.id)).length;$('#tocpct').textContent=`${pct}% scrolled · ${nRead}/${storyS.length} chapters read`;
   const c=where();if(c&&c.id!==curSec||changed){curSec=c.id;markToc();
-    const i=storyS.indexOf(c);$('#wt').textContent=i>=0?SHORT[c.id]:c.id==='watch'?'Video':(refS.find(r=>r[0]===c.id)||[,'Notes'])[1];
-    $('#ws').textContent=i>=0?`Part ${i+1} of ${storyS.length} · ${c.querySelector('h2').dataset.t}`:c.id==='watch'?'Ambitious prompting · Chase AI':'Reference';
+    const i=storyS.indexOf(c);$('#wt').textContent=i>=0?SHORT[c.id]:c.id==='watch'?'Overview':(refS.find(r=>r[0]===c.id)||[,'Notes'])[1];
+    $('#ws').textContent=i>=0?'Ch. '+String(i+1).padStart(2,'0'):'';
     const on=$('#toclist .ti.on');if(on&&tocPinned())on.scrollIntoView({block:'nearest'})}
   $('#totop').hidden=scrollY<innerHeight*1.5;railMark();
   if(curSec&&curSec!==lastSaved){lastSaved=curSec;try{localStorage.setItem('apn-pos',curSec)}catch(e){}}};
 let sTick=false;addEventListener('scroll',()=>{if(!sTick){sTick=true;requestAnimationFrame(()=>{sTick=false;onScroll()})}},{passive:true});
 /* sidebar: pinned beside the notes when there is room, a drawer otherwise, and a hover timeline when hidden */
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
-let tocPref=LS('apn-toc')!=='off',peekPref=LS('apn-peek')!=='off',tocW=+LS('apn-tocw')||300,tocSide=LS('apn-tocside')==='left'?'left':'right';
+let tocPref=LS('apn-toc')!=='off',peekPref=LS('apn-peek')!=='off',tocW=+LS('apn-tocw')||274,tocSide=LS('apn-tocside')==='right'?'right':'left';
 const canHover=matchMedia('(hover:hover) and (pointer:fine)');
 const tocPinned=()=>root.classList.contains('toc-pin');
 const avail=()=>innerWidth-padNow.l-padNow.r;
 const roomFor=w=>avail()>=w+640&&mode!=='cinema';
-const layoutToc=()=>{tocW=Math.round(clamp(tocW,220,Math.min(520,innerWidth-80)));root.style.setProperty('--tocpw',tocW+'px');
-  const pin=tocPref&&roomFor(tocW),was=tocPinned();
+// Hold the visible paragraph in place across sidebar width changes.
+const readingAnchor=()=>{
+  if(!curSec||curSec==='watch')return null;
+  const section=document.getElementById(curSec);
+  const nodes=[section,...section.querySelectorAll('h2,p,blockquote,li,figure,dt,details')];
+  const el=nodes.findLast(n=>n.getClientRects().length&&n.getBoundingClientRect().top<=padNow.t+190)||section;
+  const top=el.getBoundingClientRect().top;
+  return ()=>scrollBy(0,el.getBoundingClientRect().top-top);
+};
+const layoutToc=()=>{
+  const restore=readingAnchor();
+  tocW=Math.round(clamp(tocW,220,Math.min(520,innerWidth-80)));root.style.setProperty('--tocpw',tocW+'px');
+  const pin=tocPref&&roomFor(tocW);
   root.classList.toggle('toc-pin',pin);root.classList.toggle('toc-r',tocSide==='right');
   root.style.setProperty('--tocwl',pin&&tocSide==='left'?tocW+'px':'0px');root.style.setProperty('--tocwr',pin&&tocSide==='right'?tocW+'px':'0px');
   $('#tocside').textContent='⇄ '+(tocSide==='right'?'Left':'Right');$('#tocside').setAttribute('aria-label','Move the contents to the '+(tocSide==='right'?'left':'right'));
   $$('#sidegrp button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.side===tocSide)));
   if(pin){closeToc();closePeek(true)}
   root.classList.toggle('rail-on',!pin&&peekPref&&canHover.matches&&mode!=='cinema'&&avail()>=700);
-  $('#tocpin').textContent=pin?'Hide sidebar':'Pin sidebar';$('#tocpin').hidden=!pin&&!roomFor(tocW);
+  $('#tocpin').textContent=pin?'Hide':'Pin sidebar';$('#tocpin').hidden=!pin&&!roomFor(tocW);
   $('#swpin').setAttribute('aria-checked',String(tocPref));$('#swpeek').setAttribute('aria-checked',String(peekPref));
-  if(was!==pin)requestAnimationFrame(()=>{onScroll();buildRail()});else buildRail()};
+  $('#tocbtn').setAttribute('aria-expanded',String(pin||root.classList.contains('toc-open')));
+  restore?.();onScroll();buildRail()};
 const setSide=s=>{tocSide=s;LS('apn-tocside',s);layoutToc()};
 $('#tocside').addEventListener('click',()=>setSide(tocSide==='right'?'left':'right'));
 const setPin=v=>{tocPref=v;LS('apn-toc',v?'on':'off');if(v&&!roomFor(tocW))toast('There isn’t room to pin the sidebar at this window size. It opens from the Contents button instead.');layoutToc()};
 const setPeek=v=>{peekPref=v;LS('apn-peek',v?'on':'off');if(!v){closePeek(true);toast('Contents on hover is off. Turn it back on with <kbd>H</kbd> or the View menu.')}else if(!tocPinned())toast('Contents on hover is on: point at the timeline on the left edge.');layoutToc()};
 const openToc=()=>{closePeek(true);root.classList.add('toc-open');$('#tocbg').hidden=false;$('#tocbtn').setAttribute('aria-expanded','true');($('#toclist .ti.on')||$('#toclist .ti')).focus({preventScroll:true});$('#toclist .ti.on')?.scrollIntoView({block:'center'})};
-const closeToc=()=>{if(!root.classList.contains('toc-open'))return;root.classList.remove('toc-open');$('#tocbg').hidden=true;$('#tocbtn').setAttribute('aria-expanded','false')};
+const closeToc=()=>{if(!root.classList.contains('toc-open'))return;root.classList.remove('toc-open');$('#tocbg').hidden=true;$('#tocbtn').focus({preventScroll:true});$('#tocbtn').setAttribute('aria-expanded','false')};
 /* the Contents button: hides a pinned sidebar, pins it again when there is room, or opens the drawer */
 const toggleToc=()=>{if(root.classList.contains('toc-open'))return closeToc();if(tocPinned())return setPin(false);if(roomFor(tocW))return setPin(true);openToc()};
-$('#tocbtn').addEventListener('click',toggleToc);$('#tocx').addEventListener('click',closeToc);$('#tocbg').addEventListener('click',closeToc);
+$('#tocbtn').addEventListener('click',toggleToc);$('.brand').addEventListener('click',closeToc);$('#tocx').addEventListener('click',closeToc);$('#tocbg').addEventListener('click',closeToc);
 $('#tocpin').addEventListener('click',()=>{closePeek(true);setPin(!tocPinned())});
 $('#peekoff').addEventListener('click',()=>setPeek(false));
 $('#toclist').addEventListener('click',e=>{if(e.target.closest('.tm'))return;if(e.target.closest('.ti')){closeToc();closePeek(true)}});
@@ -1191,6 +1329,14 @@ const closeView=()=>{viewm.hidden=true;vbtn.setAttribute('aria-expanded','false'
 vbtn.addEventListener('click',e=>{e.stopPropagation();if(!viewm.hidden)return closeView();viewm.hidden=false;vbtn.setAttribute('aria-expanded','true');
   const r=vbtn.getBoundingClientRect();viewm.style.left=Math.max(8,Math.min(r.right-viewm.offsetWidth,innerWidth-viewm.offsetWidth-8))+'px';viewm.style.top=(r.bottom+6)+'px'});
 document.addEventListener('click',e=>{if(!viewm.hidden&&!viewm.contains(e.target)&&e.target!==vbtn)closeView()});
+const showDesc=$('#showDesc');
+const toggleDesc=enabled=>{
+  root.classList.toggle('descriptions',enabled);
+  showDesc.setAttribute('aria-checked',String(enabled));
+  LS('apn-descriptions',enabled?'on':'off');
+};
+showDesc.onclick=()=>toggleDesc(!root.classList.contains('descriptions'));
+toggleDesc(LS('apn-descriptions')==='on');
 $('#swpin').addEventListener('click',()=>setPin(!tocPref));
 $('#swpeek').addEventListener('click',()=>setPeek(!peekPref));
 viewm.addEventListener('click',e=>{const b=e.target.closest('[data-tocw]');if(b)setTocW(+b.dataset.tocw);const sd=e.target.closest('[data-side]');if(sd)setSide(sd.dataset.side)});
@@ -1204,14 +1350,14 @@ document.addEventListener('click',async e=>{const a=e.target.closest('.anc');if(
   try{await navigator.clipboard.writeText(u);toast('Link to this section copied.')}catch(_){toast('Link: '+esc(u))}});
 /* back to top, text size, shortcuts list */
 $('#totop').addEventListener('click',()=>scrollTo({top:0,behavior:smooth}));
-let fs=17;try{fs=+localStorage.getItem('apn-fs')||17}catch(e){}
-const setFs=v=>{fs=Math.max(14,Math.min(22,v));root.style.setProperty('--fs',fs+'px');try{localStorage.setItem('apn-fs',fs)}catch(e){}};setFs(fs);
-$('#fsup').addEventListener('click',()=>setFs(fs+1));$('#fsdn').addEventListener('click',()=>setFs(fs-1));$('#fsr').addEventListener('click',()=>setFs(17));
+let fs=18;try{fs=+localStorage.getItem('apn-fs')||18}catch(e){}
+const setFs=v=>{const restore=readingAnchor();fs=Math.max(14,Math.min(22,v));root.style.setProperty('--fs',fs+'px');try{localStorage.setItem('apn-fs',fs)}catch(e){}restore?.();onScroll()};setFs(fs);
+$('#fsup').addEventListener('click',()=>setFs(fs+1));$('#fsdn').addEventListener('click',()=>setFs(fs-1));$('#fsr').addEventListener('click',()=>setFs(18));
 const keysd=$('#keysd');
 /* a click outside the shortcuts box (on the dimmed backdrop) closes it */
 keysd.addEventListener('click',e=>{if(e.target!==keysd)return;const r=keysd.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)keysd.close()});document.addEventListener('click',e=>{if(e.target.closest('[data-keys]')){closeToc();closePeek(true);closeView();keysd.showModal()}});
 /* pick up where you left off */
-setTimeout(()=>{let pos=null;try{pos=localStorage.getItem('apn-pos')}catch(e){}
+setTimeout(()=>{const pos=resumeAt;
   const s=pos&&pos!=='watch'&&!location.hash&&document.getElementById(pos);
   if(s&&scrollY<200){const nm=SHORT[pos]||(refS.find(r=>r[0]===pos)||[,pos])[1];toast(`Welcome back. <a href="#${pos}">Continue from “${esc(nm)}”</a>`)}},900);
 
@@ -1237,7 +1383,7 @@ let lastLive=null;
 setInterval(tick,250);
 
 /* tell the reader when a newer copy of this page is online (browsers may keep an old copy for a while) */
-const BUILD='20261219203746';
+const BUILD='20261219-reader-1';
 const checkNew=async()=>{if(!/^https?:$/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
     if(m&&m[1]!==BUILD&&m[1]!=='__BUILD__')toast('A newer version of these notes is online. <a href="'+location.pathname+'?v='+Date.now()+'">Reload to get it</a>.')}catch(e){}};
@@ -1245,10 +1391,10 @@ setTimeout(checkNew,3000);addEventListener('visibilitychange',()=>{if(!document.
 
 /* clicks anywhere: play from a time, enlarge a picture, change layout */
 document.addEventListener('click',e=>{
-  const s=e.target.closest('[data-seek]');if(s){go(+s.dataset.seek);return}
+  const s=e.target.closest('[data-seek]');if(s){e.preventDefault();closeToc();closePeek(true);go(+s.dataset.seek);return}
   const z=e.target.closest('[data-zoom]');if(z){openLb(+z.dataset.zoom);return}
   const m=e.target.closest('.mb');if(m){setMode(m.dataset.mode);return}
-  const sz=e.target.closest('[data-size]');if(sz){if(!P.yt){toast('Load the video first: paste the link in the box at the top.');return}setSize(sz.dataset.size);return}
+  const sz=e.target.closest('[data-size]');if(sz){if(!P.yt){toast('Press Play video first.');return}setSize(sz.dataset.size);return}
   if(e.target.closest('[data-copylog]')){copyLog();return}
   const cn=e.target.closest('[data-corner]');if(cn){corner(cn.dataset.corner);closeMenu()}});
 
@@ -1258,9 +1404,9 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.m
   if(e.key==='Escape'){if(!viewm.hidden)closeView();else if(root.classList.contains('toc-peek'))closePeek(true);else if(root.classList.contains('toc-open'))closeToc();else if(!lmenu.hidden)closeMenu();else if(mode==='cinema')setMode(prevMode==='cinema'?'inline':prevMode);return}
   if(e.key==='?'){keysd.showModal();return}if(e.key==='+'||e.key==='='){setFs(fs+1);return}if(e.key==='-'){setFs(fs-1);return}
   const k=e.key.toLowerCase();
-  if(k==='k')P.toggle();else if(k==='j')P.seek(P.time()-10,P.playing());else if(k==='l')P.seek(P.time()+10,P.playing());
+  if(k==='k')P.yt?P.toggle():go(0);else if(k==='j')P.seek(P.time()-10,P.playing());else if(k==='l')P.seek(P.time()+10,P.playing());
   else if(k==='c'){S.cc=!S.cc;save();ccSync()}else if(k==='f'&&P.yt)fullscreen()
-  else if(k==='t')toggleToc();else if(k==='h')setPeek(!peekPref);else if(k==='s')setSide(tocSide==='right'?'left':'right');else if(e.key==='['||e.key===']'){tocW+=e.key===']'?20:-20;LS('apn-tocw',tocW);layoutToc()}else if(k==='g')$('#watch').scrollIntoView({behavior:smooth});
+  else if(k==='t')toggleToc();else if(k==='h')setPeek(!peekPref);else if(k==='s')setSide(tocSide==='right'?'left':'right');else if(e.key==='['||e.key===']'){tocW+=e.key===']'?20:-20;LS('apn-tocw',tocW);layoutToc()}else if(k==='g')(P.yt?slot:$('#watch')).scrollIntoView({behavior:smooth});
   else if(k==='n'||k==='p'){const L=allS.filter(Boolean),i=L.findIndex(s=>s.id===curSec),nx=L[Math.max(0,Math.min(L.length-1,i+(k==='n'?1:-1)))];nx.scrollIntoView({behavior:smooth})}});
 
 /* lightbox */
@@ -1272,6 +1418,17 @@ $('#lbprev').addEventListener('click',()=>show(cur-1));$('#lbnext').addEventList
 $('#lbclose').addEventListener('click',closeLb);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 $('#lbplay').addEventListener('click',()=>{const t=F[cur].t;closeLb();go(t)});
+
+/* Compare the same 780-second baseline at each target. */
+$('.choices').onclick=e=>{
+  const button=e.target.closest('[data-factor]');
+  if(!button)return;
+  const factor=+button.dataset.factor, seconds=780/factor;
+  const duration=seconds<60?seconds+' seconds':Math.floor(seconds/60)+' min '+(seconds%60)+' sec';
+  $$('.choices button').forEach(b=>b.setAttribute('aria-pressed',String(button===b)));
+  $('.duration div').style.width=(100/factor)+'%';
+  $('.target output').textContent=duration+' · '+(100/factor)+'% of the original time';
+};
 
 /* charts */
 const pairs=[['Rendering the same video (1080p)','30:02','8:49–12:32',1802,640],['Seeing an edit','~4 min','3 sec',240,3],['Episode: chapters → first storyboard','89 min','49 min',89,49],['Layout errors caught (of 68)','23','67',23,67]];
@@ -1294,7 +1451,7 @@ const prompts=[
  ['Depth prompt (Felix Rieseberg’s article)','I want a deeper version of this task, not a bigger one. Before rewriting it: (1) say what a top professional in this field would do here that I\'m not asking for; (2) name the rawest material they would start from instead of what has already been digested for me; (3) name the specific methods and tools they would use; (4) say what, other than you or me, would show the result is right. Then rewrite my prompt to ask for exactly that.']
 ];
 $('#plist').innerHTML=prompts.map(([t,p],i)=>`<div class="prompt"><div class="hd"><b>${esc(t)}</b><button class="btn sm" type="button" data-copy="${i}">Copy</button></div><pre>${esc(p)}</pre></div>`).join('');
-$('#plist').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(prompts[b.dataset.copy][1]);b.textContent='Copied'}catch(_){b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy',1800)});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.closest('.prompt').querySelector('pre').textContent);b.textContent='Copied'}catch(_){b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy',1800)});
 
 /* checklist */
 const checks=['Pick a task where you’ve only asked the AI to “improve” or “make it faster”.','Re-prompt with an extreme target: 100× faster, 100× better, or 1,000× better.','For performance work, use the cracked-engineer framing: a 10× improvement already exists, so find it.','Give it an objective measure where you can (runtime, accuracy, tests passed).','If the goal is fuzzy, still ask for 1,000× better and admit you don’t know what “good” looks like.','Decide how you’ll judge it: time it twice, or compare two versions side by side.','For fuzzy goals, ask the AI to build you an A/B or yes/no test.','Altitude: describe the end outcome you want, not just the next task.','Depth: ask what an expert would ask and which tools they’d use.','Range: ask which techniques from other fields could apply.','Run the same ambitious prompt several times. Each run can find more.','Use a long-running mode that checks its own work, and watch your usage limits.','If the first answer is too small, push back: “I was more thinking 100 times better.”','Keep Felix Rieseberg’s article handy and give it to your AI when you’re stuck.'];
@@ -1307,6 +1464,7 @@ addEventListener('claude:export',e=>e.detail.setRows&&e.detail.setRows('#clist',
 const gl=[['Ambitious prompting','Asking AI for extreme outcomes (100×, 1,000×) instead of modest improvements, so it rethinks the problem instead of tweaking it.'],['“Delusional” prompt','Lauren Tan’s word for how an ambitious prompt should feel: deliberately unrealistic.'],['Cracked engineer','Slang for an exceptional engineer. In Tobi’s prompt, an imaginary friend who supposedly already found a 10× improvement.'],['10× / 100× / 315×','Multiples of speed or quality. 315× faster takes 1/315th of the time.'],['Small tweaks around the edges','Incremental changes that help a little (13:00 → 12:59) but transform nothing.'],['Runtime','How long code takes to run.'],['Skill, SKILL.md','A packaged set of instructions and scripts an AI agent uses for a specific job. His is “claude-edit”.'],['OBS takes','Raw recordings made with OBS, a free recording app. The input to his editor.'],['Render, 1080p, 4K','Producing the final video file. 1080p and 4K are resolutions.'],['Layout errors','Visual mistakes in where things sit on screen. Tested against 68 recreated faults.'],['Storyboard','The planned sequence of scenes before the final render.'],['Fable, Opus','AI models he uses (Claude models).'],['Astra, Neon','Other models or tools he uses with the same skill. Astra appears to run inside Codex. The video doesn’t explain either further.'],['Codex','OpenAI’s coding agent, used alongside Claude Code.'],['Persistent mode (Astra 6.3)','A long-running mode that works on a task for hours with its own verification loop.'],['Verification loop','The model checks its own output and keeps going until the checks pass: find, fix, rerun.'],['Fast mode','A faster run setting. He often combined it with persistent mode.'],['/goal mode','Giving the agent an explicit target to reach. Many tasks don’t have one.'],['Ultra Code, weekly usage','His name for heavy work with Fable, which eats into his weekly usage limit.'],['Hill climb','Improve step by step: try a change, keep it if it’s better, repeat.'],['Blind A/B test','Compare two versions without knowing which is which, and pick one. Borrowed from audio (an example of range).'],['Property test','A test that checks a rule holds for many generated inputs. From Lauren Tan’s post.'],['Invariants, counterexamples','Rules that must always hold in code, and inputs that break them.'],['Speed','The same work in less time.'],['Altitude','Aim at the ultimate outcome, not the task.'],['Depth','Work like a field-leading expert: their questions, raw data and tools.'],['Range','Draw on tools and techniques from other fields.'],['Self-efficacy','Belief in your own ability, which leads to doing more.'],['George Dantzig story','A student who solved two unsolved statistics problems because he thought they were homework.'],['Chase AI+','The creator’s paid community and courses (the sponsor segment).']];
 $('#gl').innerHTML=gl.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('');
 buildToc();layoutToc();onScroll();
+addEventListener('load',()=>{onScroll();buildRail()});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

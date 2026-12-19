@@ -1,7 +1,14 @@
-# Ambitious prompting: video notes
+# Ambitious prompting video notes
 
-Study notes for Chase AI's video ["This NEW Prompting Technique Will Make You Better Than 99% of Claude Users"](https://www.youtube.com/watch?v=bs5dZr_g2NU).
+Interactive study notes for [Chase AI’s video](https://www.youtube.com/watch?v=bs5dZr_g2NU).
 
-Open the page, paste the YouTube link into the box, and the video plays from YouTube. You can dock it top, bottom, left or right, float it, shrink it to mini or audio only, or watch in cinema view while the notes scroll along with it.
+Choose **Read notes** to start the first chapter or **Play video** to stream from YouTube. A timestamp opens the player at that moment. If YouTube blocks the embed, use the timestamped link to watch directly.
 
-Pictures are frames from the video. The video itself is streamed from YouTube, not stored here.
+- The **…** button beside Read notes opens playback settings, custom links, captions, playback speed, automatic docking and the chapter timeline.
+- Drag the player or use its layout menu to dock it on any edge, float it, shrink it to mini or audio only, or switch to cinema or full screen.
+- **View** adjusts text size, chapter descriptions and sidebar placement. Press **?** for keyboard shortcuts.
+- Open a chapter’s supporting slides or browse all 57 original frames under **Every slide**. The diagrams in the notes illustrate the examples. The audio waveforms are schematic.
+
+## Local preview
+
+Run `python3 -m http.server 3000` from the repository root and open http://localhost:3000/. YouTube requires an HTTP origin. The site uses static HTML, CSS, JavaScript and the original video frames. No build step is required.
