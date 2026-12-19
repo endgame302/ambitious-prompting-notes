@@ -15,7 +15,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--pt) + 72px);scroll-padding-bottom:var(--pb)}
 html{overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs,17px)/1.65 Geist,system-ui,sans-serif;overflow-x:clip;overflow-wrap:anywhere;padding:var(--pt) var(--pr) var(--pb) calc(var(--pl) + var(--tocw,0px));transition:padding .2s}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs,17px)/1.65 Geist,system-ui,sans-serif;overflow-x:clip;overflow-wrap:anywhere;padding:var(--pt) calc(var(--pr) + var(--tocwr,0px)) var(--pb) calc(var(--pl) + var(--tocwl,0px));transition:padding .2s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 h1,h2,h3{line-height:1.1;margin:0 0 .5em;font-weight:700;letter-spacing:-.01em}
 h1{font-size:clamp(30px,4.4vw,50px);font-weight:800;max-width:22ch;line-height:1.05}
@@ -88,7 +88,13 @@ button,select,input{font:inherit;color:inherit}
 #viewm .row:hover{background:var(--card)}
 #viewm .row span small{display:block;color:var(--mute);font-size:12.5px}
 #viewm .grp{background:var(--card);flex-wrap:nowrap;flex:none}
-.rail-on #totop{left:calc(var(--pl) + 30px)}
+.rail-on:not(.toc-r) #totop{left:calc(var(--pl) + 30px)}
+/* contents on the right (the default): sidebar, hover panel and timeline all move together */
+.toc-r #toc{left:auto;right:var(--pr);border-right:0;border-left:1px solid var(--line)}
+.toc-r #tocrs{right:auto;left:-5px}
+.toc-r #rail{left:auto;right:var(--pr)}
+.toc-r.toc-peek #toc{box-shadow:-12px 0 50px #000b;animation-name:peekinr}
+@keyframes peekinr{from{transform:translateX(12px);opacity:0}}
 .sw{position:relative;width:44px;height:26px;border-radius:13px;border:1px solid var(--line);background:var(--card);flex:none;cursor:pointer}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--mute);transition:left .15s,background .15s}
 .sw[aria-checked=true]{background:var(--acc);border-color:var(--acc)}
@@ -127,7 +133,7 @@ button,select,input{font:inherit;color:inherit}
 h2 .anc{margin-left:.35em;font-size:.6em;text-decoration:none;color:var(--mute);opacity:0;transition:opacity .15s;vertical-align:middle}
 h2:hover .anc,.anc:focus{opacity:1}
 @media(hover:none){h2 .anc{opacity:.5}}
-#totop{position:fixed;z-index:45;left:calc(var(--pl) + var(--tocw,0px) + 16px);bottom:calc(var(--pb) + 16px);width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 6px 20px #0006;font-size:20px}
+#totop{position:fixed;z-index:45;left:calc(var(--pl) + var(--tocwl,0px) + 16px);bottom:calc(var(--pb) + 16px);width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 6px 20px #0006;font-size:20px}
 #totop:hover{border-color:var(--acc)}
 #keysd{border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:20px 24px;max-width:min(520px,92vw)}
 #keysd::backdrop{background:#000a}
@@ -425,7 +431,7 @@ footer.end{color:var(--mute);font-size:15px}
   <div class="toc-h"><b>Contents</b><button class="x" id="tocx" type="button" aria-label="Close contents">×</button></div>
   <div class="toc-p"><div class="bar"><i id="tocbar"></i></div><span id="tocpct">0% read</span></div>
   <nav id="toclist" aria-label="Sections"></nav>
-  <div class="toc-f"><button class="btn sm" id="tocpin" type="button">Hide sidebar</button><button class="btn sm peekoff" id="peekoff" type="button" title="Stop showing the contents on hover. Turn it back on with H or the View menu.">Turn off hover</button><button class="btn sm" type="button" data-keys>Shortcuts</button></div>
+  <div class="toc-f"><button class="btn sm" id="tocpin" type="button">Hide sidebar</button><button class="btn sm" id="tocside" type="button" title="Move the contents to the other side (S)">⇄ Left</button><button class="btn sm peekoff" id="peekoff" type="button" title="Stop showing the contents on hover. Turn it back on with H or the View menu.">Turn off hover</button><button class="btn sm" type="button" data-keys>Shortcuts</button></div>
   <div id="tocrs" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the contents. Drag, or use the arrow keys; double-click resets." title="Drag to resize"></div>
 </aside>
 <div id="tocbg" hidden></div>
@@ -434,6 +440,7 @@ footer.end{color:var(--mute);font-size:15px}
   <div class="row"><span>Contents sidebar<small>Pinned beside the notes <kbd>T</kbd></small></span><button type="button" class="sw" role="switch" id="swpin" aria-label="Contents sidebar"></button></div>
   <div class="row"><span>Contents on hover<small>A timeline at the left edge; hover it to peek <kbd>H</kbd></small></span><button type="button" class="sw" role="switch" id="swpeek" aria-label="Contents on hover"></button></div>
   <div class="row"><span>Text size</span><div class="grp"><button type="button" id="fsdn" aria-label="Smaller text">A−</button><button type="button" id="fsr" aria-label="Default text size">A</button><button type="button" id="fsup" aria-label="Larger text">A+</button></div></div>
+  <div class="row"><span>Contents side<small>Sidebar, hover panel and timeline <kbd>S</kbd></small></span><div class="grp" id="sidegrp"><button type="button" data-side="left" aria-pressed="false">Left</button><button type="button" data-side="right" aria-pressed="true">Right</button></div></div>
   <div class="row"><span>Sidebar width<small>Or drag the sidebar’s edge</small></span><div class="grp"><button type="button" data-tocw="240">S</button><button type="button" data-tocw="300">M</button><button type="button" data-tocw="400">L</button></div></div>
   <div class="row"><span>Keyboard shortcuts</span><button type="button" class="btn sm" data-keys>Show</button></div>
 </div>
@@ -447,6 +454,7 @@ footer.end{color:var(--mute);font-size:15px}
     <tr><td><kbd>F</kbd></td><td>Full screen video</td></tr>
     <tr><td><kbd>T</kbd></td><td>Pin or hide the contents sidebar</td></tr>
     <tr><td><kbd>H</kbd></td><td>Contents on hover (the timeline at the left edge) on or off</td></tr>
+    <tr><td><kbd>S</kbd></td><td>Move the contents and timeline to the other side</td></tr>
     <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>Narrower or wider sidebar</td></tr>
     <tr><td><kbd>N</kbd> / <kbd>P</kbd></td><td>Next or previous section</td></tr>
     <tr><td><kbd>G</kbd></td><td>Go to the video</td></tr>
@@ -1121,19 +1129,24 @@ const onScroll=()=>{const doc=document.documentElement,max=doc.scrollHeight-inne
 let sTick=false;addEventListener('scroll',()=>{if(!sTick){sTick=true;requestAnimationFrame(()=>{sTick=false;onScroll()})}},{passive:true});
 /* sidebar: pinned beside the notes when there is room, a drawer otherwise, and a hover timeline when hidden */
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
-let tocPref=LS('apn-toc')!=='off',peekPref=LS('apn-peek')!=='off',tocW=+LS('apn-tocw')||300;
+let tocPref=LS('apn-toc')!=='off',peekPref=LS('apn-peek')!=='off',tocW=+LS('apn-tocw')||300,tocSide=LS('apn-tocside')==='left'?'left':'right';
 const canHover=matchMedia('(hover:hover) and (pointer:fine)');
 const tocPinned=()=>root.classList.contains('toc-pin');
 const avail=()=>innerWidth-padNow.l-padNow.r;
 const roomFor=w=>avail()>=w+640&&mode!=='cinema';
 const layoutToc=()=>{tocW=Math.round(clamp(tocW,220,Math.min(520,innerWidth-80)));root.style.setProperty('--tocpw',tocW+'px');
   const pin=tocPref&&roomFor(tocW),was=tocPinned();
-  root.classList.toggle('toc-pin',pin);root.style.setProperty('--tocw',pin?tocW+'px':'0px');
+  root.classList.toggle('toc-pin',pin);root.classList.toggle('toc-r',tocSide==='right');
+  root.style.setProperty('--tocwl',pin&&tocSide==='left'?tocW+'px':'0px');root.style.setProperty('--tocwr',pin&&tocSide==='right'?tocW+'px':'0px');
+  $('#tocside').textContent='⇄ '+(tocSide==='right'?'Left':'Right');$('#tocside').setAttribute('aria-label','Move the contents to the '+(tocSide==='right'?'left':'right'));
+  $$('#sidegrp button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.side===tocSide)));
   if(pin){closeToc();closePeek(true)}
   root.classList.toggle('rail-on',!pin&&peekPref&&canHover.matches&&mode!=='cinema'&&avail()>=700);
   $('#tocpin').textContent=pin?'Hide sidebar':'Pin sidebar';$('#tocpin').hidden=!pin&&!roomFor(tocW);
   $('#swpin').setAttribute('aria-checked',String(tocPref));$('#swpeek').setAttribute('aria-checked',String(peekPref));
   if(was!==pin)requestAnimationFrame(()=>{onScroll();buildRail()});else buildRail()};
+const setSide=s=>{tocSide=s;LS('apn-tocside',s);layoutToc()};
+$('#tocside').addEventListener('click',()=>setSide(tocSide==='right'?'left':'right'));
 const setPin=v=>{tocPref=v;LS('apn-toc',v?'on':'off');if(v&&!roomFor(tocW))toast('There isn’t room to pin the sidebar at this window size. It opens from the Contents button instead.');layoutToc()};
 const setPeek=v=>{peekPref=v;LS('apn-peek',v?'on':'off');if(!v){closePeek(true);toast('Contents on hover is off. Turn it back on with <kbd>H</kbd> or the View menu.')}else if(!tocPinned())toast('Contents on hover is on: point at the timeline on the left edge.');layoutToc()};
 const openToc=()=>{closePeek(true);root.classList.add('toc-open');$('#tocbg').hidden=false;$('#tocbtn').setAttribute('aria-expanded','true');($('#toclist .ti.on')||$('#toclist .ti')).focus({preventScroll:true});$('#toclist .ti.on')?.scrollIntoView({block:'center'})};
@@ -1146,7 +1159,7 @@ $('#peekoff').addEventListener('click',()=>setPeek(false));
 $('#toclist').addEventListener('click',e=>{if(e.target.closest('.tm'))return;if(e.target.closest('.ti')){closeToc();closePeek(true)}});
 /* peek: hover the rail to slide the contents out; leave it to slide back */
 let peekT=null;
-const openPeek=()=>{clearTimeout(peekT);if(tocPinned()||root.classList.contains('toc-open')||!root.classList.contains('rail-on'))return;
+const openPeek=()=>{clearTimeout(peekT);if(document.body.classList.contains('dragging')||tocPinned()||root.classList.contains('toc-open')||!root.classList.contains('rail-on'))return;
   if(!root.classList.contains('toc-peek')){root.classList.add('toc-peek');$('#toclist .ti.on')?.scrollIntoView({block:'center'})}};
 const closePeek=now=>{clearTimeout(peekT);if(now)root.classList.remove('toc-peek');else peekT=setTimeout(()=>root.classList.remove('toc-peek'),350)};
 const rail=$('#rail');
@@ -1167,10 +1180,10 @@ let rbT;new ResizeObserver(()=>{clearTimeout(rbT);rbT=setTimeout(buildRail,200)}
 addEventListener('scroll',railMark,{passive:true});
 /* resize the sidebar by dragging its edge */
 const tocrs=$('#tocrs');
-tocrs.addEventListener('pointerdown',e=>{if(e.button!==0)return;const left=$('#toc').getBoundingClientRect().left;tocrs.classList.add('act');
-  drag(e,ev=>{tocW=ev.clientX-left;layoutToc()},()=>{tocrs.classList.remove('act');LS('apn-tocw',tocW);if(!$('#toc').matches(':hover'))closePeek()})});
+tocrs.addEventListener('pointerdown',e=>{if(e.button!==0)return;const tr=$('#toc').getBoundingClientRect();tocrs.classList.add('act');
+  drag(e,ev=>{tocW=tocSide==='right'?tr.right-ev.clientX:ev.clientX-tr.left;layoutToc()},()=>{tocrs.classList.remove('act');LS('apn-tocw',tocW);if(!$('#toc').matches(':hover'))closePeek()})});
 tocrs.addEventListener('dblclick',()=>{tocW=300;LS('apn-tocw',300);layoutToc()});
-tocrs.addEventListener('keydown',e=>{const d={ArrowLeft:-20,ArrowRight:20}[e.key];if(!d)return;e.preventDefault();tocW+=d;LS('apn-tocw',tocW);layoutToc()});
+tocrs.addEventListener('keydown',e=>{const d=({ArrowLeft:-20,ArrowRight:20}[e.key]||0)*(tocSide==='right'?-1:1)||undefined;if(!d)return;e.preventDefault();tocW+=d;LS('apn-tocw',tocW);layoutToc()});
 const setTocW=w=>{tocW=w;LS('apn-tocw',tocW);layoutToc();if(!tocPinned()&&!root.classList.contains('toc-open'))toast('Sidebar width set. It shows when the sidebar is pinned, peeked or opened.')};
 /* view menu */
 const viewm=$('#viewm'),vbtn=$('#viewbtn');
@@ -1180,7 +1193,7 @@ vbtn.addEventListener('click',e=>{e.stopPropagation();if(!viewm.hidden)return cl
 document.addEventListener('click',e=>{if(!viewm.hidden&&!viewm.contains(e.target)&&e.target!==vbtn)closeView()});
 $('#swpin').addEventListener('click',()=>setPin(!tocPref));
 $('#swpeek').addEventListener('click',()=>setPeek(!peekPref));
-viewm.addEventListener('click',e=>{const b=e.target.closest('[data-tocw]');if(b)setTocW(+b.dataset.tocw)});
+viewm.addEventListener('click',e=>{const b=e.target.closest('[data-tocw]');if(b)setTocW(+b.dataset.tocw);const sd=e.target.closest('[data-side]');if(sd)setSide(sd.dataset.side)});
 canHover.addEventListener?.('change',layoutToc);
 addEventListener('resize',layoutToc);window.__lt=layoutToc;
 /* previous / next at the end of each story part, and a link icon on every heading */
@@ -1194,7 +1207,9 @@ $('#totop').addEventListener('click',()=>scrollTo({top:0,behavior:smooth}));
 let fs=17;try{fs=+localStorage.getItem('apn-fs')||17}catch(e){}
 const setFs=v=>{fs=Math.max(14,Math.min(22,v));root.style.setProperty('--fs',fs+'px');try{localStorage.setItem('apn-fs',fs)}catch(e){}};setFs(fs);
 $('#fsup').addEventListener('click',()=>setFs(fs+1));$('#fsdn').addEventListener('click',()=>setFs(fs-1));$('#fsr').addEventListener('click',()=>setFs(17));
-const keysd=$('#keysd');document.addEventListener('click',e=>{if(e.target.closest('[data-keys]')){closeToc();closePeek(true);closeView();keysd.showModal()}});
+const keysd=$('#keysd');
+/* a click outside the shortcuts box (on the dimmed backdrop) closes it */
+keysd.addEventListener('click',e=>{if(e.target!==keysd)return;const r=keysd.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)keysd.close()});document.addEventListener('click',e=>{if(e.target.closest('[data-keys]')){closeToc();closePeek(true);closeView();keysd.showModal()}});
 /* pick up where you left off */
 setTimeout(()=>{let pos=null;try{pos=localStorage.getItem('apn-pos')}catch(e){}
   const s=pos&&pos!=='watch'&&!location.hash&&document.getElementById(pos);
@@ -1222,7 +1237,7 @@ let lastLive=null;
 setInterval(tick,250);
 
 /* tell the reader when a newer copy of this page is online (browsers may keep an old copy for a while) */
-const BUILD='20261219202354';
+const BUILD='20261219203746';
 const checkNew=async()=>{if(!/^https?:$/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
     if(m&&m[1]!==BUILD&&m[1]!=='__BUILD__')toast('A newer version of these notes is online. <a href="'+location.pathname+'?v='+Date.now()+'">Reload to get it</a>.')}catch(e){}};
@@ -1245,7 +1260,7 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.m
   const k=e.key.toLowerCase();
   if(k==='k')P.toggle();else if(k==='j')P.seek(P.time()-10,P.playing());else if(k==='l')P.seek(P.time()+10,P.playing());
   else if(k==='c'){S.cc=!S.cc;save();ccSync()}else if(k==='f'&&P.yt)fullscreen()
-  else if(k==='t')toggleToc();else if(k==='h')setPeek(!peekPref);else if(e.key==='['||e.key===']'){tocW+=e.key===']'?20:-20;LS('apn-tocw',tocW);layoutToc()}else if(k==='g')$('#watch').scrollIntoView({behavior:smooth});
+  else if(k==='t')toggleToc();else if(k==='h')setPeek(!peekPref);else if(k==='s')setSide(tocSide==='right'?'left':'right');else if(e.key==='['||e.key===']'){tocW+=e.key===']'?20:-20;LS('apn-tocw',tocW);layoutToc()}else if(k==='g')$('#watch').scrollIntoView({behavior:smooth});
   else if(k==='n'||k==='p'){const L=allS.filter(Boolean),i=L.findIndex(s=>s.id===curSec),nx=L[Math.max(0,Math.min(L.length-1,i+(k==='n'?1:-1)))];nx.scrollIntoView({behavior:smooth})}});
 
 /* lightbox */
