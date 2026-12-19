@@ -14,7 +14,8 @@
 :root[data-mode=light]{color-scheme:light;--bg:#faf7f2;--bg2:#f1ebe2;--card:#fff;--ink:#1b1917;--mute:#5f5850;--line:#ddd4c7;--acc:#d9431f;--acc2:#a8361a;--tint:#d9431f17}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--pt) + 64px);scroll-padding-bottom:var(--pb)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Geist,system-ui,sans-serif;overflow-x:clip;padding:var(--pt) var(--pr) var(--pb) var(--pl);transition:padding .2s}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Geist,system-ui,sans-serif;overflow-x:clip;overflow-wrap:anywhere;padding:var(--pt) var(--pr) var(--pb) var(--pl);transition:padding .2s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 h1,h2,h3{line-height:1.1;margin:0 0 .5em;font-weight:700;letter-spacing:-.01em}
 h1{font-size:clamp(30px,4.4vw,50px);font-weight:800;max-width:22ch;line-height:1.05}
@@ -111,8 +112,8 @@ body.dragging{user-select:none}
 .h-se::after{border-top:0;border-left:0}.h-sw::after{border-top:0;border-right:0}.h-ne::after{border-bottom:0;border-left:0}.h-nw::after{border-bottom:0;border-right:0}
 .m-float .h,.m-mini .h-e,.m-mini .h-w,.m-left .h-e,.m-right .h-w,.m-top .h-s,.m-bottom .h-n,.m-inline .h-se,.m-inline .h-e{display:block}
 .m-inline .h-se::after,.m-float .h-se::after{opacity:.8}
-.narrow:not(.m-float) .h{display:none!important}
-.grip{display:inline-grid;place-items:center;width:26px;height:40px;color:#8a847c;flex:none;border-radius:6px;cursor:grab}
+@media(pointer:coarse){.h-e,.h-w{width:22px}.h-n,.h-s{height:12px}.h-ne,.h-nw,.h-se,.h-sw{width:26px;height:26px}.m-float .h-n,.m-float .h-ne,.m-float .h-nw{height:10px}.h::after{opacity:.45}.dk-sp{min-height:16px}}
+.narrow.m-left .h-e,.narrow.m-right .h-w{top:60px;bottom:60px}.grip{display:inline-grid;place-items:center;width:26px;height:40px;color:#8a847c;flex:none;border-radius:6px;cursor:grab}
 .grip:hover{color:#ff6a4a}
 .grip svg{width:12px;height:20px}
 .dk-bar{cursor:grab}
@@ -135,36 +136,48 @@ body.dragging,body.dragging .dk-bar{cursor:grabbing}
 #dz [data-z=bottom]{left:90px;right:90px;bottom:6px;height:64px}
 #dz [data-z=left]{top:90px;bottom:90px;left:6px;width:64px;writing-mode:vertical-rl}
 #dz [data-z=right]{top:90px;bottom:90px;right:6px;width:64px;writing-mode:vertical-rl}
-@media(max-width:759px){#dz [data-z=left],#dz [data-z=right]{display:none}}
+@media(max-width:759px){#dz [data-z=left],#dz [data-z=right]{width:48px}#dz [data-z=top],#dz [data-z=bottom]{left:60px;right:60px}}
 
 #dock:not(.m-inline){position:fixed;z-index:50;border-radius:0;box-shadow:0 0 0 1px #2f2f2f}
 .dk-bar{display:flex}
-.m-left,.m-right{top:0;bottom:0;width:var(--dw);grid-template-areas:"bar" "stage" "side";grid-template-rows:auto auto minmax(0,1fr)}
+.m-left,.m-right{top:0;bottom:0;width:var(--dw);grid-template-areas:"bar" "stage" "sp" "side";grid-template-rows:auto auto 12px minmax(0,1fr)}
+.m-left .dk-stage,.m-right .dk-stage{height:var(--sh,auto)}
 .m-left{left:0}.m-right{right:0}
 .m-left .dk-side,.m-right .dk-side,.m-top .dk-side,.m-bottom .dk-side,.m-cinema .dk-side{display:flex}
-.m-top,.m-bottom{left:0;right:0;grid-template-areas:"stage bar" "stage side";grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.m-top,.m-bottom{left:0;right:0;grid-template-areas:"stage sp bar" "stage sp side";grid-template-columns:auto 12px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 .m-top{top:0}.m-bottom{bottom:0}
 .m-top,.m-bottom{height:var(--dh)}
-.narrow.m-top,.narrow.m-bottom{height:auto}
-.m-top .dk-stage,.m-bottom .dk-stage{height:var(--dh);width:calc(var(--dh) * 16 / 9)}
+.m-top .dk-stage,.m-bottom .dk-stage{height:var(--dh);width:var(--sw,calc(var(--dh) * 16 / 9))}
+/* divider between the video and the transcript */
+.dk-sp{grid-area:sp;display:none;position:relative;background:#161616;touch-action:none;cursor:row-resize}
+.dk-sp::after{content:"";position:absolute;left:calc(50% - 24px);top:4px;width:48px;height:4px;border-radius:3px;background:#5a5550;transition:background .15s}
+.dk-sp:hover::after,.dk-sp.act::after,.dk-sp:focus-visible::after{background:#ff6a4a}
+.dk-sp:focus-visible{outline:2px solid #ff6a4a;outline-offset:-2px}
+.m-top .dk-sp,.m-bottom .dk-sp,.m-left .dk-sp,.m-right .dk-sp{display:block}
+.m-top:not(.narrow) .dk-sp,.m-bottom:not(.narrow) .dk-sp{cursor:col-resize}
+.m-top:not(.narrow) .dk-sp::after,.m-bottom:not(.narrow) .dk-sp::after{left:4px;top:calc(50% - 24px);width:4px;height:48px}
 .m-float{width:var(--fw);grid-template-areas:"bar" "stage";border-radius:12px!important;overflow:hidden;box-shadow:0 20px 60px #000a,0 0 0 1px #333!important}
 .m-mini{right:16px;bottom:16px;width:var(--mw);grid-template-areas:"bar" "seek";border-radius:14px!important;box-shadow:0 16px 40px #000a,0 0 0 1px #333!important}
 .m-audio{left:0;right:0;bottom:0;grid-template-areas:"bar" "seek"}
 .m-mini .dk-seek,.m-audio .dk-seek{display:flex}
-.m-mini .dk-stage,.m-audio .dk-stage{position:fixed;left:-10000px;top:0;width:320px;height:180px}
+/* audio-only and mini keep the video on screen but invisible: browsers stall players that sit off screen */
+.m-mini .dk-stage,.m-audio .dk-stage{position:fixed;left:auto;top:auto;right:0;bottom:0;width:256px;height:144px;opacity:.01;pointer-events:none;z-index:-1}
 .m-cinema{inset:0;z-index:70!important;background:#050505f5;grid-template-areas:"bar" "stage" "side";grid-template-rows:auto auto minmax(0,1fr);grid-template-columns:min(100%,1200px,calc((100vh - 240px) * 16 / 9));justify-content:center;align-content:start;gap:10px;padding:10px 16px}
 .m-cinema .dk-bar{border-radius:10px}
 .m-cinema .dk-side{border-radius:10px;max-height:200px}
-.narrow.m-top,.narrow.m-bottom{grid-template-areas:"bar" "stage";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
-.narrow.m-top .dk-stage,.narrow.m-bottom .dk-stage{width:100%;height:auto}
-.narrow .dk-side{display:none!important}
+.narrow.m-top,.narrow.m-bottom{grid-template-areas:"bar" "stage" "sp" "side";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 12px minmax(0,1fr)}
+.narrow.m-top .dk-stage,.narrow.m-bottom .dk-stage{width:100%;height:var(--sh,auto)}
+.narrow.m-left .dk-bar,.narrow.m-right .dk-bar{flex-wrap:wrap;gap:0;padding:2px}
+.narrow.m-left .dk-meta,.narrow.m-right .dk-meta{order:9;flex-basis:100%;padding:0 6px 4px}
+.narrow.m-left .dk-line,.narrow.m-right .dk-line{font-size:14px;padding:8px 10px}
+.narrow.m-left .dk-side .cue,.narrow.m-right .dk-side .cue{font-size:13px}
 .m-left .dk-side .cue,.m-right .dk-side .cue{font-size:14px}
 
 /* placeholder left in the page when the video is docked elsewhere */
-.ph{display:none;align-items:center;gap:16px;border:1px dashed var(--line);border-radius:16px;padding:12px;background:var(--card)}
+.ph{display:none;flex-wrap:wrap;align-items:center;gap:16px;border:1px dashed var(--line);border-radius:16px;padding:12px;background:var(--card)}
 #slot.away .ph{display:flex}
 #slot.away.keep .ph{aspect-ratio:16/9;flex-direction:column;justify-content:center;text-align:center}
-.ph img{width:160px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}
+.ph img{width:min(160px,100%);aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}
 #slot.away.keep .ph img{width:min(420px,60%)}
 .ph p{margin:0 0 8px;color:var(--mute)}
 
@@ -176,9 +189,8 @@ body.dragging,body.dragging .dk-bar{cursor:grabbing}
 .mb:hover{border-color:var(--acc)}
 .mb.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .mb svg{width:26px;height:20px;flex:none}
-@media(max-width:759px){.mb[data-mode=left],.mb[data-mode=right]{display:none}}
 .opts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.grp{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.grp{flex-wrap:wrap;max-width:100%;display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
 .grp button{min-height:36px;min-width:42px;border:0;background:none;border-radius:7px;cursor:pointer;font-size:14px;color:var(--mute)}
 .grp button.on{background:var(--acc);color:#fff}
 .sel{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
@@ -355,6 +367,7 @@ footer.end{color:var(--mute);font-size:15px}
         <button class="ib" id="arate" type="button" aria-label="Playback speed">1×</button>
       </div>
       <div class="dk-side"><p class="dk-line" id="dkline"></p><div class="list" id="dktr"></div></div>
+      <div class="dk-sp" id="dksp" role="separator" tabindex="0" aria-label="Divider between the video and the transcript. Drag it, or use the arrow keys; double-click resets it."></div>
       <div id="hs"></div>
     </div>
     <div class="ph"><img src="frames/hero315.jpg" alt=""><div><p id="phmsg"></p><button class="btn on" id="phback" type="button">Bring the video back here</button></div></div>
@@ -363,7 +376,7 @@ footer.end{color:var(--mute);font-size:15px}
   <div class="tool">
     <div class="lbl">Where the video sits</div>
     <div class="modes" id="pmodes"></div>
-    <p class="tiprow">Or drag the player’s top bar: drop it on an edge to dock it, anywhere else to float it. Drag its edges or corners to resize, and double-click the bar to pop it out or back in.</p>
+    <p class="tiprow">Or drag the player’s top bar: drop it on an edge to dock it, anywhere else to float it. Drag its edges or corners to resize, drag the divider between the video and the transcript to share the space, and double-click the bar to pop it out or back in.</p>
     <div class="opts">
       <button class="btn sm" id="optcc" type="button" aria-pressed="false">Captions</button>
       <button class="btn sm" id="optfollow" type="button" aria-pressed="true">Notes follow the video</button>
@@ -684,7 +697,7 @@ let lastCue=-1,lastA=-1,lastCh=-1;
 const idxAt=(arr,t,key)=>{let lo=0,hi=arr.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(key(arr[m])<=t){r=m;lo=m+1}else hi=m-1}return r};
 
 /* saved settings */
-const S={mode:'inline',dw:400,dh:210,fx:null,fy:null,fw:400,mx:null,my:null,mw:380,iw:null,op:1,cc:false,follow:true,skip:false,auto:'float',rate:1};
+const S={mode:'inline',dw:400,dh:210,fx:null,fy:null,fw:400,mx:null,my:null,mw:380,iw:null,op:1,sw:null,sh:null,ndw:null,ndh:null,cc:false,follow:true,skip:false,auto:'float',rate:1};
 try{Object.assign(S,JSON.parse(localStorage.getItem('apn-player2')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('apn-player2',JSON.stringify(S))}catch(e){}};
 
@@ -715,18 +728,18 @@ $('#lmenu').innerHTML=`<div class="mh">Layout</div><div class="mg">${modeBtns}</
 <div class="mh">Size</div><div class="grp"><button type="button" data-size="s">Small</button><button type="button" data-size="m">Medium</button><button type="button" data-size="l">Large</button></div>
 <div class="fonly"><div class="mh">Move to a corner</div><div class="grp"><button type="button" data-corner="tl" aria-label="Top left">↖ Top left</button><button type="button" data-corner="tr" aria-label="Top right">↗ Top right</button></div><div class="grp" style="margin-top:6px"><button type="button" data-corner="bl" aria-label="Bottom left">↙ Bottom left</button><button type="button" data-corner="br" aria-label="Bottom right">↘ Bottom right</button></div>
 <div class="mh">See-through when not hovered</div><input type="range" class="oprange" min="30" max="100" step="5" aria-label="Opacity when not hovered"></div>
-<p class="tip">Drag the bar to move the player; drop it on an edge to dock it. Drag an edge or corner to resize. Double-click the bar to pop it out or back in.</p>`;
+<p class="tip">Drag the bar to move the player; drop it on an edge to dock it. Drag an edge or corner to resize, and drag the divider between the video and the transcript to share the space. Double-click the bar to pop it out or back in.</p>`;
 $('#hs').innerHTML=['n','s','e','w','ne','nw','se','sw'].map(h=>`<div class="h h-${h}" data-h="${h}"></div>`).join('');
 
 /* YouTube player */
 const P={yt:null,ready:false,
  time(){try{return this.ready?this.yt.getCurrentTime()||0:0}catch(e){return 0}},
  playing(){try{return this.ready&&this.yt.getPlayerState()===1}catch(e){return false}},
- play(){if(this.ready)this.yt.playVideo()},pause(){if(this.ready)this.yt.pauseVideo()},
+ play(){if(this.ready){this.yt.playVideo();watch()}},pause(){WD.on=0;if(this.ready)this.yt.pauseVideo()},
  toggle(){this.playing()?this.pause():this.play()},
- seek(t,go=true){if(!this.ready)return;this.yt.seekTo(Math.max(0,t),true);if(go)this.yt.playVideo()},
+ seek(t,go=true){if(!this.ready)return;this.yt.seekTo(Math.max(0,t),true);if(go){this.yt.playVideo();watch()}},
  rate(r){if(this.ready)this.yt.setPlaybackRate(r)}};
-let api=null,apiBlocked=false,pending=null;
+let api=null,apiBlocked=false,pending=null,curId=VID;
 const loadApi=()=>api||(api=new Promise((res,rej)=>{
   if(window.YT&&YT.Player)return res();
   const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};
@@ -751,12 +764,14 @@ $('#ytf').addEventListener('submit',async e=>{e.preventDefault();
   try{localStorage.setItem('apn-yt',raw.trim())}catch(_){}
   err.textContent=id!==VID?'That’s a different video from the one these notes describe. Loading it anyway…':'Loading YouTube…';
   try{await loadApi()}catch(_){err.innerHTML=isFile?FILEHELP:BLOCKHELP;return}
+  if(P.yt&&!P.ready){err.textContent='Still loading YouTube…';return}
+  curId=id;
   if(P.yt&&P.ready){P.yt.cueVideoById(id);$('#setup').hidden=true;dock.hidden=false;err.textContent='';return}
   $('#setup').hidden=true;dock.hidden=false;$('#newlink').hidden=false;
   P.yt=new YT.Player('yt',{width:'100%',height:'100%',videoId:id,
     playerVars:Object.assign({playsinline:1,rel:0},/^https?:$/.test(location.protocol)?{origin:location.origin}:{}),
     events:{onReady:()=>{P.ready=true;err.textContent='';P.rate(S.rate);if(pending!=null){P.seek(pending);pending=null}tick()},
-      onStateChange:()=>{updPlay();autoCheck()},
+      onStateChange:ev=>{if(ev.data===1||ev.data===2||ev.data===0)WD.on=0;else if(ev.data===3&&!WD.on)watch();updPlay();autoCheck()},
       onPlaybackRateChange:syncRate,
       onError:ev=>ytError(ev.data)}});
   setMode(['inline','top','bottom','left','right','float','mini','audio'].includes(S.mode)?S.mode:'inline');
@@ -770,14 +785,22 @@ const go=t=>{if(P.ready){P.seek(t);return}
 const dock=$('#dock'),slot=$('#slot');
 let mode='inline',autoDocked=false,prevMode='inline',padNow={t:0,b:0,l:0,r:0};
 const narrow=()=>innerWidth<760;
-const eff=()=>((mode==='left'||mode==='right')&&narrow())?'top':mode;
+const eff=()=>mode;
+/* phones keep their own dock sizes, so a desktop size never squeezes a phone */
+const DW=()=>narrow()?'ndw':'dw',DH=()=>narrow()?'ndh':'dh';
 const clamp=(v,a,b)=>Math.min(Math.max(v,a),Math.max(a,b));
 const PK={float:['fx','fy'],mini:['mx','my']};
 const geom=()=>{const e=eff();
-  S.dw=clamp(S.dw,260,innerWidth*0.6);S.dh=clamp(S.dh,120,innerHeight*0.5);S.fw=clamp(S.fw,240,innerWidth-16);S.mw=clamp(S.mw,260,innerWidth-16);
+  if(S.ndw==null)S.ndw=Math.round(innerWidth*0.5);if(S.ndh==null)S.ndh=Math.round(innerWidth*9/16+49+12+150);
+  S.dw=clamp(S.dw,260,innerWidth*0.6);S.dh=clamp(S.dh,120,innerHeight*0.5);S.ndw=clamp(S.ndw,140,innerWidth*0.7);S.ndh=clamp(S.ndh,160,innerHeight*0.75);S.fw=clamp(S.fw,240,innerWidth-16);S.mw=clamp(S.mw,260,innerWidth-16);
   if(S.iw!=null&&S.iw<360)S.iw=360;
   slot.style.maxWidth=S.iw!=null?S.iw+'px':'';
-  for(const [k,v] of [['--dw',S.dw],['--dh',S.dh],['--fw',S.fw],['--mw',S.mw]])dock.style.setProperty(k,v+'px');
+  for(const [k,v] of [['--dw',S[DW()]],['--dh',S[DH()]],['--fw',S.fw],['--mw',S.mw]])dock.style.setProperty(k,v+'px');
+  const bar=$('#dkbar').offsetHeight||49,col=(e==='top'||e==='bottom')&&!narrow();
+  if(S.sw!=null)S.sw=clamp(S.sw,160,innerWidth-220);
+  const hmax=(e==='left'||e==='right'?innerHeight:S[DH()])-bar-12-60;if(S.sh!=null)S.sh=clamp(S.sh,90,hmax);
+  if(col&&S.sw!=null)dock.style.setProperty('--sw',S.sw+'px');else dock.style.removeProperty('--sw');
+  if(!col&&S.sh!=null)dock.style.setProperty('--sh',S.sh+'px');else dock.style.removeProperty('--sh');
   dock.style.setProperty('--op',S.op);
   const k=PK[e];
   if(k){const w=dock.offsetWidth,h=dock.offsetHeight;
@@ -828,7 +851,7 @@ const drag=(e,move,done)=>{e.preventDefault();document.body.classList.add('dragg
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)};
 const dz=$('#dz'),zEls=$$('#dz .z');
 const zoneAt=(x,y)=>{if(y<76)return'top';if(y>innerHeight-76)return'bottom';
-  if(!narrow()){if(x<76)return'left';if(x>innerWidth-76)return'right'}
+  const ew=narrow()?54:76;if(x<ew)return'left';if(x>innerWidth-ew)return'right';
   const r=slot.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)return'inline';return null};
 const showZones=z=>{const r=slot.getBoundingClientRect(),iz=$('#dz [data-z=inline]'),vis=r.bottom>0&&r.top<innerHeight;
   iz.style.display=vis?'':'none';Object.assign(iz.style,{left:r.left+'px',top:Math.max(r.top,0)+'px',width:r.width+'px',height:(Math.min(r.bottom,innerHeight)-Math.max(r.top,0))+'px'});
@@ -848,19 +871,26 @@ $('#dkbar').addEventListener('dblclick',e=>{if(e.target.closest('button')||mode=
 $('#hs').addEventListener('pointerdown',e=>{const el=e.target.closest('.h');if(!el||e.button!==0)return;
   const hd=el.dataset.h,m=eff(),r=dock.getBoundingClientRect(),barH=$('#dkbar').offsetHeight;el.classList.add('act');
   drag(e,ev=>{const x=ev.clientX,y=ev.clientY;
-    if(m==='left')S.dw=x;else if(m==='right')S.dw=innerWidth-x;else if(m==='top')S.dh=y;else if(m==='bottom')S.dh=innerHeight-y;
+    if(m==='left')S[DW()]=x;else if(m==='right')S[DW()]=innerWidth-x;else if(m==='top')S[DH()]=y;else if(m==='bottom')S[DH()]=innerHeight-y;
     else if(m==='inline')S.iw=Math.round(2*(x-(r.left+r.width/2)));
     else if(m==='mini'){if(hd==='e')S.mw=x-r.left;else{S.mw=clamp(r.right-x,260,innerWidth-16);S.mx=r.right-S.mw}}
     else if(m==='float'){let w=hd.includes('e')?x-r.left:hd.includes('w')?r.right-x:hd==='s'?(y-r.top-barH)*16/9:(r.bottom-y-barH)*16/9;
       w=clamp(w,240,innerWidth-16);const nh=w*9/16+barH;S.fw=w;S.fx=hd.includes('w')?r.right-w:r.left;S.fy=hd.includes('n')?r.bottom-nh:r.top}
     geom()},()=>el.classList.remove('act'))});
+/* divider between the video and the transcript */
+const sp=$('#dksp'),spCol=()=>{const e=eff();return(e==='top'||e==='bottom')&&!narrow()};
+sp.addEventListener('pointerdown',e=>{if(e.button!==0)return;const r=$('#stage').getBoundingClientRect(),col=spCol();sp.classList.add('act');
+  drag(e,ev=>{if(col)S.sw=ev.clientX-r.left-6;else S.sh=ev.clientY-r.top-6;geom();layoutPad()},()=>sp.classList.remove('act'))});
+sp.addEventListener('dblclick',()=>{S.sw=S.sh=null;geom();save()});
+sp.addEventListener('keydown',e=>{const col=spCol(),k=e.key,d=(col?{ArrowLeft:-1,ArrowRight:1}:{ArrowUp:-1,ArrowDown:1})[k];if(!d)return;e.preventDefault();
+  const r=$('#stage').getBoundingClientRect();if(col)S.sw=(S.sw??r.width)+d*24;else S.sh=(S.sh??r.height)+d*24;geom();save()});
 /* keyboard: arrows move the floating player, Shift+arrows resize it */
 $('#grip').addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();e.stopPropagation();
   if(!PK[eff()])setMode('float');const k=PK[eff()];
   if(e.shiftKey){const key=eff()==='mini'?'mw':'fw';S[key]+=(d[0]||-d[1])*40}else{S[k[0]]+=d[0]*30;S[k[1]]+=d[1]*30}geom();save()});
 /* size presets, corners, see-through */
-const SIZES={s:{fw:320,mw:300,dw:320,dh:150,iw:640},m:{fw:480,mw:380,dw:420,dh:220,iw:900},l:{fw:720,mw:480,dw:560,dh:300,iw:null}};
-const setSize=s=>{const z=SIZES[s],e=eff();if(e==='float')S.fw=z.fw;else if(e==='mini')S.mw=z.mw;else if(e==='left'||e==='right')S.dw=z.dw;else if(e==='top'||e==='bottom')S.dh=z.dh;else S.iw=z.iw;save();geom();geom();layoutPad()};
+const SIZES={s:{fw:320,mw:300,dw:320,dh:150,iw:640,ndw:.38,ndh:.45},m:{fw:480,mw:380,dw:420,dh:220,iw:900,ndw:.5,ndh:.58},l:{fw:720,mw:480,dw:560,dh:300,iw:null,ndw:.65,ndh:.72}};
+const setSize=s=>{const z=SIZES[s],e=eff();if(e==='float')S.fw=z.fw;else if(e==='mini')S.mw=z.mw;else if(e==='left'||e==='right'){if(narrow())S.ndw=Math.round(z.ndw*innerWidth);else S.dw=z.dw}else if(e==='top'||e==='bottom'){if(narrow())S.ndh=Math.round(z.ndh*innerHeight);else S.dh=z.dh}else S.iw=z.iw;save();geom();geom();layoutPad()};
 const corner=c=>{if(!PK[eff()])setMode('float');const k=PK[eff()],w=dock.offsetWidth,h=dock.offsetHeight;
   S[k[0]]=c[1]==='l'?8:innerWidth-w-8;S[k[1]]=c[0]==='t'?8:innerHeight-h-8;geom();save()};
 const opr=$('#lmenu .oprange');opr.value=Math.round(S.op*100);opr.addEventListener('input',()=>{S.op=opr.value/100;geom();save()});
@@ -916,7 +946,17 @@ $$('#watch,#story section,#recap,#prompts,#checklist,#glossary,#slides,#transcri
 /* the clock: everything that follows the video */
 const smooth=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 const cc=$('#cc'),dkline=$('#dkline'),dktr=$('#dktr'),nowEl=$('#now'),ytl=$('#ytlink');
-const tick=()=>{if(!P.ready)return;const t=P.time();
+/* stall watchdog: if a play request is still loading after a few seconds, nudge the player the way a layout change does, then reload the stream, then explain */
+const WD={on:0,step:0};
+const watch=()=>{WD.on=Date.now();WD.step=0};
+const nudge=()=>{const f=$('#stage iframe');if(!f)return;f.style.width='calc(100% - 2px)';setTimeout(()=>{f.style.width='';try{P.yt.playVideo()}catch(e){}},350)};
+const wdTick=()=>{if(!WD.on||!P.ready)return;let s;try{s=P.yt.getPlayerState()}catch(e){return}
+  if(s===1){WD.on=0;return}const age=Date.now()-WD.on;
+  if(WD.step===0&&age>4000){WD.step=1;nudge()}
+  else if(WD.step===1&&age>9000){WD.step=2;try{P.yt.loadVideoById({videoId:curId,startSeconds:P.time()})}catch(e){}}
+  else if(WD.step===2&&age>16000){WD.on=0;if(mode==='mini'||mode==='audio')setMode('float');
+    toast(`The video is stuck loading. Tap the ▶ inside the video itself (some phones only start it from there), or <a href="${ytAt(P.time())}" target="_blank" rel="noopener">open it on YouTube</a>.`)}};
+const tick=()=>{if(!P.ready)return;wdTick();const t=P.time();
   if(S.skip&&t>=SP[0]&&t<SP[1]-0.5){P.yt.seekTo(SP[1],true);return}
   nowEl.textContent=fmt(t)+' / '+fmt(DUR);
   if(!seeking){seekR.value=t;$('#dktime').textContent=fmt(t)+' / '+fmt(DUR)}
