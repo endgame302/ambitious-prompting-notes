@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ambitious prompting video notes</title>
+<meta name="claude:search" content="Study notes for an 11-minute video on ambitious prompting: asking AI for 100x results instead of small improvements. Paste the YouTube link to play the video, then dock it top, bottom, left or right, float it, shrink it to audio only, or open it in cinema view while the notes scroll along with the narration. Dark charcoal page with coral accents, slides from the video beside each paragraph, charts, copyable prompts, a checklist and a glossary.">
+<script>try{const m=localStorage.getItem('apn-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#121212;--bg2:#1a1a1a;--card:#202020;--ink:#f1ece4;--mute:#a7a097;--line:#2f2f2f;--acc:#ff6a4a;--acc2:#ffb29e;--tint:#ff6a4a1f;--pt:0px;--pb:0px;--pl:0px;--pr:0px}
+:root[data-mode=light]{color-scheme:light;--bg:#faf7f2;--bg2:#f1ebe2;--card:#fff;--ink:#1b1917;--mute:#5f5850;--line:#ddd4c7;--acc:#d9431f;--acc2:#a8361a;--tint:#d9431f17}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--pt) + 64px);scroll-padding-bottom:var(--pb)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Geist,system-ui,sans-serif;overflow-x:clip;padding:var(--pt) var(--pr) var(--pb) var(--pl);transition:padding .2s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.4vw,50px);font-weight:800;max-width:22ch;line-height:1.05}
+h2{font-size:clamp(25px,3.1vw,36px);max-width:26ch;clear:both}
+h3{font-size:19px;margin-top:1.3em}
+a{color:var(--acc)}
+strong{font-weight:650}
+em{color:var(--acc2);font-style:normal}
+code,pre,.mono{font-family:"Geist Mono",ui-monospace,monospace}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.mute{color:var(--mute)}
+.scroll{overflow-x:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--acc)}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px}
+.btn[aria-pressed=true]{background:var(--tint);border-color:var(--acc);color:var(--ink)}
+.btn[aria-pressed=true]::before{content:"✓";color:var(--acc);font-weight:700}
+
+/* nav */
+.top{position:sticky;top:var(--pt);z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding:6px max(4vw,16px)}
+.top .scroll{display:flex;gap:2px;flex:1;white-space:nowrap;scrollbar-width:none}
+.top .scroll a{flex:none;text-decoration:none;color:var(--mute);font-size:14px;padding:8px 10px;border-radius:8px}
+.top .scroll a:hover,.top .scroll a.on{color:var(--ink);background:var(--card)}
+@media(max-width:900px){.top{position:static}}
+
+/* hero */
+.hero{padding-top:clamp(20px,3vw,40px);padding-bottom:10px}
+.meta{color:var(--mute);font-size:15px;margin:0 0 10px}
+.lede{font-size:19px;max-width:64ch;margin:12px 0 0}
+
+/* setup card */
+#watch{padding-top:14px}
+.setup{position:relative;border-radius:16px;overflow:hidden;background:#0b0b0b;color:#f1ece4;aspect-ratio:16/9;display:grid;place-items:center;padding:clamp(16px,3vw,40px)}
+@media(max-width:700px){.setup{aspect-ratio:auto}}
+.setup>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18}
+.setup .in{position:relative;width:min(640px,100%);display:grid;gap:12px}
+.setup h3{margin:0;font-size:clamp(22px,2.6vw,30px)}
+.setup p{margin:0;color:#cfc8bf;font-size:15px}
+.setup .row{display:flex;gap:8px;flex-wrap:wrap}
+.setup .row input{flex:1 1 260px;min-height:46px;border-radius:10px;border:1px solid #3a3a3a;background:#161616;color:#f1ece4;padding:0 12px;font-size:16px}
+.setup .row input[readonly]{font-family:"Geist Mono",monospace;font-size:15px;color:#ffb29e}
+.setup .lbl{font-size:13px;color:#a7a097;margin-bottom:-6px}
+.setup .btn{background:#222;color:#f1ece4;border-color:#3a3a3a}
+.setup .btn.on{background:#ff6a4a;border-color:#ff6a4a;color:#fff}
+.note{font-size:15px;border-radius:10px;padding:10px 14px;background:#ff6a4a22;border:1px solid #ff6a4a66;color:#f1ece4}
+.note:empty{display:none}
+.note a{color:#ffb29e}
+
+/* dock: one player that moves between layouts */
+#slot{position:relative}
+.m-inline{grid-template-areas:"stage"}
+#dock{--dw:400px;--dh:210px;--fw:400px;display:grid;background:#0b0b0b;color:#f1ece4;border-radius:16px;overflow:hidden}
+.dk-stage{grid-area:stage;position:relative;aspect-ratio:16/9;width:100%;background:#000}
+.dk-stage iframe,#yt{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.dk-stage:fullscreen{aspect-ratio:auto;width:100vw;height:100vh}
+.cc{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);max-width:86%;text-align:center;background:#000c;color:#fff;font-size:clamp(14px,2.2vw,22px);line-height:1.35;padding:4px 12px;border-radius:6px;pointer-events:none;z-index:2}
+.cc:empty{display:none}
+.shield{position:absolute;inset:0;z-index:3;display:none}
+body.dragging .shield{display:block}
+body.dragging{user-select:none}
+.dk-bar{grid-area:bar;display:none;align-items:center;gap:4px;padding:4px 6px;background:#161616;border-bottom:1px solid #2a2a2a;min-height:48px;touch-action:none}
+.dk-meta{flex:1;display:flex;flex-direction:column;line-height:1.2;padding:0 4px;overflow:hidden}
+.dk-meta b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-meta span{font:500 12px "Geist Mono",monospace;color:#a7a097}
+.ib{display:inline-grid;place-items:center;min-width:40px;height:40px;border:0;border-radius:8px;background:none;color:#f1ece4;cursor:pointer;font:600 13px Geist,sans-serif;flex:none}
+.ib:hover{background:#2a2a2a}
+.ib[aria-pressed=true]{background:#ff6a4a;color:#fff}
+.ib svg{width:22px;height:22px}
+.dk-seek{grid-area:seek;display:none;align-items:center;gap:6px;padding:4px 8px 8px;background:#161616}
+.dk-seek input{flex:1;accent-color:#ff6a4a;min-height:32px}
+.dk-seek span{font:500 12px "Geist Mono",monospace;color:#a7a097;white-space:nowrap}
+.dk-side{grid-area:side;display:none;flex-direction:column;min-height:0;background:#111}
+.dk-line{margin:0;padding:10px 14px;font-size:16px;line-height:1.4;border-bottom:1px solid #2a2a2a;min-height:3.4em}
+.dk-side .list{flex:1;overflow:auto;padding:4px}
+.dk-rs{display:none;position:absolute;z-index:4;touch-action:none}
+.dk-rs::after{content:"";position:absolute;background:#ff6a4a;opacity:0;transition:opacity .15s}
+.dk-rs:hover::after,body.dragging .dk-rs::after{opacity:.8}
+
+#dock:not(.m-inline){position:fixed;z-index:50;border-radius:0;box-shadow:0 0 0 1px #2f2f2f}
+#dock:not(.m-inline) .dk-bar{display:flex}
+.m-left,.m-right{top:0;bottom:0;width:var(--dw);grid-template-areas:"bar" "stage" "side";grid-template-rows:auto auto minmax(0,1fr)}
+.m-left{left:0}.m-right{right:0}
+.m-left .dk-side,.m-right .dk-side,.m-top .dk-side,.m-bottom .dk-side,.m-cinema .dk-side{display:flex}
+.m-left .dk-rs{top:0;bottom:0;right:0;width:10px;cursor:ew-resize}
+.m-right .dk-rs{top:0;bottom:0;left:0;width:10px;cursor:ew-resize}
+.m-left .dk-rs::after,.m-right .dk-rs::after{inset:0 4px}
+.m-top,.m-bottom{left:0;right:0;grid-template-areas:"stage bar" "stage side";grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.m-top{top:0}.m-bottom{bottom:0}
+.m-top,.m-bottom{height:var(--dh)}
+.narrow.m-top,.narrow.m-bottom{height:auto}
+.m-top .dk-stage,.m-bottom .dk-stage{height:var(--dh);width:calc(var(--dh) * 16 / 9)}
+.m-top .dk-rs{left:0;right:0;bottom:0;height:10px;cursor:ns-resize}
+.m-bottom .dk-rs{left:0;right:0;top:0;height:10px;cursor:ns-resize}
+.m-top .dk-rs::after,.m-bottom .dk-rs::after{inset:4px 0}
+.m-float{width:var(--fw);grid-template-areas:"bar" "stage";border-radius:12px!important;overflow:hidden;box-shadow:0 20px 60px #000a,0 0 0 1px #333!important}
+.m-float .dk-bar{cursor:grab}
+.m-float .dk-rs{right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,#ff6a4a 50%) }
+.m-mini{right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));grid-template-areas:"bar" "seek";border-radius:14px!important;box-shadow:0 16px 40px #000a,0 0 0 1px #333!important}
+.m-audio{left:0;right:0;bottom:0;grid-template-areas:"bar" "seek"}
+.m-mini .dk-seek,.m-audio .dk-seek{display:flex}
+.m-mini .dk-stage,.m-audio .dk-stage{position:fixed;left:-10000px;top:0;width:320px;height:180px}
+.m-cinema{inset:0;z-index:70!important;background:#050505f5;grid-template-areas:"bar" "stage" "side";grid-template-rows:auto auto minmax(0,1fr);grid-template-columns:min(100%,1200px,calc((100vh - 240px) * 16 / 9));justify-content:center;align-content:start;gap:10px;padding:10px 16px}
+.m-cinema .dk-bar{border-radius:10px}
+.m-cinema .dk-side{border-radius:10px;max-height:200px}
+.narrow.m-top,.narrow.m-bottom{grid-template-areas:"bar" "stage";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+.narrow.m-top .dk-stage,.narrow.m-bottom .dk-stage{width:100%;height:auto}
+.narrow .dk-side{display:none!important}
+.narrow .dk-rs{display:none!important}
+.m-left .dk-side .cue,.m-right .dk-side .cue{font-size:14px}
+
+/* placeholder left in the page when the video is docked elsewhere */
+.ph{display:none;align-items:center;gap:16px;border:1px dashed var(--line);border-radius:16px;padding:12px;background:var(--card)}
+#slot.away .ph{display:flex}
+#slot.away.keep .ph{aspect-ratio:16/9;flex-direction:column;justify-content:center;text-align:center}
+.ph img{width:160px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}
+#slot.away.keep .ph img{width:min(420px,60%)}
+.ph p{margin:0 0 8px;color:var(--mute)}
+
+/* toolbar */
+.tool{margin-top:14px;display:grid;gap:10px}
+.tool .lbl{font-size:13px;color:var(--mute);margin-bottom:-4px}
+.modes{display:flex;flex-wrap:wrap;gap:6px}
+.mb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;color:var(--ink)}
+.mb:hover{border-color:var(--acc)}
+.mb.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.mb svg{width:26px;height:20px;flex:none}
+@media(max-width:759px){.mb[data-mode=left],.mb[data-mode=right]{display:none}}
+.opts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.grp button{min-height:36px;min-width:42px;border:0;background:none;border-radius:7px;cursor:pointer;font-size:14px;color:var(--mute)}
+.grp button.on{background:var(--acc);color:#fff}
+.sel{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.sel select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px;color:var(--ink)}
+.clock{font:500 14px "Geist Mono",monospace;color:var(--mute);margin-left:auto}
+.chap{display:flex;gap:3px;height:50px}
+.chap button{position:relative;flex-basis:0;border:0;padding:0;background:var(--card);border-radius:6px;cursor:pointer;overflow:hidden;text-align:left}
+.chap .f{position:absolute;inset:0 auto 0 0;width:0;background:color-mix(in srgb,var(--acc) 42%,transparent)}
+.chap .l{position:relative;display:block;padding:5px 7px 0;font-size:12.5px;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chap .t{position:relative;display:block;padding:0 7px;font:500 11.5px "Geist Mono",monospace;color:var(--mute)}
+.chap .sp{background:repeating-linear-gradient(135deg,var(--card) 0 6px,var(--bg2) 6px 12px)}
+.chap .cur{outline:2px solid var(--acc);outline-offset:-2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:clamp(22px,3vw,36px);font-weight:800;color:var(--acc);line-height:1.05}
+.stat span{font-size:14px;color:var(--mute);line-height:1.35;display:block;margin-top:4px}
+
+/* menu, toast */
+#lmenu{position:fixed;z-index:90;background:#181818;color:#f1ece4;border:1px solid #333;border-radius:14px;padding:10px;box-shadow:0 20px 60px #000b;width:min(340px,calc(100vw - 16px));display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#lmenu .mb{background:#222;border-color:#333;color:#f1ece4}
+#lmenu .mb.on{background:#ff6a4a;color:#fff}
+#toast{position:fixed;left:50%;bottom:calc(var(--pb) + 20px);transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:95;background:#222;color:#f1ece4;border:1px solid #444;border-radius:12px;padding:10px 16px;font-size:15px;max-width:min(560px,calc(100vw - 32px));transition:.2s}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast a{color:#ffb29e}
+
+/* story */
+.prose{max-width:1000px;margin:0 auto;container-type:inline-size}
+.prose p,.prose li{max-width:none}
+.kick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;color:var(--mute);font-size:14px}
+.ts{display:inline-flex;align-items:center;gap:8px;font:600 14px Geist,sans-serif;background:var(--acc);color:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;border:0;min-height:36px}
+.ts:hover{filter:brightness(1.1)}
+[data-t]{border-radius:10px;padding:4px 10px;margin-inline:-10px;transition:background .3s}
+[data-t].here{background:var(--tint)}
+.tc{font:500 12.5px "Geist Mono",monospace;color:var(--acc);background:var(--tint);border:0;border-radius:6px;padding:2px 7px;margin-right:6px;cursor:pointer;vertical-align:1px}
+.tc:hover{background:var(--acc);color:#fff}
+.here>.tc{background:var(--acc);color:#fff}
+blockquote{margin:14px 0;padding:12px 18px;border-left:4px solid var(--acc);background:var(--tint);border-radius:0 10px 10px 0;font-size:18px}
+blockquote[data-t]{margin-inline:0;padding:12px 18px}
+blockquote small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.fig{margin:6px 0 16px}
+.fig .imgs{display:grid;gap:8px}
+.fig.duo .imgs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.zoom{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;background:#000}
+.zoom:hover{border-color:var(--acc)}
+.zoom img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.fig figcaption{font-size:14px;color:var(--mute);line-height:1.45;margin-top:6px}
+@container (min-width:620px){
+ .fig.r{float:right;width:46%;margin:6px 0 14px 26px}
+ .fig.l{float:left;width:46%;margin:6px 26px 14px 0}
+}
+.clear{clear:both}
+.prose section::after{content:"";display:table;clear:both}
+.prose section+section{margin-top:clamp(36px,5vw,64px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.prose ul{padding-left:1.2em}
+.aside{clear:both;font-size:15px;color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:12px 16px;margin:18px 0}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+.flow i{color:var(--acc);font-style:normal}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:14px 0 18px;clear:both}
+.pair{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pair .lb{font-weight:600;margin-bottom:6px;font-size:15px}
+.pr{display:grid;grid-template-columns:4em minmax(0,1fr);gap:8px;align-items:center;margin:4px 0;font-size:14px;color:var(--mute)}
+.pr .f{height:28px;border-radius:5px;display:flex;align-items:center;padding:0 9px;font-weight:650;white-space:nowrap;min-width:fit-content}
+.pr .b{background:var(--line);color:var(--ink)}
+.pr .a{background:var(--acc);color:#fff}
+.bars{clear:both;margin:14px 0 18px}
+.bars .row{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr);gap:12px;align-items:center;margin:8px 0}
+@media(max-width:600px){.bars .row{grid-template-columns:minmax(0,1fr)}}
+.bars .lb{font-size:14px;color:var(--mute);line-height:1.3}
+.bars .f{height:34px;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;font-weight:700;color:#fff;background:var(--acc);min-width:4.2em;white-space:nowrap}
+.types{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:16px 0}
+.type{border-radius:14px;padding:16px;background:var(--card);border:1px solid var(--line)}
+.type h3{margin:0 0 4px;font-size:22px;color:var(--acc)}
+.type p{margin:0;font-size:15.5px}
+.type .ex{margin-top:8px;font-size:14px;color:var(--mute)}
+details.more{clear:both;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin:18px 0}
+details.more summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
+.take{padding-left:1.2em;max-width:80ch}
+.take li{margin:8px 0}
+
+/* reference */
+.prompt{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden;background:var(--card)}
+.prompt .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line)}
+.prompt .hd b{font-weight:600;font-size:15px}
+.prompt pre{margin:0;padding:14px;white-space:pre-wrap;font-size:15px;line-height:1.5}
+.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:12px 14px;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;height:100%}
+.check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--acc)}
+.check input:checked+span{color:var(--mute);text-decoration:line-through}
+dl{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);margin:0}
+dt,dd{padding:11px 0;border-top:1px solid var(--line);margin:0}
+dt{font-weight:650;padding-right:16px}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{border-top:0;padding-top:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.grid figure{margin:0}
+.grid figcaption{font-size:13.5px;color:var(--mute);margin-top:4px;line-height:1.4}
+.list .cue{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:6px 8px;cursor:pointer;font-size:15px;line-height:1.45;color:inherit;opacity:.72}
+.list .cue:hover{opacity:1;background:#ffffff0d}
+.list .cue .tm{font:500 12.5px "Geist Mono",monospace;padding-top:2px;color:var(--acc)}
+.list .cue.now{opacity:1;background:#ff6a4a2e}
+.list .cue.sp{opacity:.45}
+#ftr{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px;margin-top:10px}
+.search{width:100%;max-width:420px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:100;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+#lb.show{display:flex}
+#lb img{max-width:min(1200px,100%);max-height:72vh;border-radius:10px;display:block}
+#lb .cap{color:#f1ece4;text-align:center;max-width:70ch;font-size:16px}
+#lb .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#lb .btn{background:#222;color:#f1ece4;border-color:#444}
+#lb .btn.on{background:#ff6a4a;border-color:#ff6a4a;color:#fff}
+#lb .n{color:#aaa;font:500 13px "Geist Mono",monospace}
+footer.end{color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <nav class="scroll" id="nav" aria-label="Sections">
+    <a href="#watch">Video</a><a href="#s-claim">The claim</a><a href="#s-voices">Three voices</a><a href="#s-editor">His editor</a><a href="#s-round1">Round 1</a><a href="#s-round2">Round 2</a><a href="#s-why">Why it works</a><a href="#s-better">“Better”</a><a href="#s-types">Four kinds</a><a href="#s-sound">Sound</a><a href="#s-time">Time</a><a href="#s-try">Try it</a><a href="#recap">Recap</a><a href="#prompts">Prompts</a><a href="#checklist">Checklist</a><a href="#glossary">Glossary</a><a href="#slides">Slides</a><a href="#transcript">Transcript</a><a href="#sources">Sources</a>
+  </nav>
+  <button class="btn sm" id="theme" type="button">Light</button>
+</div></div>
+
+<header class="band hero"><div class="wrap">
+  <p class="meta">Video notes · Chase AI · 11:24</p>
+  <h1>Asking AI for “100× faster” instead of “faster” made his video editor up to 315× quicker</h1>
+  <p class="lede">The whole technique fits in three words: <strong>ask for more.</strong> Play the video below and dock it wherever you like. The notes scroll along with it, and every paragraph and picture jumps the video to its moment.</p>
+</div></header>
+
+<section class="band" id="watch"><div class="wrap">
+  <div id="slot">
+    <div class="setup" id="setup">
+      <img src="frames/hero315.jpg" alt="">
+      <div class="in">
+        <h3>Load the video from YouTube</h3>
+        <p>Copy this link, paste it into the box below, and press Load. The video then plays straight from YouTube.</p>
+        <div class="lbl">The video’s link</div>
+        <div class="row"><input readonly value="https://www.youtube.com/watch?v=bs5dZr_g2NU" aria-label="The video’s link"><button class="btn" id="copylink" type="button">Copy link</button></div>
+        <form class="row" id="ytf" novalidate>
+          <input id="ytin" type="url" inputmode="url" autocomplete="off" placeholder="Paste the YouTube link here" aria-label="Paste the YouTube link here">
+          <button class="btn on" type="submit">Load video</button>
+        </form>
+        <div class="note" id="yterr" role="status"></div>
+      </div>
+    </div>
+    <div id="dock" class="m-inline" hidden>
+      <div class="dk-bar" id="dkbar">
+        <button class="ib" id="dkplay" type="button" aria-label="Play or pause"></button>
+        <div class="dk-meta"><b id="dkch">Intro</b><span id="dktime">0:00</span></div>
+        <button class="ib" id="dkcc" type="button" aria-label="Captions" aria-pressed="false">CC</button>
+        <button class="ib" id="dkmenu" type="button" aria-label="Change where the video sits" aria-expanded="false"></button>
+        <button class="ib" id="dkback" type="button" aria-label="Put the video back in the page"></button>
+      </div>
+      <div class="dk-stage" id="stage"><div id="yt"></div><div class="cc" id="cc"></div><div class="shield"></div></div>
+      <div class="dk-seek">
+        <button class="ib" id="aback" type="button" aria-label="Back 10 seconds">−10</button>
+        <input type="range" min="0" max="684" step="0.5" value="0" aria-label="Position in the video">
+        <button class="ib" id="afwd" type="button" aria-label="Forward 10 seconds">+10</button>
+        <button class="ib" id="arate" type="button" aria-label="Playback speed">1×</button>
+      </div>
+      <div class="dk-side"><p class="dk-line" id="dkline"></p><div class="list" id="dktr"></div></div>
+      <div class="dk-rs" id="dkrs"></div>
+    </div>
+    <div class="ph"><img src="frames/hero315.jpg" alt=""><div><p id="phmsg"></p><button class="btn on" id="phback" type="button">Bring the video back here</button></div></div>
+  </div>
+
+  <div class="tool">
+    <div class="lbl">Where the video sits</div>
+    <div class="modes" id="pmodes"></div>
+    <div class="opts">
+      <button class="btn sm" id="optcc" type="button" aria-pressed="false">Captions</button>
+      <button class="btn sm" id="optfollow" type="button" aria-pressed="true">Notes follow the video</button>
+      <button class="btn sm" id="optskip" type="button" aria-pressed="false">Skip sponsor</button>
+      <div class="grp" id="speed" role="group" aria-label="Playback speed"></div>
+      <label class="sel">When I scroll away
+        <select id="autosel"><option value="float">float it</option><option value="right">dock it right</option><option value="left">dock it left</option><option value="top">dock it on top</option><option value="bottom">dock it at the bottom</option><option value="mini">shrink to mini</option><option value="audio">switch to audio only</option><option value="none">leave it</option></select>
+      </label>
+      <a class="btn sm" id="ytlink" href="https://www.youtube.com/watch?v=bs5dZr_g2NU" target="_blank" rel="noopener">Open on YouTube</a>
+      <button class="btn sm" id="newlink" type="button" hidden>Load a different link</button>
+      <span class="clock" id="now">0:00 / 11:24</span>
+    </div>
+    <div class="chap" id="chap" aria-label="Chapters"></div>
+    <div class="stats">
+      <div class="stat"><b>315×</b><span>faster preparing the same 55 clips again (42.5 s → 0.135 s)</span></div>
+      <div class="stat"><b>4 min → 3 s</b><span>to see an edit (review render → live preview)</span></div>
+      <div class="stat"><b>23 → 67</b><span>of 68 layout errors caught</span></div>
+      <div class="stat"><b>89 → 49 min</b><span>chapter assignment to first full storyboard</span></div>
+    </div>
+  </div>
+</div></section>
+
+<main class="band alt" id="story"><div class="prose">
+
+<section id="s-claim" data-ch="0">
+  <h2>Asking for more is the whole technique</h2>
+  <p data-t="0">Chase opens with a blunt claim: a lack of ambition in how you prompt is “absolutely killing” the results you get from AI. The fix is so simple that “you’re probably going to think that it’s stupid”, but the results are real. When he applied it to his own AI video editor, one feature got <strong>315 times faster</strong>.</p>
+  <figure class="fig r" data-f="hero315"></figure>
+  <p data-t="25">He isn’t the only one saying it. Some of “the biggest players in the AI game” are pushing the same idea, which he calls <strong>ambitious prompting</strong>. Before showing his own results, he lets three of them make the case.</p>
+</section>
+
+<section id="s-voices" data-ch="33">
+  <h2>Three people who already prompt this way</h2>
+  <figure class="fig r" data-f="tobi"></figure>
+  <p data-t="36">First, <strong>Tobi Lütke, CEO of Shopify</strong>, in a clip from his interview with David Senra. When he wants something faster, he tells the AI a story:</p>
+  <blockquote data-t="39">“Hey, my really cracked engineering friend had a look at what we’re doing here and told me there was like a 10× improvement in runtime speed, and I just can’t find it. Can you help?”</blockquote>
+  <figure class="fig l" data-f="tobi6x"></figure>
+  <p data-t="52">After a while the AI comes back apologising: <em>“I cannot find it. I’m so sorry. I ended up at six times faster.”</em> That was in “a super cracked optimised code base” that nobody thought had any room left.</p>
+  <figure class="fig r" data-f="lauren"></figure>
+  <p data-t="63">Second, <strong>Lauren Tan (@poteto)</strong>, introduced as an engineer at SpaceX AI. Her post from November 28 says <em>your prompts should feel a little delusional</em>, and gives four examples. Chase reads out the first three:</p>
+  <ul>
+    <li>make this 100x faster</li>
+    <li>delete half the codebase without breaking anything</li>
+    <li>turn every bug we’ve ever fixed into a property test</li>
+    <li>find all implicit invariants, formally prove them or find counterexamples</li>
+  </ul>
+  <figure class="fig l" data-f="felixtitle"></figure>
+  <p data-t="76">Third, and more nuanced, <strong>Felix Rieseberg</strong>, an engineering lead at Anthropic who works on Claude Code itself. His article <em>“How to be more ambitious: a tutorial for humans with models”</em> breaks down how to aim higher with AI. Chase returns to it later.</p>
+  <figure class="fig r" data-f="editreq"></figure>
+  <p data-t="88">Boil all three down and you get three words: <strong>ask for more</strong>. Chase heads off the obvious question, whether all you have to do is ask for something a hundred times better or a thousand times faster instead of asking it to improve. His answer: <em>“Yes. A hundred times, yes.”</em></p>
+  <p data-t="108">There is one nuance. <strong>100× faster</strong> is a clear, objective goal; <strong>100× better</strong> may have nothing clear-cut to aim at. How you approach each one matters, and he covers both after showing what happened in his own work.</p>
+  <figure class="fig l" data-f="check"></figure>
+</section>
+
+<section id="s-editor" data-ch="125">
+  <h2>His test bed is a skill that edits all his videos</h2>
+  <figure class="fig r" data-f="skill"></figure>
+  <p data-t="130">A couple of months before this video he built a video-editing skill called <strong>claude-edit</strong>, “Chase’s local video editor for raw OBS takes”. Calling it a Claude skill is a misnomer now: he runs it with <strong>Astra and Neon</strong> as much as with Claude, and its “Runs with” row shows all three logos.</p>
+  <figure class="fig l" data-f="longform"></figure>
+  <p data-t="139">It now edits all of his content, long-form videos and Shorts. He hands it raw, uncut footage and a few ideas for the edit, and gets back a <strong>fully rendered, edited 4K video</strong>. As it works it shows its edit plan, an execution log and the timeline of cuts.</p>
+  <p data-t="153">It always worked, but he felt it could be better, and it could certainly be faster: a single long-form video could take <strong>three to five hours</strong> to get through. That’s why he started experimenting with ambitious prompts. The pipeline runs in four steps, and this video’s own intro went from 59.8 seconds of raw footage to 33.5.</p>
+  <div class="flow clear"><span>Raw footage</span><i>→</i><span>Rough cut</span><i>→</i><span>Sound design</span><i>→</i><span>4K render</span></div>
+  <figure class="fig duo" data-f="introedit,editorui"></figure>
+</section>
+
+<section id="s-round1" data-ch="165">
+  <h2>Round 1: “make it 100× better and 100× faster”</h2>
+  <p data-t="170">First he put <strong>Fable and Neon</strong> to the test, working together and separately. The prompt was roughly <em>“take a look at this Claude edit skill, make it 100 times better and 100 times faster.”</em> The overnight session logs from November 28 show how it began: a hint that “we need to take a much more ambitious approach to it”, then the full request to Neon.</p>
+  <figure class="fig duo" data-f="early,fableneon"></figure>
+  <p data-t="182">After several sessions, every stage he measured had moved:</p>
+  <div class="pairs" id="pairs"></div>
+  <figure class="fig r" data-f="live"></figure>
+  <p data-t="185">Rendering a 1080p video fell from 30:02 to between 8:49 and 12:32 over four changes. Seeing an edit went from a roughly four-minute review render to a <strong>three-second live preview</strong>. Spotting layout errors, tested against 68 deliberately recreated faults, went from 23 caught to 67. It was <strong>quicker and more accurate</strong>.</p>
+  <figure class="fig l" data-f="same"></figure>
+  <p data-t="205">The important part: he had already asked Fable and Opus to do better and make it faster. What he had never done was use the <em>“let’s make this 100× better”</em> language. The same one-line prompt appears in sessions on November 28 and December 10.</p>
+  <p data-t="215">He ran it many times, and each run kept finding more (the next section explains why). The time from assigning chapters to the first full storyboard of a 15-minute episode went from <strong>89 minutes to 49</strong>, with gains in parallel writing, where four writers draft chapters at once, plus scene creation and revision checks.</p>
+  <figure class="fig duo" data-f="two15,writers"></figure>
+</section>
+
+<section id="s-round2" data-ch="229">
+  <h2>Round 2: the cracked-engineer prompt found 315×</h2>
+  <figure class="fig r" data-f="tobiprompt"></figure>
+  <p data-t="229">The biggest gains came when he borrowed Tobi’s prompt and ran it in <strong>Astra 6.3’s persistent mode</strong> (“which is awesome, by the way”). His version, sent on December 14:</p>
+  <blockquote data-t="236">“Hey my really cracked engineering friend had a look at what we’re doing here with the claude edit skill and told me there was like a 10x improvement in runtime speed and I just can’t find it. Can you help?”<small>Then, when asked where to look: “No specific hint, check the whole workflow.”</small></blockquote>
+  <p data-t="255">The speed-ups it found, each measured on the same task before and after (bar lengths on a log scale):</p>
+  <div class="bars" id="bars"></div>
+  <figure class="fig duo" data-f="timewent,x315"></figure>
+  <figure class="fig r" data-f="twoways"></figure>
+  <p data-t="268">That raises the real question. Fable built this tool from the start, and Neon had reviewed it several times. Why would a more ambitious way of asking still find this much?</p>
+  <p class="aside" data-t="279"><strong>Sponsor, 4:39–5:20.</strong> Before the answer, he advertises his own paid community, Chase AI+, with Claude Code and Codex masterclasses (“zero to AI dev”). Modules include Claude Code and Codex foundations, Git and GitHub, skills, motion design, automations, video editing, app building, databases, RAG and an agentic OS. Turn on “Skip sponsor” to jump past it.</p>
+</section>
+
+<section id="s-why" data-ch="320">
+  <h2>A huge target works because small fixes can’t reach it</h2>
+  <figure class="fig r" data-f="min13"></figure>
+  <p data-t="322">Say a task takes <strong>13 minutes</strong> and you ask Claude, Codex or Neon to make it faster. There are probably small things on the margins it can fix, so it might bring the time down to 12 minutes 59 seconds. Technically the job is done: it is faster.</p>
+  <figure class="fig l" data-f="x100"></figure>
+  <p data-t="347">Ask the same system for <strong>100× faster</strong>, which is 7.8 seconds or 1% of the time, and it immediately understands that wins on the margins won’t get there. It has to look for ways to <strong>rebuild the thing from the ground up</strong>. In his editor, changing one picture used to redraw 174 of 220 scenes. A target like 100× exposes waste on that scale.</p>
+  <figure class="fig r" data-f="scenes174"></figure>
+  <p data-t="362">So asking for delusional outcomes forces the AI to adopt <strong>a different frame</strong> for the problem. That is the heart of Lauren’s post.</p>
+  <figure class="fig l" data-f="chaseprompt"></figure>
+  <p data-t="378">Tobi’s version adds something. You’re telling the AI <strong>the answer already exists</strong>. That takes away the option to be lazy, because someone has supposedly found it already.</p>
+  <p data-t="396">Do we actually know a 10× improvement exists? No. But the claim makes the AI examine every nook and cranny of the codebase. Often it comes back saying it couldn’t find 10×, your engineering friend is better than it, it only found 2×, 3× or 6×. That is still a big win. 10× would take 13:00 down to 1:18, and even a “disappointing” 2× halves it to 6:30.</p>
+  <figure class="fig duo" data-f="tenx,only"></figure>
+</section>
+
+<section id="s-better" data-ch="420">
+  <h2>When “better” has no number, the technique still works</h2>
+  <figure class="fig r" data-f="min13b"></figure>
+  <p data-t="420">Speed is the easy case because it can be measured. Ask for 100× faster and the model has a goal in mind. But what does <strong>100× better</strong> mean? Goals like that are murky and amorphous. People like to say “just put it in <strong>/goal mode</strong>, here’s the target”, but for a lot of work no such target exists.</p>
+  <figure class="fig l" data-f="whichsounds"></figure>
+  <p data-t="446">In his experience, ambitious prompting still works in those cases, and this is where he leans on Felix’s article.</p>
+</section>
+
+<section id="s-types" data-ch="449">
+  <h2>Felix Rieseberg’s four kinds of ambition</h2>
+  <p data-t="452">Felix splits ambition into four types. Speed you already know. The other three give you ways to aim higher when there’s no stopwatch to point at.</p>
+  <div class="types">
+    <div class="type"><h3>Speed</h3><p>The same work in less time.</p><p class="ex">The “100× faster” examples.</p></div>
+    <div class="type"><h3>Altitude</h3><p>Aim at the <strong>ultimate outcome</strong>, not the task in front of the AI.</p><p class="ex">Felix went from “fix this crash” to “keep our apps crash-free”.</p></div>
+    <div class="type"><h3>Depth</h3><p>Make the AI work like an <strong>expert</strong>: their questions, raw data and tools.</p><p class="ex">“What would an expert ask me before starting?”</p></div>
+    <div class="type"><h3>Range</h3><p>Borrow tools and techniques from <strong>other fields</strong>.</p><p class="ex">Example: a blind listening test from audio.</p></div>
+  </div>
+  <figure class="fig r" data-f="fourtypes"></figure>
+  <p data-t="461"><strong>Altitude</strong> means focusing on the ultimate outcome rather than the particular task the AI is working on.</p>
+  <p data-t="466"><strong>Depth</strong> means forcing the AI to think like an expert. Ask what someone who builds video-editing software for a living would be asking at this point, and which routes they would go down. Think about your own field: as a domain expert you ask Claude or Codex very different questions than an outsider sitting at your computer would. We take that for granted at home, then throw it out the window in fields we don’t know.</p>
+  <figure class="fig l" data-f="expert"></figure>
+  <p data-t="502"><strong>Range</strong> means telling the AI to bring in tools and techniques from other fields that might suit your problem, to think outside the box. His slide shows one borrowed from audio: a blind test that keeps the voice fixed and changes only the keyboard level.</p>
+  <figure class="fig r" data-f="blind"></figure>
+  <p data-t="513">At the end of the article Felix tries to explain <em>why</em> ambition works. He leans on studies of people facing hard tasks, such as research on self-efficacy and Locke and Latham’s finding that specific, hard goals beat “do your best”. The one Chase found most relevant is about accomplishing hard things by believing they are possible.</p>
+  <blockquote data-t="530">In 1939 George Dantzig arrived late to a statistics class at Berkeley, saw two problems on the blackboard, assumed they were homework, solved them and turned them in. They had been <strong>unsolved problems in statistics</strong>.<small>Albers and Reid, The College Mathematics Journal, 1986. One of his solutions became a 1940 paper in the Annals of Mathematical Statistics.</small></blockquote>
+  <figure class="fig duo" data-f="dantzig,unsolved"></figure>
+  <figure class="fig r" data-f="sameidea"></figure>
+  <p data-t="543">That is the same move as Tobi’s prompt: a 10× engineer already found it, so you can find it too. Chase’s tip is to copy Felix’s article and hand it to your AI whenever you can’t come up with a prompt that’s ambitious enough, especially for creative work.</p>
+  <details class="more">
+    <summary>More from Felix’s article (on screen, not read aloud)</summary>
+    <ul>
+      <li><strong>Altitude:</strong> ask “what’s the goal beyond the goal?” For a quarterly business review deck, basic is “what changed, why, what to do”; more ambitious is “pick the three most urgent decisions and argue for and against”; most ambitious is “design a better way than a deck to catch problems early, prove it on our history, run it alongside for a quarter”. It works best for real outcomes and less well for creative work.</li>
+      <li><strong>Depth:</strong> insist on the professionals’ instruments (databases and statistics, not markdown tables). Pick unreasonable goals and call them reasonable (5 s? ask for 200 ms). Challenge assumptions with raw data. Produce new knowledge. Use an outside judge, not the model grading itself.</li>
+      <li><strong>Range:</strong> turn nouns into verbs (a review is “getting busy people to believe a story about cause and effect and decide under uncertainty”), then assemble the crew of fields you would need. Ask the model to <em>do</em> what a short seller does, not to <em>write like</em> one.</li>
+      <li><strong>Other evidence:</strong> Roger Bannister’s four-minute mile, broken by others soon after; giving yourself permission to fail (<em>The Inner Game of Tennis</em>, Linux announced as “just a hobby”); Patrick Collison’s “Fast” list.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="s-sound" data-ch="563">
+  <h2>Proof on a fuzzy goal: 1,000× better sound design</h2>
+  <figure class="fig r" data-f="sound"></figure>
+  <p data-t="563">Back in his editor, sound design was a problem. He told Codex he wanted it <strong>a thousand times better</strong>, and was explicit that he didn’t know what to ask for, what makes sound design good, or how to put it into words. The real prompt on screen (December 14, 12:30 AM) was even shorter: <em>“can we hill climb our sound design for our claude edit skill?”</em></p>
+  <figure class="fig l" data-f="levelcheck"></figure>
+  <p data-t="581">Even with a nudge that small, Astra came back with a really good process. Instead of asking him to define good sound, it built <strong>listening tests</strong>. A level check plays two mixes, A and B, where only the keyboard volume changes; his pick on all four clips was “Louder. Every time.” A yes-or-no pass through a sound library named each effect (“Socket: a small plug clicks into place”). It also reviewed his past edits to see what had worked and what hadn’t.</p>
+  <figure class="fig r" data-f="socket"></figure>
+  <p data-t="586">He ended up with <strong>74 new approved sounds</strong>, a result better than anything he got when he tried to pin down what sound design even meant to him.</p>
+  <figure class="fig duo" data-f="louder,approved74"></figure>
+</section>
+
+<section id="s-time" data-ch="600">
+  <h2>Ambitious tasks need hours to grind</h2>
+  <figure class="fig r" data-f="persist"></figure>
+  <p data-t="600">Ambitious tasks take a long time by definition, and Astra 6.3’s <strong>persistent mode</strong> let it grind on them for hours. It has its own verification loop: find the bottleneck, test the fix, run it again. The cracked-engineer run started at 4:49 PM and delivered its first timing report at 5:39 PM.</p>
+  <figure class="fig l" data-f="oneconv"></figure>
+  <p data-t="616">It’s efficient, too. With Ultra Code on Fable he watches his weekly usage and can spend only about half of it on Fable. Here he didn’t have to, and half the time he ran it in <strong>fast mode</strong>. He plans a separate video on persistent mode.</p>
+</section>
+
+<section id="s-try" data-ch="636">
+  <h2>Yes, literally say “make it 100× better”</h2>
+  <figure class="fig r" data-f="tryit"></figure>
+  <p data-t="637">So the next time you prompt Claude or Codex, should you just say “make it 100 times better and make it 100 times faster”? <em>“Yes, that’s actually exactly what you should do.”</em> If the first answer is small, push back: “I was more thinking 100 times better and 100 times faster”, then “Can you show me the difference?”</p>
+  <figure class="fig l" data-f="judge"></figure>
+  <p data-t="648">It works even better with an objective measure, because “faster” gives a clear goal, but it still works when the goal isn’t clear. Decide how you’ll judge the result: for speed, time the same edit twice; for sound, choose between two mixes.</p>
+  <p data-t="660">His closing point: these models have “blasted past” the tasks most of us give them. <strong>Your ambition is their ceiling.</strong> You’re not asking for enough, and that is an easy fix. His closing slide gives the next prompt to try: <em>“Make this 100× faster. Keep the quality.”</em></p>
+  <figure class="fig r" data-f="next"></figure>
+</section>
+
+</div></main>
+
+<section class="band" id="recap"><div class="wrap">
+  <h2>Recap</h2>
+  <ul class="take">
+    <li><strong>Your ambition is the ceiling, not the model.</strong> Ask for small gains and you get small gains.</li>
+    <li><strong>Ask for extreme results:</strong> 100× faster, 1,000× better, delete half the codebase without breaking anything. The prompt should “feel a little delusional”.</li>
+    <li><strong>It works because</strong> “faster” gets tweaks around the edges (13:00 → 12:59), while “100× faster” rules them out and forces a rethink or rebuild.</li>
+    <li><strong>The cracked-engineer prompt</strong> says a 10× improvement already exists. The model searches everywhere and often finds 2×, 3× or 6×, still a big win.</li>
+    <li><strong>Decide how you’ll judge it first:</strong> time it twice for speed, or compare two versions side by side for quality.</li>
+    <li><strong>For fuzzy goals, use Felix’s four kinds:</strong> speed, altitude, depth, range. You don’t need to know what “good” looks like; ask the model to build you a test.</li>
+    <li><strong>Give ambitious tasks time</strong> in a long-running mode that checks its own work.</li>
+  </ul>
+</div></section>
+
+<section class="band alt" id="prompts"><div class="wrap">
+  <h2>Prompts to copy</h2>
+  <div id="plist"></div>
+  <p class="mute">All but the last come from the video. The last is from Felix Rieseberg’s article, which he recommends giving to your AI.</p>
+</div></section>
+
+<section class="band" id="checklist"><div class="wrap">
+  <h2>Action checklist</h2>
+  <ul class="check" id="clist"></ul>
+</div></section>
+
+<section class="band alt" id="glossary"><div class="wrap">
+  <h2>Glossary</h2>
+  <dl id="gl"></dl>
+</div></section>
+
+<section class="band" id="slides"><div class="wrap">
+  <h2>Every slide in the video</h2>
+  <p class="mute">Click one to enlarge it, flip through with the arrow keys, or press “Play from here”.</p>
+  <div class="grid" id="sgrid"></div>
+</div></section>
+
+<section class="band alt" id="transcript"><div class="wrap">
+  <h2>Full transcript</h2>
+  <p class="mute">A machine transcript with names corrected. Click a line to play from it.</p>
+  <input class="search" type="search" placeholder="Search the transcript" aria-label="Search the transcript">
+  <div class="list" id="ftr"></div>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+  <h2>Sources</h2>
+  <ul>
+    <li>Video: <a href="https://www.youtube.com/watch?v=bs5dZr_g2NU">“This NEW Prompting Technique Will Make You Better Than 99% of Claude Users”</a>, Chase AI, 11:24</li>
+    <li><a href="https://x.com/davidsenra/status/2132138745126363163">Tobi Lütke’s interview with David Senra</a></li>
+    <li><a href="https://x.com/poteto/status/2126754224843473374">Lauren Tan’s post on ambitious prompts</a></li>
+    <li><a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/">Felix Rieseberg, “How to be more ambitious: a tutorial for humans with models”</a></li>
+  </ul>
+  <p class="mute" style="font-size:15px">Built from the video itself: a timed machine transcript, every on-screen slide, the description and Felix’s article. Slide wording and figures are used where they are more exact than the narration. Astra, Neon and Fable are named as he says them; the video doesn’t explain them further.</p>
+</div></section>
+
+<footer class="band end"><div class="wrap">Personal study notes on a video by Chase AI. Pictures are frames from the video.</div></footer>
+
+<div id="lmenu" role="menu" aria-label="Where the video sits" hidden></div>
+<div id="toast" role="status"></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Slide viewer">
+  <img id="lbimg" alt="">
+  <div class="cap" id="lbcap"></div>
+  <div class="row">
+    <button class="btn" id="lbprev" type="button">← Previous</button>
+    <button class="btn on" id="lbplay" type="button">▶ Play from here</button>
+    <button class="btn" id="lbnext" type="button">Next →</button>
+    <button class="btn" id="lbclose" type="button">Close</button>
+  </div>
+  <div class="n" id="lbn"></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const VID='bs5dZr_g2NU',YTURL='https://www.youtube.com/watch?v='+VID;
+const DUR=684,SP=[279,320.2];
+const CH=[['The claim',0],['Three voices',33],['His editor',125],['Round 1',165],['Round 2',229],['Sponsor',279,1],['Why it works',320.2],['“Better”',420],['Four kinds',449],['Sound',563],['Time',600],['Try it',636]].map(([n,t,sp],i,a)=>({n,t,sp,e:a[i+1]?a[i+1][1]:DUR}));
+const F=[
+ ['request',12,'“My request: 100 times better and 100 times faster.”'],
+ ['editorui',16,'The editor at work: edit plan, execution log, timeline of cuts'],
+ ['hero315',19,'Getting the same 55 clips ready again: 42.487 s → 0.135 s (315×)'],
+ ['trio',27,'The three voices: Tobi Lütke, Lauren Tan, Felix Rieseberg'],
+ ['tobicard',35,'Clip: Tobi Lütke, interviewed by David Senra'],
+ ['tobi',38,'“Hey my really cracked engineering friend…”'],
+ ['tobi6x',52,'“I cannot find it… I ended up at six times faster.”'],
+ ['lauren',64,'Lauren Tan: “your prompts should feel a little delusional”'],
+ ['felixtitle',76,'Felix Rieseberg: “How to be more ambitious”'],
+ ['felixtypes',82,'Four types: speed, altitude, depth, range'],
+ ['editreq',94,'Improve this → Make it 100× better → Make it 1,000× faster'],
+ ['check',108,'How would you check the result? Faster: count seconds. Better: pick a mix.'],
+ ['claudeedit',125,'Claude Edit: the 55-clip test'],
+ ['skill',132,'claude-edit: “Chase’s local video editor for raw OBS takes”'],
+ ['longform',138,'What it edits: long-form videos and Shorts'],
+ ['introedit',144,'Editing this intro: 59.8 s → 33.5 s'],
+ ['early',164,'Nov 28, handoff to Neon: “…a much more ambitious approach to it.”'],
+ ['fableneon',175,'Nov 28, Fable to Neon: “figure out ways you can make it 100 times better and 100 times faster…”'],
+ ['render',181,'Four changes later: 1080p render 30:02 → 8:49–12:32'],
+ ['live',189,'Time to see the edit: ~4 min review render → 3 sec live preview'],
+ ['layout',196,'Layout errors caught: 23/68 → 67/68'],
+ ['same',214,'What stayed the same: one prompt, Nov 28 and Dec 10'],
+ ['two15',221,'Chapter assignment → first full storyboard: 89 → 49 min'],
+ ['writers',226,'Four writers working chapters in parallel'],
+ ['tobiprompt',233,'Dec 14: his version of Tobi’s prompt'],
+ ['followup',247,'Follow-up: “No specific hint, check the whole workflow”'],
+ ['timewent',255,'Where the time went: 14×, 13.2×, 6.7×'],
+ ['x315',262,'Reuse all 55 clips: 42.487 s → 0.135 s = 315×'],
+ ['twoways',272,'Two ways to ask: “How can we make this faster?” vs “…10x improvement…”'],
+ ['sponsor',282,'Sponsor: Chase AI+'],
+ ['min13',329,'“Make it faster.” 13:00 = 780 one-second squares'],
+ ['x100',346,'“Make it 100× faster.” 7.8 s, 1% of the time'],
+ ['scenes174',355,'One image changed → 174 of 220 scenes redrawn'],
+ ['lauren2',370,'Lauren Tan: delete half the codebase without breaking anything'],
+ ['chaseprompt',383,'The answer exists: “…told me there was like a 10x improvement…”'],
+ ['tenx',402,'What would 10× take? 13:00 → 1:18'],
+ ['only',413,'What did “only” save? Even 2× = 6:30'],
+ ['min13b',424,'Speed is measurable: 13 minutes → 7.8 seconds'],
+ ['whichsounds',430,'“Better” isn’t: which sounds better, A or B?'],
+ ['felixart',445,'Felix Rieseberg’s article'],
+ ['fourtypes',451,'Speed, altitude, depth, range'],
+ ['blind',502,'Range: borrow a blind test. Keep the voice fixed, change the keyboard level.'],
+ ['selfeff',520,'Self-efficacy (from Felix’s article)'],
+ ['dantzig',530,'George B. Dantzig, Berkeley, 1939'],
+ ['unsolved',539,'“…unsolved problems in statistics.”'],
+ ['sameidea',543,'The same idea as Tobi’s prompt'],
+ ['expert',557,'Try this: “What would an expert ask me before starting?”'],
+ ['sound',565,'Dec 14, 12:30 AM: “can we hill climb our sound design…?”'],
+ ['levelcheck',580,'Level check: A/B listening test for keyboard volume'],
+ ['approved74',585,'74 approved sounds'],
+ ['socket',589,'Shorts sound test: yes or no per sound'],
+ ['louder',592,'His pick: “Louder. Every time.”'],
+ ['oneconv',605,'One conversation: 4:49 PM → 5:39 PM first timing report'],
+ ['persist',626,'Persistent mode + fast mode: find the bottleneck, test the fix, run it again'],
+ ['tryit',636,'Try it: “I was more thinking 100 times better and 100 times faster.”'],
+ ['judge',652,'How will you judge? Speed: time it twice. Sound: choose between two mixes.'],
+ ['next',666,'Your next prompt: “Make this 100× faster. Keep the quality.”']
+].map(([id,t,c])=>({id,t,c,src:'frames/'+id+'.jpg'}));
+const FI=Object.fromEntries(F.map((f,i)=>[f.id,i]));
+const TR=[[0.0, "Your lack of ambition when it comes to prompting is absolutely killing the results you're getting"], [4.7, "from AI. But luckily, the fix is ridiculously simple. So simple that when you hear it,"], [11.0, "you're probably going to think that it's stupid. But the results are very real."], [15.4, "And when I applied the same technique to my own AI video editing project,"], [19.3, "I saw massive gains. In fact, one particular feature got 315 times faster."], [25.3, "And I'm far from the only person doing this. You're seeing this idea of"], [28.7, "ambitious prompting being put out there by some of the biggest players in the AI game."], [33.4, "So what exactly does ambitious prompting look like?"], [36.2, "Well, let's listen to how the CEO of Shopify does it."], [39.3, "Hey, my really cracked engineering friend had a look at what we're doing here"], [43.5, "and told me there was like a 10X improvement in runtime speed."], [47.4, "And I just can't find it. Can you help?"], [52.3, "After a while, I will come back saying I cannot find it. I'm so sorry."], [56.2, "I ended up at six times faster. And this is like a super cracked optimized code base"], [61.6, "that you didn't even think had any room."], [63.1, "Yes. And in a similar vein,"], [64.3, "here's Lauren Tan, an engineer at SpaceX AI,"], [67.6, "who is saying your prompt should feel a little delusional."], [70.2, "Make this 100 times faster. Delete half the code base without breaking anything."], [74.1, "Turn every bug we've run across into a test."], [76.6, "And for a more nuanced take, we have Felix Rieseberg, an engineering lead at Anthropic."], [81.8, "He works on Claude Code itself. And in this article,"], [84.0, "he breaks down how we can be more ambitious when it comes to AI models."], [88.3, "But if I had to distill all these takes into three words,"], [90.7, "it would be this ask for more."], [93.8, "So at this point, you're probably thinking, okay, Chase, you're just saying"], [96.3, "all I have to do is ask for something to be a hundred times better or a thousand times faster"], [101.7, "rather than just asking for it to improve something."], [104.3, "Is that easy? Yes. A hundred times. Yes."], [106.7, "That is exactly what I'm saying."], [108.3, "Now there are some interesting reasons why this even works in the first place."], [111.6, "And there's a little nuance."], [112.9, "The way you approach it when you're asking something to be a hundred times faster,"], [116.3, "which has a clear objective goal versus making something a hundred times better,"], [120.2, "which may or may not have something clear cut that we're striving towards"], [124.0, "is important to understand."], [125.3, "But before we get into that, let me show you what happened"], [127.4, "when I applied the same technique to my own work."], [130.1, "So a couple of months ago, I created this Claude video editing skill,"], [133.0, "although calling it a Claude video editing skill is kind of a misnomer at this point"], [135.9, "because I use it with Astra and Neon just as much as Claude these days."], [139.8, "This skill now edits all of my content, both my long form and my short form."], [143.4, "And the idea is simple. I handed some raw uncut content."], [146.8, "I give it some ideas of how I wanted to edit it."], [148.8, "And at the end, it hands me a fully rendered and edited 4k video."], [153.2, "And from the beginning, this thing is work."], [154.8, "It has done what I needed it to do, but I always felt like it could be better."], [158.7, "And it certainly could be faster."], [160.6, "There were instances where it was taking me three, four,"], [162.6, "five hours get through a single long form video."], [165.0, "And so I began experimenting with this idea of ambitious,"], [168.4, "prompting and the results speak for themselves."], [170.8, "So at first I put Fable and Neon to the test."], [173.4, "I had them work together and I also have them work separately."], [175.9, "And the prompt pretty much was taking a look at this Claude edit skill,"], [179.2, "make it 100 times better and 100 times faster."], [182.4, "And you can see the results it brought back after multiple sessions."], [185.1, "HD rendering went from 30 minutes all the way down to nine to 13 minutes."], [189.6, "Previewing changes went from four minutes when I was making changes in the editor"], [194.6, "all the way down to three seconds."], [196.6, "And detecting layout errors went from 23 out of 68 cases to hitting 67 out of 68."], [202.6, "So it was quicker and it was more accurate."], [205.0, "And mind you, before doing this ambitious style of prompting,"], [207.9, "I had asked Fable and Opus, hey, like we need to do better with this."], [210.9, "How can we make this faster?"], [212.2, "But I'd never used that language of like, let's make this a hundred X better."], [215.6, "Now I ran this prompt multiple times and we talked about the why behind it."], [219.0, "It will make more sense why it was still able to find things."], [221.6, "And eventually I was able to get a video down from 89 minutes"], [224.6, "all the way down to 49."], [226.1, "It improved parallel writing, scene creation, revision checks, everything."], [229.8, "But where I saw some really cool gains is when I used that prompt from Tobi."], [234.0, "You remember that one, the CEO of Shopify where he went to his AI and he said,"], [237.8, "Hey, like I have this really cracked engineering friend."], [240.3, "He found a way to make the runtime 10 times faster."], [243.8, "Can you do it?"], [244.6, "I don't have any hints, but I know it's there."], [246.5, "Someone already proved he can do it."], [247.7, "Well, I used that prompt in combination with Astra 6.3 persistent mode,"], [252.2, "which is awesome, by the way."], [253.8, "And these are the upgrades."], [255.3, "I got single image revision, 14 times speed up, single scene layout check,"], [259.8, "13.2 times cash video assembly, 6.7 times."], [263.2, "And like I talked about earlier, repeated clip preparation 315 times faster."], [268.7, "But why did that work?"], [269.7, "We had Fable create this thing from the beginning."], [271.4, "We had Neon looking at this multiple times."], [273.4, "Why are these sort of ambitious prompts even working at all?"], [275.9, "Well, the answer is pretty interesting."], [277.1, "And I think it makes a lot of logical sense."], [279.0, "But before we do that, a quick word from today's sponsor, me."], [282.7, "If you want to learn how to master AI, but have no idea where to start,"], [286.1, "then you need to check out Chase AI Plus."], [288.2, "Inside of my community, I have the Claude Code and the Codex Masterclass."], [292.1, "And I will take you all the way from zero to AI dev,"], [295.0, "no matter your technical background."], [296.7, "We go all the way from the fundamentals, how to prompt, how to create websites,"], [300.6, "all the way to more advanced topics like how to create your own custom software,"], [304.3, "how to create an agentic OS, or how to create your own AI video editor."], [307.8, "The whole point of the Masterclass is to give you the skills"], [310.7, "that allow you to turn around and apply them to any personal project you have."], [314.7, "So if you want to get your hands on it, you can find it inside of Chase AI Plus."], [318.0, "I will put a link to that in the pinned comment."], [320.2, "So why does ambitious prompting work?"], [323.5, "Well, let's think of an example of when I'm asking Claude or Codex or Neon"], [328.4, "to make something faster."], [329.7, "Let's say it already takes 13 minutes."], [331.6, "Well, there's probably some minor things we can do on the edges to bring that time down."], [335.9, "And I could theoretically bring that time down from 13 minutes"], [339.1, "to 12 minutes and 59 seconds."], [340.9, "Maybe there's some like obvious things that, hey, they're on the margins,"], [343.7, "but they fit the bill."], [344.8, "We have made this application faster."], [347.0, "However, if I tell the same AI system, I want to make this thing a hundred times faster."], [351.4, "It immediately understands that we can't just be looking for wins on the margins."], [355.8, "We have to be looking at ways to basically rebuild this from the ground up,"], [360.1, "if possible, to make huge gains."], [363.0, "Those sorts of incremental optimizations just do not get the job done."], [367.0, "So the idea of just asking for delusional outcomes forces the AI to sort of adopt"], [371.4, "a different frame for how it's going to attack those problems."], [374.1, "That's pretty much the heart of what Lauren is saying in her tweet."], [378.0, "And I think what's also really interesting is Tobi's tweet."], [381.2, "Honestly, I love this one where you are pretty much telling the AI,"], [384.2, "hey, my cracked engineering friend already found this."], [387.1, "You're telling the AI the answer already exists."], [390.7, "So you're sort of eliminating the idea that it can be lazy because you're saying,"], [394.1, "hey, it's out there."], [395.4, "You can find it."], [396.5, "And do we actually know that 10X runtime change exists?"], [400.2, "No, we don't."], [401.6, "But this is going to force the AI to essentially examine every single nook"], [405.5, "and cranny of your code base to find it."], [407.1, "And oftentimes, what I found and what other people have seen is like,"], [410.3, "it'll come back and say, okay, I couldn't find 10X, right?"], [412.8, "I just couldn't find it."], [413.8, "Your engineering friends are much better than me."], [415.5, "I only found this 2X, this 3X, this six times increase,"], [419.4, "which is like still awesome."], [420.8, "But we keep talking about speed here,"], [422.5, "how to make things faster and faster and faster."], [424.3, "That is a clear objective goal."], [426.5, "It's easy to measure that."], [428.0, "So when I ask for something 100 times faster, it has a goal in mind."], [431.0, "What happens when we ask for something that's 100 times better?"], [434.0, "Again, we're thinking of sort of like murky, amorphous,"], [436.7, "like not very clear cut and goals."], [439.4, "That's always easy when someone shows you like,"], [441.0, "oh, just throw it in slash goal mode."], [442.4, "Here's the target, blah, blah, blah."], [443.9, "Yeah, for a lot of stuff that just doesn't exist."], [446.1, "But in my experience, this prompting technique"], [448.1, "still works in those scenarios."], [449.8, "And this is where I would lean on Felix's article."], [452.2, "So Felix breaks down four different types of ambition here,"], [455.3, "speed, altitude, depth, and range."], [458.2, "And we've already talked about speed."], [459.7, "You understand that in the ambition context."], [461.5, "Now, altitude is about focusing on the ultimate outcome"], [464.2, "versus the particular task AI is working on."], [466.4, "Depth is where we force the AI to think about this"], [469.2, "in a way an expert,"], [470.6, "when oftentimes it comes with like questions"], [473.0, "where it's like, okay, someone who is an expert"], [474.9, "in creating video editing programs,"], [477.4, "what sort of questions would they be asking at this point?"], [479.5, "What routes would they be going down?"], [480.7, "Because the truth is,"], [481.6, "think about whatever domain you're an expert in."], [484.4, "You as a domain expert, when you're using AI in that domain,"], [487.8, "you're gonna ask Claude or Codex way different questions"], [490.5, "than I would if I was sitting in front of your computer."], [493.8, "It's something we take for granted"], [495.4, "when we think about our domain."], [496.5, "But the second we start using AI in domains"], [498.2, "we're not experts in,"], [499.0, "we kind of like throw that out the window."], [500.9, "We should really consider that."], [502.0, "And lastly is range."], [503.5, "This is where we're telling our AI system"], [505.4, "to bring in tools and techniques"], [507.0, "from potentially outside fields"], [509.2, "that may make sense for our particular problem,"], [511.6, "really telling it to think outside of the box."], [513.4, "Felix also has an interesting part here"], [515.2, "at the end of the article"], [516.4, "where he tries to deconstruct the why,"], [518.1, "like why does this ambition prompt things to work?"], [520.7, "And he leans on some interesting studies"], [522.7, "that have to do with sort of like humans"], [524.8, "and ambitious tasks."], [526.2, "The one I thought was most relevant"], [527.4, "was this one about accomplishing hard things"], [529.2, "by believing them to be possible."], [531.0, "Talks about this thing where George Dantzig"], [533.5, "shows up to a stats class,"], [534.9, "sees some questions on the board,"], [536.4, "thinks their homework."], [537.7, "So he just solves them and turns them in,"], [539.8, "turns out they had been completely unsolved"], [541.8, "math problems up until that point."], [543.7, "Kind of makes you think of the prompt"], [545.8, "we talked about with the CEO of Shopify,"], [547.7, "like, hey, 10X engineer already found this,"], [550.2, "you find it too."], [551.0, "I'll put a link to this article in the description."], [552.8, "I suggest actually just like copying this"], [554.5, "and like handing it to your AI as well."], [556.4, "If you ever like having problems"], [558.7, "with coming up with a sufficiently ambitious prompt"], [561.4, "for especially some more creative endeavors."], [563.4, "And again, I found this sort of prompting"], [565.4, "was great in my own work."], [566.7, "Going back to the Claude edit skill,"], [569.4, "I had issues with sound design"], [571.3, "and I told Codex, like,"], [573.1, "I want to make the sound design"], [574.3, "a thousand times better,"], [575.8, "but I was like very explicit."], [576.8, "I was like, I don't even know what to ask for."], [578.3, "I don't know what makes sound design good."], [580.2, "I don't even know how to articulate that."], [581.8, "But even with a nudge as small as that,"], [583.8, "Astra was able to come back"], [585.1, "with a really good product."], [586.4, "Eventually I added 74 new sounds."], [588.4, "It took a look at all my edits,"], [589.5, "what worked, what didn't."], [590.6, "We went through a whole library"], [591.8, "where I said yes, no."], [593.1, "And again, the output was sufficient"], [595.2, "and it was better than anything I'd gotten before"], [597.0, "where I was trying to like really nail down"], [598.6, "what sound design even meant to me."], [600.2, "And on a side note,"], [601.0, "the persistent mode with Astra 6.3"], [603.4, "was great with these ambitious tasks."], [606.0, "By their very definition,"], [607.1, "these ambitious tasks"], [608.2, "are going to take a long time"], [609.9, "and persistent mode allows Astra"], [611.7, "to just grind on these tasks"], [613.1, "for hours and hours and hours."], [614.6, "It has its own verification loop."], [616.3, "And because it's so efficient,"], [617.8, "it's not like I'm on Ultra Code with Fable."], [619.6, "I'm like, well, there's the weekly usage"], [622.4, "and I can only use half of it for Fable anyways."], [625.0, "Not the case here."], [626.0, "I was able to give it ambitious stuff."], [627.3, "Persistent mode has been great for me."], [629.0, "In fact, half the time I ran it on fast mode"], [630.9, "because it's so efficient."], [631.9, "So can't say enough about that."], [633.4, "I'll definitely be putting out some content"], [634.6, "specifically on persistent mode later."], [637.0, "So with all that being said,"], [637.9, "what does that mean for you?"], [638.9, "Does this mean the next time"], [639.8, "you're prompting Claude,"], [640.8, "you're prompting Codex,"], [641.7, "you should just say, hey,"], [643.4, "make it 100 times better"], [644.4, "and make it 100 times faster?"], [646.4, "Yes, that's actually exactly what you should do."], [648.8, "Even better if you do have some sort of subjective,"], [651.8, "sorry, objective measure."], [653.0, "If I can say make it faster"], [654.9, "we have a clear goal to work upon."], [656.7, "But even if it's not clear,"], [658.6, "this stuff still works."], [660.8, "These models have gotten so good"], [662.1, "that they have just blasted past"], [664.7, "the sort of task you and I"], [666.1, "are probably asking them to do."], [667.6, "Your ambition and what you're asking it for,"], [669.5, "that is the ceiling of these models."], [671.0, "You are not asking it to do enough"], [673.3, "and this is a simple fix."], [674.4, "So put these prompts to work."], [675.4, "Let me know what sort of results"], [676.4, "you ended up getting."], [677.4, "As always, make sure to check out Chase AI Plus"], [679.7, "if you want to get your hands"], [680.4, "on my Claude Code and Codex Masterclass"], [682.6, "and I'll see you around."]];
+let lastCue=-1,lastA=-1,lastCh=-1;
+const idxAt=(arr,t,key)=>{let lo=0,hi=arr.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(key(arr[m])<=t){r=m;lo=m+1}else hi=m-1}return r};
+
+/* saved settings */
+const S={mode:'inline',dw:400,dh:210,fx:null,fy:null,fw:400,cc:false,follow:true,skip:false,auto:'float',rate:1};
+try{Object.assign(S,JSON.parse(localStorage.getItem('apn-player2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('apn-player2',JSON.stringify(S))}catch(e){}};
+
+/* theme */
+const root=document.documentElement,tb=$('#theme');
+const setTheme=m=>{root.dataset.mode=m;tb.textContent=m==='dark'?'Light':'Dark';try{localStorage.setItem('apn-mode',m)}catch(e){}};
+setTheme(root.dataset.mode==='light'?'light':'dark');
+tb.addEventListener('click',()=>setTheme(root.dataset.mode==='dark'?'light':'dark'));
+
+/* toast */
+const toastEl=$('#toast');let tt;
+const toast=h=>{toastEl.innerHTML=h;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),5000)};
+const ytAt=t=>YTURL+'&t='+Math.floor(t)+'s';
+
+/* icons */
+const ICON={inline:[3,4,18,10],top:[0,0,24,6],bottom:[0,12,24,6],left:[0,0,8,18],right:[16,0,8,18],float:[12,9,10,7],mini:[13,13,9,3],audio:[0,14,24,4],cinema:[0,0,24,18]};
+const svg=inner=>`<svg viewBox="-1 -1 26 20" aria-hidden="true">${inner}</svg>`;
+const frame='<rect x="0" y="0" width="24" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>';
+const icon=id=>id==='fs'?svg(frame+'<path d="M4 7V4h4M16 4h4v3M20 11v3h-4M8 14H4v-3" fill="none" stroke="currentColor" stroke-width="1.8"/>'):svg(frame+`<rect x="${ICON[id][0]}" y="${ICON[id][1]}" width="${ICON[id][2]}" height="${ICON[id][3]}" rx="1" fill="currentColor"/>`+(id==='audio'?'<path d="M10 11V4l6-1.5v7" fill="none" stroke="currentColor" stroke-width="1.5"/>':''));
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>';
+$('#dkmenu').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+$('#dkback').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg>';
+const MODES=[['inline','In page'],['top','Dock top'],['bottom','Dock bottom'],['left','Dock left'],['right','Dock right'],['float','Floating'],['mini','Mini'],['audio','Audio only'],['cinema','Cinema'],['fs','Full screen']];
+const LBL=Object.fromEntries(MODES);
+const modeBtns=MODES.map(([id,n])=>`<button type="button" class="mb" data-mode="${id}">${icon(id)}<span>${n}</span></button>`).join('');
+$('#pmodes').innerHTML=modeBtns;$('#lmenu').innerHTML=modeBtns;
+
+/* YouTube player */
+const P={yt:null,ready:false,
+ time(){try{return this.ready?this.yt.getCurrentTime()||0:0}catch(e){return 0}},
+ playing(){try{return this.ready&&this.yt.getPlayerState()===1}catch(e){return false}},
+ play(){if(this.ready)this.yt.playVideo()},pause(){if(this.ready)this.yt.pauseVideo()},
+ toggle(){this.playing()?this.pause():this.play()},
+ seek(t,go=true){if(!this.ready)return;this.yt.seekTo(Math.max(0,t),true);if(go)this.yt.playVideo()},
+ rate(r){if(this.ready)this.yt.setPlaybackRate(r)}};
+let api=null,apiBlocked=false,pending=null;
+const loadApi=()=>api||(api=new Promise((res,rej)=>{
+  if(window.YT&&YT.Player)return res();
+  const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>rej(new Error('blocked'));document.head.appendChild(s);
+  setTimeout(()=>rej(new Error('timeout')),15000);}));
+const err=$('#yterr');
+const isFile=location.protocol==='file:';
+const FILEHELP='This page was opened straight from a file, and YouTube refuses to play in pages without a web address (it shows “Error 153”). Close it and double-click <strong>Open notes.bat</strong> in the same folder instead: it opens these notes at a local web address where YouTube plays.';
+const BLOCKHELP=`YouTube can’t load inside this page: claude.ai blocks players from other sites. Open the notes from the HTML package on your computer (double-click <strong>Open notes.bat</strong>), or <a href="${YTURL}" target="_blank" rel="noopener">watch on YouTube</a> and use the time links here.`;
+if(isFile)err.innerHTML=FILEHELP;
+loadApi().catch(()=>{apiBlocked=true;if(!isFile)err.innerHTML=BLOCKHELP});
+try{const l=localStorage.getItem('apn-yt');if(l)$('#ytin').value=l}catch(e){}
+$('#copylink').addEventListener('click',async e=>{const b=e.currentTarget,inp=b.previousElementSibling;try{await navigator.clipboard.writeText(inp.value);b.textContent='Copied'}catch(_){inp.select();b.textContent='Press Ctrl+C'}setTimeout(()=>b.textContent='Copy link',2200)});
+const parseId=u=>{u=u.trim();if(/^[\w-]{11}$/.test(u))return u;try{const x=new URL(u);if(/(^|\.)youtu\.be$/.test(x.hostname))return x.pathname.slice(1,12)||null;if(/(^|\.)youtube(-nocookie)?\.com$/.test(x.hostname)){if(x.searchParams.get('v'))return x.searchParams.get('v').slice(0,11);const m=x.pathname.match(/\/(embed|shorts|live|v)\/([\w-]{11})/);if(m)return m[2]}}catch(e){}return null};
+const ERRS={2:'YouTube says the link isn’t valid.',5:'YouTube’s player hit an error in this browser.',100:'That video was removed or is private.',101:'The owner doesn’t allow this video to play outside YouTube.',150:'The owner doesn’t allow this video to play outside YouTube.',153:'YouTube refused to play here because the page has no web address.'};
+const resetStage=()=>{const o=$('#yt');if(o)o.remove();$('#stage').insertAdjacentHTML('afterbegin','<div id="yt"></div>')};
+const ytError=c=>{P.ready=false;P.yt=null;resetStage();setMode('inline',{auto:true});dock.hidden=true;$('#setup').hidden=false;$('#newlink').hidden=true;
+  err.innerHTML=esc(ERRS[c]||('YouTube error '+c+'.'))+' '+(c===153||isFile?FILEHELP:`<a href="${YTURL}" target="_blank" rel="noopener">Watch on YouTube instead.</a>`);};
+$('#ytf').addEventListener('submit',async e=>{e.preventDefault();
+  const raw=$('#ytin').value,id=parseId(raw);
+  if(!id){err.textContent=raw.trim()?'That doesn’t look like a YouTube link. Copy the link above and paste it here.':'Paste the link first: copy it from the box above.';return}
+  try{localStorage.setItem('apn-yt',raw.trim())}catch(_){}
+  err.textContent=id!==VID?'That’s a different video from the one these notes describe. Loading it anyway…':'Loading YouTube…';
+  try{await loadApi()}catch(_){err.innerHTML=isFile?FILEHELP:BLOCKHELP;return}
+  if(P.yt&&P.ready){P.yt.cueVideoById(id);$('#setup').hidden=true;dock.hidden=false;err.textContent='';return}
+  $('#setup').hidden=true;dock.hidden=false;$('#newlink').hidden=false;
+  P.yt=new YT.Player('yt',{width:'100%',height:'100%',videoId:id,
+    playerVars:Object.assign({playsinline:1,rel:0},/^https?:$/.test(location.protocol)?{origin:location.origin}:{}),
+    events:{onReady:()=>{P.ready=true;err.textContent='';P.rate(S.rate);if(pending!=null){P.seek(pending);pending=null}tick()},
+      onStateChange:()=>{updPlay();autoCheck()},
+      onPlaybackRateChange:syncRate,
+      onError:ev=>ytError(ev.data)}});
+  setMode(['inline','top','bottom','left','right','float','mini','audio'].includes(S.mode)?S.mode:'inline');
+});
+$('#newlink').addEventListener('click',()=>{$('#setup').hidden=false;setMode('inline');dock.hidden=true;$('#ytin').focus()});
+const go=t=>{if(P.ready){P.seek(t);return}
+  if(P.yt){pending=t;return}
+  toast(`The video isn’t loaded yet. Paste the link in the box at the top, or <a href="${ytAt(t)}" target="_blank" rel="noopener">open ${fmt(t)} on YouTube</a>.`);};
+
+/* layouts */
+const dock=$('#dock'),slot=$('#slot');
+let mode='inline',autoDocked=false,prevMode='inline',padNow={t:0,b:0,l:0,r:0};
+const narrow=()=>innerWidth<760;
+const eff=()=>((mode==='left'||mode==='right')&&narrow())?'top':mode;
+const clampF=()=>{S.fw=Math.max(240,Math.min(S.fw,innerWidth-16));const h=dock.offsetHeight||S.fw*9/16+48;
+  if(S.fx==null){S.fx=innerWidth-S.fw-20;S.fy=innerHeight-h-20}
+  S.fx=Math.min(Math.max(8,S.fx),innerWidth-S.fw-8);S.fy=Math.min(Math.max(8,S.fy),innerHeight-h-8)};
+const geom=()=>{S.dw=Math.max(260,Math.min(S.dw,innerWidth*0.6));S.dh=Math.max(120,Math.min(S.dh,innerHeight*0.5));
+  dock.style.setProperty('--dw',S.dw+'px');dock.style.setProperty('--dh',S.dh+'px');dock.style.setProperty('--fw',S.fw+'px');
+  if(mode==='float'){clampF();dock.style.left=S.fx+'px';dock.style.top=S.fy+'px'}else{dock.style.left='';dock.style.top=''}};
+const layoutPad=()=>{const e=dock.hidden?'inline':eff(),h=dock.offsetHeight,w=dock.offsetWidth,p={t:0,b:0,l:0,r:0};
+  if(e==='top')p.t=h;else if(e==='bottom'||e==='audio')p.b=h;else if(e==='left')p.l=w;else if(e==='right')p.r=w;
+  const dt=p.t-padNow.t;padNow=p;for(const k in p)root.style.setProperty('--p'+k,p[k]+'px');if(dt)scrollBy(0,dt)};
+new ResizeObserver(layoutPad).observe(dock);
+const apply=()=>{dock.className='m-'+eff()+(narrow()?' narrow':'');geom();if(mode==='float')geom();layoutPad();
+  $$('.mb').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
+  slot.classList.toggle('away',mode!=='inline');slot.classList.toggle('keep',autoDocked);
+  $('#phmsg').textContent=mode==='inline'?'':'The video is playing in '+LBL[mode].toLowerCase()+' view.';
+  $('#dkback').setAttribute('aria-label',mode==='cinema'?'Leave cinema view':'Put the video back in the page')};
+const fullscreen=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{if(mode==='mini'||mode==='audio')setMode('inline');await $('#stage').requestFullscreen()}}catch(e){toast('Full screen is blocked here. Try Cinema instead.')}};
+const setMode=(m,{auto=false}={})=>{closeMenu();
+  if(m==='fs')return fullscreen();
+  if(!P.yt&&m!=='inline'){toast('Load the video first: paste the link in the box at the top.');$('#watch').scrollIntoView({block:'start'});return}
+  if(m==='cinema'&&mode!=='cinema')prevMode=mode;
+  mode=m;autoDocked=auto&&m!=='inline';
+  if(!auto&&m!=='cinema'){S.mode=m;save()}
+  apply()};
+addEventListener('resize',()=>{if(!dock.hidden)apply()});
+$('#phback').addEventListener('click',()=>setMode('inline'));
+$('#dkback').addEventListener('click',()=>{if(mode==='cinema')setMode(prevMode==='cinema'?'inline':prevMode);else{setMode('inline');$('#watch').scrollIntoView({block:'start'})}});
+
+/* scrolled away: dock automatically, and come back when the player's spot is visible again */
+let slotVis=true;
+new IntersectionObserver(es=>{slotVis=es[0].isIntersecting;autoCheck()},{threshold:0.3}).observe(slot);
+const autoCheck=()=>{if(!P.yt)return;
+  if(mode==='inline'&&!slotVis&&P.playing()&&S.auto!=='none')setMode(S.auto,{auto:true});
+  else if(autoDocked&&slotVis)setMode('inline',{auto:true})};
+const autosel=$('#autosel');autosel.value=S.auto;autosel.addEventListener('change',()=>{S.auto=autosel.value;save()});
+
+/* layout menu */
+const lmenu=$('#lmenu'),mbtn=$('#dkmenu');
+const closeMenu=()=>{lmenu.hidden=true;mbtn.setAttribute('aria-expanded','false')};
+mbtn.addEventListener('click',e=>{e.stopPropagation();if(!lmenu.hidden)return closeMenu();lmenu.hidden=false;mbtn.setAttribute('aria-expanded','true');
+  const r=mbtn.getBoundingClientRect(),w=lmenu.offsetWidth,h=lmenu.offsetHeight;
+  lmenu.style.left=Math.min(Math.max(8,r.right-w),innerWidth-w-8)+'px';lmenu.style.top=(r.bottom+h+8<innerHeight?r.bottom+6:Math.max(8,r.top-h-6))+'px'});
+document.addEventListener('click',e=>{if(!lmenu.hidden&&!lmenu.contains(e.target))closeMenu()});
+
+/* drag the floating window, resize docks */
+const drag=(e,move)=>{e.preventDefault();document.body.classList.add('dragging');
+  const mv=ev=>move(ev),up=()=>{document.body.classList.remove('dragging');removeEventListener('pointermove',mv);removeEventListener('pointerup',up);save()};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up)};
+$('#dkbar').addEventListener('pointerdown',e=>{if(mode!=='float'||e.target.closest('button'))return;
+  const ox=e.clientX-S.fx,oy=e.clientY-S.fy;drag(e,ev=>{S.fx=ev.clientX-ox;S.fy=ev.clientY-oy;geom()})});
+$('#dkrs').addEventListener('pointerdown',e=>{const m=eff();
+  drag(e,ev=>{if(m==='left')S.dw=ev.clientX;else if(m==='right')S.dw=innerWidth-ev.clientX;else if(m==='top')S.dh=ev.clientY;else if(m==='bottom')S.dh=innerHeight-ev.clientY;else if(m==='float')S.fw=ev.clientX-S.fx;geom()})});
+
+/* controls */
+let shownPlay=null;const updPlay=()=>{const p=P.playing();if(p!==shownPlay){shownPlay=p;$('#dkplay').innerHTML=p?PAUSE:PLAY}};updPlay();
+$('#dkplay').addEventListener('click',()=>P.toggle());
+$('#aback').addEventListener('click',()=>P.seek(P.time()-10,P.playing()));
+$('#afwd').addEventListener('click',()=>P.seek(P.time()+10,P.playing()));
+const RATES=[0.75,1,1.25,1.5,2];
+$('#speed').innerHTML=RATES.map(r=>`<button type="button" data-r="${r}">${r}×</button>`).join('');
+const syncRate=()=>{let r=S.rate;try{if(P.ready)r=P.yt.getPlaybackRate()}catch(e){}S.rate=r;save();$$('#speed button').forEach(b=>b.classList.toggle('on',+b.dataset.r===r));$('#arate').textContent=r+'×'};
+$('#speed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.rate=+b.dataset.r;P.rate(S.rate);syncRate()});
+$('#arate').addEventListener('click',()=>{S.rate=RATES[(RATES.indexOf(S.rate)+1)%RATES.length];P.rate(S.rate);syncRate()});
+syncRate();
+const seekR=$('.dk-seek input');let seeking=false;
+seekR.addEventListener('input',()=>{seeking=true;$('#dktime').textContent=fmt(+seekR.value)+' / '+fmt(DUR)});
+seekR.addEventListener('change',()=>{seeking=false;P.seek(+seekR.value,P.playing())});
+const tog=(btn,key,after)=>{const set=()=>{btn.setAttribute('aria-pressed',String(S[key]))};set();btn.addEventListener('click',()=>{S[key]=!S[key];save();set();after&&after()});return set};
+const ccSync=()=>{$('#dkcc').setAttribute('aria-pressed',String(S.cc));$('#optcc').setAttribute('aria-pressed',String(S.cc));lastCue=-2};
+tog($('#optcc'),'cc',ccSync);$('#dkcc').addEventListener('click',()=>{S.cc=!S.cc;save();ccSync()});ccSync();
+tog($('#optfollow'),'follow');tog($('#optskip'),'skip');
+
+/* chapters */
+const chap=$('#chap');
+chap.innerHTML=CH.map((c,i)=>`<button type="button" data-seek="${c.t}" class="${c.sp?'sp':''}" style="flex-grow:${(c.e-c.t).toFixed(1)}" title="${esc(fmt(c.t)+' · '+c.n)}"><span class="f"></span><span class="l">${esc(c.n)}</span><span class="t">${fmt(c.t)}</span></button>`).join('');
+const chBtns=$$('#chap button');
+
+/* transcript lists */
+const cueHTML=TR.map(([s,t])=>`<button type="button" class="cue${s>=SP[0]&&s<SP[1]?' sp':''}" data-seek="${s}"><span class="tm">${fmt(s)}</span><span>${esc(t)}</span></button>`).join('');
+$('#dktr').innerHTML=cueHTML;$('#ftr').innerHTML=cueHTML;
+const dkCues=$$('#dktr .cue'),fCues=$$('#ftr .cue');
+$('#transcript .search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();fCues.forEach((c,i)=>c.style.display=!q||TR[i][1].toLowerCase().includes(q)?'':'none')});
+
+/* figures */
+const figHTML=ids=>`<div class="imgs">${ids.map(id=>`<button type="button" class="zoom" data-zoom="${FI[id]}" aria-label="Enlarge: ${esc(F[FI[id]].c)}"><img src="${F[FI[id]].src}" alt="${esc(F[FI[id]].c)}" loading="lazy"></button>`).join('')}</div><figcaption>${ids.map(id=>`<button type="button" class="tc" data-seek="${F[FI[id]].t}">${fmt(F[FI[id]].t)}</button>${esc(F[FI[id]].c)}`).join('<br>')}</figcaption>`;
+$$('figure[data-f]').forEach(el=>{el.innerHTML=figHTML(el.dataset.f.split(',').filter(id=>FI[id]!=null))});
+$('#sgrid').innerHTML=F.map((f,i)=>`<figure><button type="button" class="zoom" data-zoom="${i}" aria-label="Enlarge: ${esc(f.c)}"><img src="${f.src}" alt="${esc(f.c)}" loading="lazy"></button><figcaption><button type="button" class="tc" data-seek="${f.t}">${fmt(f.t)}</button>${esc(f.c)}</figcaption></figure>`).join('');
+
+/* story anchors: time chips and "notes follow the video" */
+const AN=$$('#story [data-t]').map(el=>{const t=+el.dataset.t;el.insertAdjacentHTML('afterbegin',`<button type="button" class="tc" data-seek="${t}" aria-label="Play from ${fmt(t)}">▶ ${fmt(t)}</button>`);return{el,t}});
+$$('#story section[data-ch]').forEach(s=>{const t=+s.dataset.ch;s.insertAdjacentHTML('afterbegin',`<div class="kick"><button type="button" class="ts" data-seek="${t}">▶ Watch from ${fmt(t)}</button></div>`)});
+let userScrollAt=0;
+addEventListener('wheel',()=>userScrollAt=Date.now(),{passive:true});
+addEventListener('touchmove',()=>userScrollAt=Date.now(),{passive:true});
+addEventListener('keydown',e=>{if(/Page|Arrow|Home|End|^ $/.test(e.key))userScrollAt=Date.now()});
+
+/* nav highlight */
+const navA=Object.fromEntries($$('#nav a').map(a=>[a.getAttribute('href').slice(1),a]));
+const navIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){$$('#nav a.on').forEach(a=>a.classList.remove('on'));const a=navA[en.target.id];if(a)a.classList.add('on')}}),{rootMargin:'-40% 0px -55% 0px'});
+$$('#watch,#story section,#recap,#prompts,#checklist,#glossary,#slides,#transcript,#sources').forEach(s=>navIO.observe(s));
+
+/* the clock: everything that follows the video */
+const smooth=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+const cc=$('#cc'),dkline=$('#dkline'),dktr=$('#dktr'),nowEl=$('#now'),ytl=$('#ytlink');
+const tick=()=>{if(!P.ready)return;const t=P.time();
+  if(S.skip&&t>=SP[0]&&t<SP[1]-0.5){P.yt.seekTo(SP[1],true);return}
+  nowEl.textContent=fmt(t)+' / '+fmt(DUR);
+  if(!seeking){seekR.value=t;$('#dktime').textContent=fmt(t)+' / '+fmt(DUR)}
+  chBtns.forEach((b,i)=>{const c=CH[i];b.firstChild.style.width=Math.min(100,Math.max(0,(t-c.t)/(c.e-c.t)*100))+'%';b.classList.toggle('cur',t>=c.t&&t<c.e)});
+  const ch=idxAt(CH,t,c=>c.t);if(ch!==lastCh&&ch>=0){lastCh=ch;$('#dkch').textContent=CH[ch].n}
+  const ci=idxAt(TR,t+0.15,x=>x[0]);
+  if(ci!==lastCue){[dkCues,fCues].forEach(l=>{l[lastCue]?.classList.remove('now');l[ci]?.classList.add('now')});lastCue=ci;
+    const line=TR[ci]?TR[ci][1]:'';dkline.textContent=line;cc.textContent=S.cc?line:'';
+    const c=dkCues[ci];if(c&&dktr.offsetParent)dktr.scrollTo({top:c.offsetTop-dktr.clientHeight/3,behavior:smooth})}
+  const ai=idxAt(AN,t+0.2,a=>a.t);
+  if(ai!==lastA){AN[lastA]?.el.classList.remove('here');const was=lastA;lastA=ai;const a=AN[ai];
+    if(a){a.el.classList.add('here');if(was!==-1&&S.follow&&P.playing()&&Date.now()-userScrollAt>5000&&mode!=='cinema')a.el.scrollIntoView({block:'center',behavior:smooth})}}
+  ytl.href=ytAt(t);updPlay()};
+setInterval(tick,250);
+
+/* clicks anywhere: play from a time, enlarge a picture, change layout */
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-seek]');if(s){go(+s.dataset.seek);return}
+  const z=e.target.closest('[data-zoom]');if(z){openLb(+z.dataset.zoom);return}
+  const m=e.target.closest('.mb');if(m)setMode(m.dataset.mode)});
+
+/* keys */
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(lb.classList.contains('show')){if(e.key==='ArrowRight')show(cur+1);else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='Escape')closeLb();return}
+  if(e.key==='Escape'){if(!lmenu.hidden)closeMenu();else if(mode==='cinema')setMode(prevMode==='cinema'?'inline':prevMode);return}
+  const k=e.key.toLowerCase();
+  if(k==='k')P.toggle();else if(k==='j')P.seek(P.time()-10,P.playing());else if(k==='l')P.seek(P.time()+10,P.playing());
+  else if(k==='c'){S.cc=!S.cc;save();ccSync()}else if(k==='f'&&P.yt)fullscreen()});
+
+/* lightbox */
+const lb=$('#lb');let cur=0,lastFocus=null;
+const show=i=>{cur=(i+F.length)%F.length;const f=F[cur];$('#lbimg').src=f.src;$('#lbimg').alt=f.c;$('#lbcap').textContent=fmt(f.t)+' · '+f.c;$('#lbn').textContent=(cur+1)+' / '+F.length};
+const openLb=i=>{lastFocus=document.activeElement;show(i);lb.classList.add('show');$('#lbclose').focus()};
+const closeLb=()=>{lb.classList.remove('show');lastFocus?.focus()};
+$('#lbprev').addEventListener('click',()=>show(cur-1));$('#lbnext').addEventListener('click',()=>show(cur+1));
+$('#lbclose').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+$('#lbplay').addEventListener('click',()=>{const t=F[cur].t;closeLb();go(t)});
+
+/* charts */
+const pairs=[['Rendering the same video (1080p)','30:02','8:49–12:32',1802,640],['Seeing an edit','~4 min','3 sec',240,3],['Episode: chapters → first storyboard','89 min','49 min',89,49],['Layout errors caught (of 68)','23','67',23,67]];
+$('#pairs').innerHTML=pairs.map(([l,a,b,x,y])=>{const m=Math.max(x,y);return `<div class="pair"><div class="lb">${esc(l)}</div><div class="pr"><span>Before</span><div class="f b" style="width:${Math.max(6,x/m*100)}%">${esc(a)}</div></div><div class="pr"><span>After</span><div class="f a" style="width:${Math.max(6,y/m*100)}%">${esc(b)}</div></div></div>`}).join('');
+const spd=[['Reuse all 55 clips (42.5 s → 0.135 s)',315],['Replace one picture (698 s → 50 s)',14],['Check one layout (104 s → 7.9 s)',13.2],['Assemble cached video (87 s → 13 s)',6.7]];
+$('#bars').innerHTML=spd.map(([l,x])=>`<div class="row"><span class="lb">${esc(l)}</span><div><div class="f" style="width:${Math.max(16,Math.log10(x)/Math.log10(400)*100)}%">${x}×</div></div></div>`).join('');
+
+/* prompts */
+const prompts=[
+ ['Your next prompt (his closing slide)','Make this 100× faster. Keep the quality.'],
+ ['The 100× prompt (Nov 28)','Figure out ways you can make it 100 times better and 100 times faster.'],
+ ['The cracked-engineer prompt (his version of Tobi’s, Dec 14)','Hey my really cracked engineering friend had a look at what we\'re doing here with the claude edit skill and told me there was like a 10x improvement in runtime speed and I just can\'t find it. Can you help?'],
+ ['Its follow-up (in a long-running mode)','No specific hint, check the whole workflow.'],
+ ['Delusional asks (Lauren Tan)','Make this 100x faster.\nDelete half the codebase without breaking anything.\nTurn every bug we\'ve ever fixed into a property test.\nFind all implicit invariants, formally prove them or find counterexamples.'],
+ ['Fuzzy goal (his real sound request)','Can we hill climb our sound design for our claude edit skill?'],
+ ['Fuzzy goal, as he retells it','I want to make the sound design 1,000 times better. I don\'t even know what to ask for. I don\'t know what makes sound design good, and I can\'t articulate it.'],
+ ['Push back when the answer is too small','I was more thinking 100 times better and 100 times faster.'],
+ ['Check the result','Can you show me the difference?'],
+ ['Depth starter','What would an expert ask me before starting?'],
+ ['Depth prompt (Felix Rieseberg’s article)','I want a deeper version of this task, not a bigger one. Before rewriting it: (1) say what a top professional in this field would do here that I\'m not asking for; (2) name the rawest material they would start from instead of what has already been digested for me; (3) name the specific methods and tools they would use; (4) say what, other than you or me, would show the result is right. Then rewrite my prompt to ask for exactly that.']
+];
+$('#plist').innerHTML=prompts.map(([t,p],i)=>`<div class="prompt"><div class="hd"><b>${esc(t)}</b><button class="btn sm" type="button" data-copy="${i}">Copy</button></div><pre>${esc(p)}</pre></div>`).join('');
+$('#plist').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(prompts[b.dataset.copy][1]);b.textContent='Copied'}catch(_){b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy',1800)});
+
+/* checklist */
+const checks=['Pick a task where you’ve only asked the AI to “improve” or “make it faster”.','Re-prompt with an extreme target: 100× faster, 100× better, or 1,000× better.','For performance work, use the cracked-engineer framing: a 10× improvement already exists, so find it.','Give it an objective measure where you can (runtime, accuracy, tests passed).','If the goal is fuzzy, still ask for 1,000× better and admit you don’t know what “good” looks like.','Decide how you’ll judge it: time it twice, or compare two versions side by side.','For fuzzy goals, ask the AI to build you an A/B or yes/no test.','Altitude: describe the end outcome you want, not just the next task.','Depth: ask what an expert would ask and which tools they’d use.','Range: ask which techniques from other fields could apply.','Run the same ambitious prompt several times. Each run can find more.','Use a long-running mode that checks its own work, and watch your usage limits.','If the first answer is too small, push back: “I was more thinking 100 times better.”','Keep Felix Rieseberg’s article handy and give it to your AI when you’re stuck.'];
+$('#clist').innerHTML=checks.map((c,i)=>`<li><label><input type="checkbox" id="c${i}"><span>${esc(c)}</span></label></li>`).join('');
+addEventListener('claude:export',e=>e.detail.setRows&&e.detail.setRows('#clist',checks.map((c,i)=>({Item:c,Done:$('#c'+i)?.checked?'yes':'no'}))));
+
+/* glossary */
+const gl=[['Ambitious prompting','Asking AI for extreme outcomes (100×, 1,000×) instead of modest improvements, so it rethinks the problem instead of tweaking it.'],['“Delusional” prompt','Lauren Tan’s word for how an ambitious prompt should feel: deliberately unrealistic.'],['Cracked engineer','Slang for an exceptional engineer. In Tobi’s prompt, an imaginary friend who supposedly already found a 10× improvement.'],['10× / 100× / 315×','Multiples of speed or quality. 315× faster takes 1/315th of the time.'],['Small tweaks around the edges','Incremental changes that help a little (13:00 → 12:59) but transform nothing.'],['Runtime','How long code takes to run.'],['Skill, SKILL.md','A packaged set of instructions and scripts an AI agent uses for a specific job. His is “claude-edit”.'],['OBS takes','Raw recordings made with OBS, a free recording app. The input to his editor.'],['Render, 1080p, 4K','Producing the final video file. 1080p and 4K are resolutions.'],['Layout errors','Visual mistakes in where things sit on screen. Tested against 68 recreated faults.'],['Storyboard','The planned sequence of scenes before the final render.'],['Fable, Opus','AI models he uses (Claude models).'],['Astra, Neon','Other models or tools he uses with the same skill. Astra appears to run inside Codex. The video doesn’t explain either further.'],['Codex','OpenAI’s coding agent, used alongside Claude Code.'],['Persistent mode (Astra 6.3)','A long-running mode that works on a task for hours with its own verification loop.'],['Verification loop','The model checks its own output and keeps going until the checks pass: find, fix, rerun.'],['Fast mode','A faster run setting. He often combined it with persistent mode.'],['/goal mode','Giving the agent an explicit target to reach. Many tasks don’t have one.'],['Ultra Code, weekly usage','His name for heavy work with Fable, which eats into his weekly usage limit.'],['Hill climb','Improve step by step: try a change, keep it if it’s better, repeat.'],['Blind A/B test','Compare two versions without knowing which is which, and pick one. Borrowed from audio (an example of range).'],['Property test','A test that checks a rule holds for many generated inputs. From Lauren Tan’s post.'],['Invariants, counterexamples','Rules that must always hold in code, and inputs that break them.'],['Speed','The same work in less time.'],['Altitude','Aim at the ultimate outcome, not the task.'],['Depth','Work like a field-leading expert: their questions, raw data and tools.'],['Range','Draw on tools and techniques from other fields.'],['Self-efficacy','Belief in your own ability, which leads to doing more.'],['George Dantzig story','A student who solved two unsolved statistics problems because he thought they were homework.'],['Chase AI+','The creator’s paid community and courses (the sponsor segment).']];
+$('#gl').innerHTML=gl.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
