@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Ambitious prompting video notes</title>
-<meta name="claude:search" content="Study notes for an 11-minute video on ambitious prompting: asking AI for 100x results instead of small improvements. Paste the YouTube link to play the video, then dock it top, bottom, left or right, float it, shrink it to audio only, or open it in cinema view while the notes scroll along with the narration. Dark charcoal page with coral accents, slides from the video beside each paragraph, charts, copyable prompts, a checklist and a glossary.">
+<meta name="claude:search" content="Study notes for an 11-minute video on ambitious prompting: asking AI for 100x results instead of small improvements. Press Play video, then dock it top, bottom, left or right, float it, shrink it to audio only, or open it in cinema view while the notes scroll along with the narration. Dark charcoal page with coral accents, slides from the video beside each paragraph, charts, copyable prompts, a checklist and a glossary.">
 <script>try{const m=localStorage.getItem('apn-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
@@ -438,7 +438,7 @@ footer.end{color:var(--mute);font-size:15px}
 <div id="rail" aria-hidden="true"></div>
 <div id="viewm" role="menu" aria-label="View settings" hidden>
   <div class="row"><span>Contents sidebar<small>Pinned beside the notes <kbd>T</kbd></small></span><button type="button" class="sw" role="switch" id="swpin" aria-label="Contents sidebar"></button></div>
-  <div class="row"><span>Contents on hover<small>A timeline at the left edge; hover it to peek <kbd>H</kbd></small></span><button type="button" class="sw" role="switch" id="swpeek" aria-label="Contents on hover"></button></div>
+  <div class="row"><span>Contents on hover<small>A timeline at the <span class="edge">right</span> edge; hover it to peek <kbd>H</kbd></small></span><button type="button" class="sw" role="switch" id="swpeek" aria-label="Contents on hover"></button></div>
   <div class="row"><span>Text size</span><div class="grp"><button type="button" id="fsdn" aria-label="Smaller text">A−</button><button type="button" id="fsr" aria-label="Default text size">A</button><button type="button" id="fsup" aria-label="Larger text">A+</button></div></div>
   <div class="row"><span>Contents side<small>Sidebar, hover panel and timeline <kbd>S</kbd></small></span><div class="grp" id="sidegrp"><button type="button" data-side="left" aria-pressed="false">Left</button><button type="button" data-side="right" aria-pressed="true">Right</button></div></div>
   <div class="row"><span>Sidebar width<small>Or drag the sidebar’s edge</small></span><div class="grp"><button type="button" data-tocw="240">S</button><button type="button" data-tocw="300">M</button><button type="button" data-tocw="400">L</button></div></div>
@@ -453,7 +453,7 @@ footer.end{color:var(--mute);font-size:15px}
     <tr><td><kbd>C</kbd></td><td>Captions on the video</td></tr>
     <tr><td><kbd>F</kbd></td><td>Full screen video</td></tr>
     <tr><td><kbd>T</kbd></td><td>Pin or hide the contents sidebar</td></tr>
-    <tr><td><kbd>H</kbd></td><td>Contents on hover (the timeline at the left edge) on or off</td></tr>
+    <tr><td><kbd>H</kbd></td><td>Contents on hover (the timeline at the <span class="edge">right</span> edge) on or off</td></tr>
     <tr><td><kbd>S</kbd></td><td>Move the contents and timeline to the other side</td></tr>
     <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>Narrower or wider sidebar</td></tr>
     <tr><td><kbd>N</kbd> / <kbd>P</kbd></td><td>Next or previous section</td></tr>
@@ -476,13 +476,13 @@ footer.end{color:var(--mute);font-size:15px}
     <div class="setup" id="setup">
       <img src="frames/hero315.jpg" alt="">
       <div class="in">
-        <h3>Load the video from YouTube</h3>
-        <p>Copy this link, paste it into the box below, and press Load. The video then plays straight from YouTube.</p>
+        <h3>Play the video here</h3>
+        <p>Press Play video, or any time in the notes to start from that moment. It plays straight from YouTube.</p>
         <div class="lbl">The video’s link</div>
-        <div class="row"><input readonly value="https://www.youtube.com/watch?v=bs5dZr_g2NU" aria-label="The video’s link"><button class="btn" id="copylink" type="button">Copy link</button></div>
         <form class="row" id="ytf" novalidate>
-          <input id="ytin" type="url" inputmode="url" autocomplete="off" placeholder="Paste the YouTube link here" aria-label="Paste the YouTube link here">
-          <button class="btn on" type="submit">Load video</button>
+          <input id="ytin" type="url" inputmode="url" autocomplete="off" value="https://www.youtube.com/watch?v=bs5dZr_g2NU" aria-label="The video’s link. You can paste a different one.">
+          <button class="btn" id="copylink" type="button">Copy link</button>
+          <button class="btn on" type="submit">Play video</button>
         </form>
         <div class="note" id="yterr" role="status"></div>
       </div>
@@ -904,19 +904,19 @@ const ERRS={2:'YouTube says the link isn’t valid.',5:'YouTube’s player hit a
 const resetStage=()=>{const o=$('#yt');if(o)o.remove();$('#stage').insertAdjacentHTML('afterbegin','<div id="yt"></div>')};
 const ytError=c=>{P.ready=false;P.yt=null;resetStage();setMode('inline',{auto:true});dock.hidden=true;$('#setup').hidden=false;$('#newlink').hidden=true;
   err.innerHTML=esc(ERRS[c]||('YouTube error '+c+'.'))+' '+(c===153||isFile?FILEHELP:`<a href="${YTURL}" target="_blank" rel="noopener">Watch on YouTube instead.</a>`);};
-$('#ytf').addEventListener('submit',async e=>{e.preventDefault();
-  const raw=$('#ytin').value,id=parseId(raw);
-  if(!id){err.textContent=raw.trim()?'That doesn’t look like a YouTube link. Copy the link above and paste it here.':'Paste the link first: copy it from the box above.';return}
+const playVideo=async(raw,t=0,fromNotes=false)=>{
+  const id=parseId(raw);pending=t;
+  if(!id){err.textContent=raw.trim()?'That doesn’t look like a YouTube link.':'Paste a YouTube link first.';pending=null;return}
   try{localStorage.setItem('apn-yt',raw.trim())}catch(_){}
   err.textContent=id!==VID?'That’s a different video from the one these notes describe. Loading it anyway…':'Loading YouTube…';
-  try{await loadApi()}catch(_){err.innerHTML=isFile?FILEHELP:BLOCKHELP;return}
+  try{await loadApi()}catch(_){api=null;err.innerHTML=isFile?FILEHELP:BLOCKHELP;return}
   if(P.yt&&!P.ready){err.textContent='Still loading YouTube…';return}
   curId=id;
-  if(P.yt&&P.ready){P.yt.cueVideoById(id);$('#setup').hidden=true;dock.hidden=false;err.textContent='';return}
+  if(P.yt&&P.ready){P.yt.loadVideoById(id,pending??0);pending=null;$('#setup').hidden=true;dock.hidden=false;err.textContent='';return}
   $('#setup').hidden=true;dock.hidden=false;$('#newlink').hidden=false;
   /* the embed YouTube documents: our own iframe with the API enabled, our origin, a referrer YouTube can read, and the
      permissions the player needs; the API then attaches to it. */
-  const q=new URLSearchParams({enablejsapi:1,playsinline:1,rel:0});if(/^https?:$/.test(location.protocol))q.set('origin',location.origin);
+  const q=new URLSearchParams({enablejsapi:1,playsinline:1,rel:0,autoplay:1,start:Math.floor(pending??0)});if(/^https?:$/.test(location.protocol))q.set('origin',location.origin);
   const fr=document.createElement('iframe');fr.id='yt';fr.title='YouTube video player';fr.src='https://www.youtube.com/embed/'+id+'?'+q;
   fr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   fr.referrerPolicy='strict-origin-when-cross-origin';fr.allowFullscreen=true;$('#yt').replaceWith(fr);
@@ -927,13 +927,17 @@ $('#ytf').addEventListener('submit',async e=>{e.preventDefault();
       onPlaybackRateChange:syncRate,
       onError:ev=>{lg('error',ev.data);ytError(ev.data)}}});
   /* same task as creating the iframe, so it never renders or loads at another size */
-  setMode(['inline','top','bottom','left','right','float','mini','audio'].includes(S.mode)?S.mode:'inline');
+  const saved=['inline','top','bottom','left','right','float','mini','audio'].includes(S.mode)?S.mode:'inline';
+  /* started from a time in the notes: dock it straight away, so your place on the page doesn't move */
+  const place=fromNotes&&saved==='inline'&&!slotVis&&S.auto!=='none'?S.auto:saved;
+  setMode(place,{auto:true});autoDocked=place!==saved;
   lg('player created',id,fsz(),'mode='+mode);
-});
+};
+$('#ytf').addEventListener('submit',e=>{e.preventDefault();playVideo($('#ytin').value)});
 $('#newlink').addEventListener('click',()=>{$('#setup').hidden=false;setMode('inline');dock.hidden=true;$('#ytin').focus()});
 const go=t=>{if(P.ready){P.seek(t);return}
   if(P.yt){pending=t;return}
-  toast(`The video isn’t loaded yet. Paste the link in the box at the top, or <a href="${ytAt(t)}" target="_blank" rel="noopener">open ${fmt(t)} on YouTube</a>.`);};
+  playVideo(YTURL,t,true)};
 
 /* layouts */
 const dock=$('#dock'),slot=$('#slot');
@@ -974,7 +978,7 @@ const apply=()=>{dock.className='m-'+eff()+(narrow()?' narrow':'');geom();geom()
 const fullscreen=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{if(mode==='mini'||mode==='audio')setMode('inline');await $('#stage').requestFullscreen()}}catch(e){toast('Full screen is blocked here. Try Cinema instead.')}};
 const setMode=(m,{auto=false}={})=>{closeMenu();lg('layout',m,auto?'(auto)':'');
   if(m==='fs')return fullscreen();
-  if(!P.yt&&m!=='inline'){toast('Load the video first: paste the link in the box at the top.');$('#watch').scrollIntoView({block:'start'});return}
+  if(!P.yt&&m!=='inline'){toast('Press Play video first.');$('#watch').scrollIntoView({block:'start'});return}
   if(m==='cinema'&&mode!=='cinema')prevMode=mode;
   mode=m;autoDocked=auto&&m!=='inline';
   if(!auto&&m!=='cinema'){S.mode=m;save()}
@@ -1101,7 +1105,7 @@ const allS=[$('#watch'),...storyS,...refS.map(r=>$('#'+r[0]))];
 let readSet=new Set();try{readSet=new Set(JSON.parse(localStorage.getItem('apn-read')||'[]'))}catch(e){}
 const tocItem=(id,n,title,sub,right)=>`<a class="ti${readSet.has(id)?' read':''}" href="#${id}" data-id="${id}"><span class="n">${n}</span><span><b>${esc(title)}</b>${sub?`<span class="s">${esc(sub)}</span>`:''}</span>${right||''}</a>`;
 const buildToc=()=>{const nCheck=$$('#clist input').length,done=$$('#clist input:checked').length;
-  $('#toclist').innerHTML=`<div class="tg">Watch</div>${tocItem('watch','▶','The video','Load it, dock it, play it','')}
+  $('#toclist').innerHTML=`<div class="tg">Watch</div>${tocItem('watch','▶','The video','Play it, dock it, move it','')}
   <div class="tg">The story · ${storyS.length} parts</div>${storyS.map((s,i)=>tocItem(s.id,i+1,SHORT[s.id]||s.id,s.querySelector('h2').dataset.t,`<button type="button" class="tm" data-seek="${s.dataset.ch}" aria-label="Play ${esc(SHORT[s.id])} from ${fmt(+s.dataset.ch)}">${fmt(+s.dataset.ch)}</button>`)).join('')}
   <div class="tg">Reference</div>${refS.map(([id,ti,sub])=>{const c=id==='prompts'?$$('#plist .prompt').length:id==='checklist'?done+'/'+nCheck:id==='glossary'?$$('#gl dt').length:id==='slides'?F.length:id==='transcript'?TR.length+' lines':'';
     return tocItem(id,'•',ti,sub,c!==''?`<span class="c">${c}</span>`:'')}).join('')}`;
@@ -1139,7 +1143,7 @@ const layoutToc=()=>{tocW=Math.round(clamp(tocW,220,Math.min(520,innerWidth-80))
   root.classList.toggle('toc-pin',pin);root.classList.toggle('toc-r',tocSide==='right');
   root.style.setProperty('--tocwl',pin&&tocSide==='left'?tocW+'px':'0px');root.style.setProperty('--tocwr',pin&&tocSide==='right'?tocW+'px':'0px');
   $('#tocside').textContent='⇄ '+(tocSide==='right'?'Left':'Right');$('#tocside').setAttribute('aria-label','Move the contents to the '+(tocSide==='right'?'left':'right'));
-  $$('#sidegrp button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.side===tocSide)));
+  $$('#sidegrp button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.side===tocSide)));$$('.edge').forEach(e=>e.textContent=tocSide);
   if(pin){closeToc();closePeek(true)}
   root.classList.toggle('rail-on',!pin&&peekPref&&canHover.matches&&mode!=='cinema'&&avail()>=700);
   $('#tocpin').textContent=pin?'Hide sidebar':'Pin sidebar';$('#tocpin').hidden=!pin&&!roomFor(tocW);
@@ -1148,7 +1152,7 @@ const layoutToc=()=>{tocW=Math.round(clamp(tocW,220,Math.min(520,innerWidth-80))
 const setSide=s=>{tocSide=s;LS('apn-tocside',s);layoutToc()};
 $('#tocside').addEventListener('click',()=>setSide(tocSide==='right'?'left':'right'));
 const setPin=v=>{tocPref=v;LS('apn-toc',v?'on':'off');if(v&&!roomFor(tocW))toast('There isn’t room to pin the sidebar at this window size. It opens from the Contents button instead.');layoutToc()};
-const setPeek=v=>{peekPref=v;LS('apn-peek',v?'on':'off');if(!v){closePeek(true);toast('Contents on hover is off. Turn it back on with <kbd>H</kbd> or the View menu.')}else if(!tocPinned())toast('Contents on hover is on: point at the timeline on the left edge.');layoutToc()};
+const setPeek=v=>{peekPref=v;LS('apn-peek',v?'on':'off');if(!v){closePeek(true);toast('Contents on hover is off. Turn it back on with <kbd>H</kbd> or the View menu.')}else if(!tocPinned())toast('Contents on hover is on: point at the timeline on the '+tocSide+' edge.');layoutToc()};
 const openToc=()=>{closePeek(true);root.classList.add('toc-open');$('#tocbg').hidden=false;$('#tocbtn').setAttribute('aria-expanded','true');($('#toclist .ti.on')||$('#toclist .ti')).focus({preventScroll:true});$('#toclist .ti.on')?.scrollIntoView({block:'center'})};
 const closeToc=()=>{if(!root.classList.contains('toc-open'))return;root.classList.remove('toc-open');$('#tocbg').hidden=true;$('#tocbtn').setAttribute('aria-expanded','false')};
 /* the Contents button: hides a pinned sidebar, pins it again when there is room, or opens the drawer */
@@ -1237,7 +1241,7 @@ let lastLive=null;
 setInterval(tick,250);
 
 /* tell the reader when a newer copy of this page is online (browsers may keep an old copy for a while) */
-const BUILD='20261219203746';
+const BUILD='20261223233000';
 const checkNew=async()=>{if(!/^https?:$/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
     if(m&&m[1]!==BUILD&&m[1]!=='__BUILD__')toast('A newer version of these notes is online. <a href="'+location.pathname+'?v='+Date.now()+'">Reload to get it</a>.')}catch(e){}};
@@ -1248,7 +1252,7 @@ document.addEventListener('click',e=>{
   const s=e.target.closest('[data-seek]');if(s){go(+s.dataset.seek);return}
   const z=e.target.closest('[data-zoom]');if(z){openLb(+z.dataset.zoom);return}
   const m=e.target.closest('.mb');if(m){setMode(m.dataset.mode);return}
-  const sz=e.target.closest('[data-size]');if(sz){if(!P.yt){toast('Load the video first: paste the link in the box at the top.');return}setSize(sz.dataset.size);return}
+  const sz=e.target.closest('[data-size]');if(sz){if(!P.yt){toast('Press Play video first.');return}setSize(sz.dataset.size);return}
   if(e.target.closest('[data-copylog]')){copyLog();return}
   const cn=e.target.closest('[data-corner]');if(cn){corner(cn.dataset.corner);closeMenu()}});
 
