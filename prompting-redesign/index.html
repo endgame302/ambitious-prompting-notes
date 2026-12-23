@@ -68,13 +68,17 @@ button,select,input{font:inherit;color:inherit}
 #tocrs::before{content:"";position:absolute;top:calc(50% - 22px);left:2px;width:6px;height:44px;border-radius:4px;background:var(--line)}
 #tocrs:hover::before,#tocrs.act::before{background:var(--acc)}
 @media(hover:none){#tocrs{width:22px;right:-11px}}
-/* Timelines map the same article on either edge. Contents always opens on the left. */
+/* opened from the right edge, the panel sits on the right */
+.toc-peek.peek-r #toc{left:auto;right:var(--pr);border-right:0;border-left:1px solid var(--line);box-shadow:-12px 0 50px #000b;animation-name:peekinr}
+@keyframes peekinr{from{transform:translateX(12px);opacity:0}}
+.toc-peek.peek-r #tocrs{right:auto;left:-5px}
+/* Timelines map the same article on either edge. Contents opens on the edge you hover; pinned, it stays on the left. */
 .rail{position:fixed;z-index:35;top:calc(var(--pt) + 74px);bottom:calc(var(--pb) + 12px);width:16px;display:none;cursor:pointer;opacity:.45;transition:opacity .15s}
 .rail[data-edge=left]{left:var(--pl)}
 .rail[data-edge=right]{right:var(--pr)}
 .rail-on .rail{display:block}
 .toc-pin .rail,.toc-peek .rail{opacity:0}
-.toc-peek .rail[data-edge=left]{z-index:85}
+.toc-peek:not(.peek-r) .rail[data-edge=left],.toc-peek.peek-r .rail[data-edge=right]{z-index:85}
 .rail-on .rail:hover{opacity:1}
 .rail::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;border-radius:2px;background:var(--line)}
 .rail .vw{position:absolute;left:4px;width:8px;border-radius:4px;background:color-mix(in srgb,var(--acc) 35%,transparent);min-height:6px}
@@ -437,7 +441,7 @@ footer.end{color:var(--mute);font-size:15px}
 <div id="viewm" role="group" aria-label="View settings" hidden>
   <div id="article-visuals"></div>
   <div class="row"><span>Contents sidebar<small>Pinned beside the notes <kbd>T</kbd></small></span><button type="button" class="sw" role="switch" id="swpin" aria-label="Contents sidebar"></button></div>
-  <div class="row"><span>Hover timeline <kbd>H</kbd><small>Hover to show Contents on the left.</small></span><button type="button" class="sw" role="switch" id="swpeek" aria-label="Hover timeline"></button></div>
+  <div class="row"><span>Hover timeline <kbd>H</kbd><small>Hover either edge to show Contents there.</small></span><button type="button" class="sw" role="switch" id="swpeek" aria-label="Hover timeline"></button></div>
   <div class="row"><span>Text size</span><div class="grp"><button type="button" id="fsdn" aria-label="Smaller text">A−</button><button type="button" id="fsr" aria-label="Default text size">A</button><button type="button" id="fsup" aria-label="Larger text">A+</button></div></div>
   <div class="row"><span>Timeline <kbd>S</kbd></span><div class="grp" id="sidegrp" role="group" aria-label="Timeline edges">
     <button type="button" data-side="left">Left</button><button type="button" data-side="right">Right</button><button type="button" data-side="both">Both</button>
@@ -762,6 +766,10 @@ footer.end{color:var(--mute);font-size:15px}
 
 <div id="lmenu" role="menu" aria-label="Player layout" hidden></div>
 <div id="dz" hidden><div class="z" data-z="top">Dock top</div><div class="z" data-z="bottom">Dock bottom</div><div class="z" data-z="left">Dock left</div><div class="z" data-z="right">Dock right</div><div class="z" data-z="inline">Back in the page</div></div>
+<div id="ythelp" role="status" hidden>
+  <p id="yhmsg"></p>
+  <div><button class="btn sm on" type="button" data-again>Try again</button><a class="btn sm" id="yhlink" target="_blank" rel="noopener">Watch on YouTube</a><button class="btn sm" type="button" data-copylog>Copy player log</button><button class="btn sm" type="button" data-hidehelp>Close</button></div>
+</div>
 <div id="toast" role="status"></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Slide viewer">
   <img id="lbimg" alt="">
@@ -896,7 +904,7 @@ const P={yt:null,ready:false,
  playing(){try{return this.ready&&this.yt.getPlayerState()===1}catch(e){return false}},
  play(){if(this.ready)this.yt.playVideo()},pause(){if(this.ready)this.yt.pauseVideo()},
  toggle(){this.playing()?this.pause():this.play()},
- seek(t,go=true){if(!this.ready)return;this.yt.seekTo(Math.max(0,t),true);if(go)this.yt.playVideo()},
+ seek(t,go=true){if(!this.ready)return;want=Math.max(0,t);this.yt.seekTo(Math.max(0,t),true);if(go)this.yt.playVideo()},
  rate(r){if(this.ready)this.yt.setPlaybackRate(r)}};
 let api=null,loading=false,pending=null,curId=VID;
 const loadApi=()=>api||(api=new Promise((res,rej)=>{
@@ -915,33 +923,81 @@ settings.onclick=()=>{setControls(controls.hidden);if(!controls.hidden)controls.
 const videoInput=$('#ytin');
 videoInput.value=YTURL;
 try{videoInput.value=localStorage.getItem('apn2-yt')||YTURL}catch(e){}
-const showError=message=>{
+const showError=(message,pop=true)=>{
   const t=pending??0;
   pending=null;
   const url='https://www.youtube.com/watch?v='+encodeURIComponent(curId)+'&t='+Math.floor(t)+'s';
   const help=esc(message)+' <a href="'+url+'" target="_blank" rel="noopener">Watch on YouTube at '+fmt(t)+' →</a>';
   err.innerHTML=help;
-  if(err.getBoundingClientRect().top<0||err.getBoundingClientRect().bottom>innerHeight)toast(help);
+  if(pop&&(err.getBoundingClientRect().top<0||err.getBoundingClientRect().bottom>innerHeight))toast(help);
 };
 $('#copylink').addEventListener('click',async e=>{const b=e.currentTarget,inp=b.previousElementSibling;try{await navigator.clipboard.writeText(inp.value);b.textContent='Copied'}catch(_){inp.select();b.textContent='Press Ctrl+C'}setTimeout(()=>b.textContent='Copy link',2200)});
 const parseId=u=>{u=u.trim();if(/^[\w-]{11}$/.test(u))return u;try{const x=new URL(u);if(/(^|\.)youtu\.be$/.test(x.hostname))return x.pathname.slice(1,12)||null;if(/(^|\.)youtube(-nocookie)?\.com$/.test(x.hostname)){if(x.searchParams.get('v'))return x.searchParams.get('v').slice(0,11);const m=x.pathname.match(/\/(embed|shorts|live|v)\/([\w-]{11})/);if(m)return m[2]}}catch(e){}return null};
 const ERRS={2:'YouTube says the link isn’t valid.',5:'YouTube’s player hit an error in this browser.',100:'That video was removed or is private.',101:'The owner doesn’t allow this video to play outside YouTube.',150:'The owner doesn’t allow this video to play outside YouTube.',153:'YouTube refused to play here because the page has no web address.'};
 const resetStage=()=>{const o=$('#yt');if(o)o.remove();$('#stage').insertAdjacentHTML('afterbegin','<div id="yt"></div>')};
-let readyTimeout;
+let readyTimeout,lastRaw='';
+/* When YouTube loads but never starts, or refuses for a moment, say so and offer a way out. Ad blockers and VPNs cause
+   this: the player swings between unstarted (-1) and buffering (3), or reports error 150 for a video that can be embedded. */
+const BLOCKERS='Ad blockers, VPNs and strict privacy settings can cause this.';
+const help=$('#ythelp');
+let stallT=null,want=0,played=false,retried=false,blocked=false;
+const calm=()=>{clearTimeout(stallT);stallT=null};
+const hideHelp=()=>{calm();help.hidden=true};
+const showHelp=message=>{
+  $('#yhmsg').textContent=message;
+  $('#yhlink').href=ytAt(want);
+  help.hidden=false;
+};
+const watchStart=()=>{
+  if(stallT||blocked)return;
+  stallT=setTimeout(()=>{
+    stallT=null;
+    if(!P.yt||P.playing()||blocked)return;
+    if(document.hidden)return watchStart();
+    lg('stuck','t='+want,fsz());
+    showHelp('YouTube hasn’t started the video. If an ad is playing, let it finish. '+BLOCKERS);
+  },10000);
+};
 const ytError=c=>{
-  clearTimeout(readyTimeout);
+  clearTimeout(readyTimeout);calm();
   const restore=readingAnchor();
-  if(P.ready)pending=P.time();
   P.ready=false;P.yt=null;resetStage();dock.hidden=true;setMode('inline',{auto:true});
   $('#setup').hidden=false;$('#newlink').hidden=true;
   start.querySelector('span').textContent='Play video';
-  showError(ERRS[c]||'The embedded player didn’t respond.');restore?.();
+  const refused=[5,101,150].includes(c),message=refused?'YouTube refused to play this video here.':ERRS[c]||'The embedded player didn’t respond.';
+  pending=want;showError(message,!refused);restore?.();
+  if(refused)showHelp(message+' '+BLOCKERS+(curId===VID?'':' The owner may also not allow it outside YouTube.'));
 };
+const makePlayer=()=>{
+  /* the embed YouTube documents: our own iframe with the API enabled, our origin, a referrer YouTube can read, and the
+     permissions the player needs; the API then attaches to it. */
+  const q=new URLSearchParams({enablejsapi:1,playsinline:1,rel:0,autoplay:1,start:Math.floor(pending??0)});if(/^https?:$/.test(location.protocol))q.set('origin',location.origin);
+  const fr=document.createElement('iframe');fr.id='yt';fr.title='YouTube video player';fr.src='https://www.youtube.com/embed/'+curId+'?'+q;
+  fr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  fr.referrerPolicy='strict-origin-when-cross-origin';fr.allowFullscreen=true;$('#yt').replaceWith(fr);
+  readyTimeout=setTimeout(()=>ytError(0),15000);
+  const mine=f=>ev=>{if($('#stage iframe')===fr)f(ev)};   /* ignore a player that has been replaced */
+  P.yt=new YT.Player(fr,{
+    events:{onReady:mine(()=>{clearTimeout(readyTimeout);watchStart();P.ready=true;start.querySelector('span').textContent='Show video';lg('ready',fsz(),'mode='+mode);err.textContent='';P.rate(S.rate);if(pending!=null){P.seek(pending);pending=null}tick()}),
+      onStateChange:mine(ev=>{if(ev.data===-1||ev.data===3)watchStart();else{hideHelp();blocked=false;if(ev.data===1)played=true}lg('state',ev.data,'t='+P.time().toFixed(1),fsz(),'mode='+mode,document.hidden?'tab-hidden':'');updPlay();autoCheck()}),
+      onAutoplayBlocked:mine(()=>{blocked=true;calm();lg('autoplay blocked');toast('Your browser wants the first play to come from the video itself: press ▶ on the video once. After that, every button here works.')}),
+      onPlaybackRateChange:syncRate,
+      onError:mine(ev=>{lg('error',ev.data);
+        if([5,101,150].includes(ev.data)&&!played&&!retried){retried=true;rebuild();return}
+        ytError(ev.data)})}});
+};
+/* the same video from the same moment in a fresh player, in the same place on the page */
+const rebuild=()=>{
+  clearTimeout(readyTimeout);hideHelp();lg('fresh player','t='+want);
+  P.ready=false;P.yt=null;resetStage();pending=want;makePlayer();
+};
+const tryAgain=()=>{played=blocked=false;if(P.yt)rebuild();else playVideo(lastRaw||YTURL,want,!slotVis)};
 const playVideo=async (raw,t=0,fromNotes=false)=>{
   const id=parseId(raw);
   if(!id||!/^[\w-]{11}$/.test(id)){showError('Enter a valid YouTube link.');videoInput.focus();return}
-  pending=t;
+  pending=want=t;lastRaw=raw;
   if(loading||P.yt&&!P.ready)return;
+  hideHelp();played=retried=blocked=false;
   if(P.yt&&P.ready&&id===curId){
     P.seek(t);pending=null;$('#setup').hidden=true;return;
   }
@@ -961,19 +1017,7 @@ const playVideo=async (raw,t=0,fromNotes=false)=>{
   $('#setup').hidden=true;dock.hidden=false;$('#newlink').hidden=false;
   if(P.ready){P.yt.loadVideoById(id,t);pending=null;setMode('inline');return}
   if(!fromNotes)setControls(false);
-  /* the embed YouTube documents: our own iframe with the API enabled, our origin, a referrer YouTube can read, and the
-     permissions the player needs; the API then attaches to it. */
-  const q=new URLSearchParams({enablejsapi:1,playsinline:1,rel:0,autoplay:1,start:Math.floor(pending??0)});if(/^https?:$/.test(location.protocol))q.set('origin',location.origin);
-  const fr=document.createElement('iframe');fr.id='yt';fr.title='YouTube video player';fr.src='https://www.youtube.com/embed/'+id+'?'+q;
-  fr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-  fr.referrerPolicy='strict-origin-when-cross-origin';fr.allowFullscreen=true;$('#yt').replaceWith(fr);
-  readyTimeout=setTimeout(()=>ytError(0),15000);
-  P.yt=new YT.Player(fr,{
-    events:{onReady:()=>{clearTimeout(readyTimeout);P.ready=true;start.querySelector('span').textContent='Show video';lg('ready',fsz(),'mode='+mode);err.textContent='';P.rate(S.rate);if(pending!=null){P.seek(pending);pending=null}tick()},
-      onStateChange:ev=>{lg('state',ev.data,'t='+P.time().toFixed(1),fsz(),'mode='+mode,document.hidden?'tab-hidden':'');updPlay();autoCheck()},
-      onAutoplayBlocked:()=>{lg('autoplay blocked');toast('Your browser wants the first play to come from the video itself: press ▶ on the video once. After that, every button here works.')},
-      onPlaybackRateChange:syncRate,
-      onError:ev=>{lg('error',ev.data);ytError(ev.data)}}});
+  makePlayer();
   /* same task as creating the iframe, so it never renders or loads at another size */
   const saved=['inline','top','bottom','left','right','float','mini','audio'].includes(S.mode)?S.mode:'inline';
   const position=fromNotes&&saved==='inline'&&S.auto!=='none'?S.auto:saved;
@@ -993,7 +1037,7 @@ start.onclick=()=>{
 };
 const go=t=>{
   if(P.ready){P.seek(t);return}
-  if(P.yt||loading){pending=t;return}
+  if(P.yt||loading){pending=want=t;return}
   playVideo(YTURL,t,true);
 };
 
@@ -1428,23 +1472,24 @@ $('#peekoff').addEventListener('click',()=>setPeek(false));
 $('#toclist').addEventListener('click',e=>{if(e.target.closest('.tm'))return;if(e.target.closest('.ti')){closeToc();closePeek(true)}});
 /* peek: hover the rail to slide the contents out; leave it to slide back */
 let peekT=null;
-const openPeek=()=>{clearTimeout(peekT);if(document.body.classList.contains('dragging')||tocPinned()||root.classList.contains('toc-open')||!root.classList.contains('rail-on'))return;
-  if(!root.classList.contains('toc-peek')){root.classList.add('toc-peek');$('#toclist .ti.on')?.scrollIntoView({block:'center'})}};
-const closePeek=(now=false,delay=350)=>{
+const openPeek=edge=>{clearTimeout(peekT);if(document.body.classList.contains('dragging')||tocPinned()||root.classList.contains('toc-open')||!root.classList.contains('rail-on'))return;
+  const moved=root.classList.contains('peek-r')!==(edge==='right');
+  root.classList.toggle('peek-r',edge==='right');
+  if(moved||!root.classList.contains('toc-peek')){root.classList.add('toc-peek');$('#toclist .ti.on')?.scrollIntoView({block:'center'})}};
+const closePeek=(now=false)=>{
   clearTimeout(peekT);
   if(now)root.classList.remove('toc-peek');
-  else peekT=setTimeout(()=>root.classList.remove('toc-peek'),delay);
+  else peekT=setTimeout(()=>root.classList.remove('toc-peek'),350);
 };
 rails.forEach(rail=>{
   rail.addEventListener('pointerenter',()=>{
     clearTimeout(peekT);
-    if(!tocPinned())peekT=setTimeout(openPeek,120);
+    if(!tocPinned())peekT=setTimeout(()=>openPeek(rail.dataset.edge),120);
   });
   rail.addEventListener('pointerleave',e=>{
     clearTimeout(peekT);
     if(!root.classList.contains('toc-peek')||$('#toc').contains(e.relatedTarget))return;
-    // Give readers time to cross the page from the right timeline to the left panel.
-    closePeek(false,rail.dataset.edge==='right'?1600:350);
+    closePeek();
   });
   rail.addEventListener('click',e=>{
     closePeek(true);
@@ -1491,11 +1536,12 @@ const railMark=()=>{
 };
 let rbT;new ResizeObserver(()=>{clearTimeout(rbT);rbT=setTimeout(buildRail,200)}).observe(document.body);
 /* resize the sidebar by dragging its edge */
+const onRight=()=>root.classList.contains('toc-peek')&&root.classList.contains('peek-r');
 const tocrs=$('#tocrs');
 tocrs.addEventListener('pointerdown',e=>{if(e.button!==0)return;const tr=$('#toc').getBoundingClientRect();tocrs.classList.add('act');
-  drag(e,ev=>{tocW=ev.clientX-tr.left;layoutToc()},()=>{tocrs.classList.remove('act');LS('apn2-tocw',tocW);if(!$('#toc').matches(':hover'))closePeek()})});
+  drag(e,ev=>{tocW=onRight()?tr.right-ev.clientX:ev.clientX-tr.left;layoutToc()},()=>{tocrs.classList.remove('act');LS('apn2-tocw',tocW);if(!$('#toc').matches(':hover'))closePeek()})});
 tocrs.addEventListener('dblclick',()=>{tocW=300;LS('apn2-tocw',300);layoutToc()});
-tocrs.addEventListener('keydown',e=>{const d=({ArrowLeft:-20,ArrowRight:20})[e.key];if(!d)return;e.preventDefault();tocW+=d;LS('apn2-tocw',tocW);layoutToc()});
+tocrs.addEventListener('keydown',e=>{const d=({ArrowLeft:-20,ArrowRight:20})[e.key];if(!d)return;e.preventDefault();tocW+=onRight()?-d:d;LS('apn2-tocw',tocW);layoutToc()});
 const setTocW=w=>{tocW=w;LS('apn2-tocw',tocW);layoutToc();if(!tocPinned()&&!root.classList.contains('toc-open'))toast('Sidebar width set. It shows when the sidebar is pinned, peeked or opened.')};
 /* view menu */
 const viewm=$('#viewm'),vbtn=$('#viewbtn');
@@ -1557,7 +1603,7 @@ let lastLive=null;
 setInterval(tick,250);
 
 /* tell the reader when a newer copy of this page is online (browsers may keep an old copy for a while) */
-const BUILD='reader-inline-1';
+const BUILD='reader-inline-2';
 const checkNew=async()=>{if(!/^https?:$/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
     if(m&&m[1]!==BUILD&&m[1]!=='__BUILD__')toast('A newer version of these notes is online. <a href="'+location.pathname+'?v='+Date.now()+'">Reload to get it</a>.')}catch(e){}};
@@ -1570,6 +1616,8 @@ document.addEventListener('click',e=>{
   const m=e.target.closest('.mb');if(m){setMode(m.dataset.mode);return}
   const sz=e.target.closest('[data-size]');if(sz){if(!P.yt){toast('Press Play video first.');return}setSize(sz.dataset.size);return}
   if(e.target.closest('[data-copylog]')){copyLog();return}
+  if(e.target.closest('[data-again]')){tryAgain();return}
+  if(e.target.closest('[data-hidehelp]')){hideHelp();return}
   const cn=e.target.closest('[data-corner]');if(cn){corner(cn.dataset.corner);closeMenu()}});
 
 /* keys */
