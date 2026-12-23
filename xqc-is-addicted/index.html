@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>xQc's AI horror game: six ideas</title>
+<meta name="claude:search" content="Visual notes on the YouTube video “xQc is addicted” by ThePrimeagen: a short summary and six main ideas about making a game with AI. Each idea has what the video says, how to take it further, and a link to the moment. Dark, full-width page with stills from the video, a picture guide to lighting words and prompts to copy.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@88..112,400..700&display=swap">
+<style>
+/* Colours come from the game: concrete, the settings panel, its peach buttons, the terminals and the lounge mural. */
+:root{color-scheme:dark;--bg:#101518;--ink:#eef2f2;--mute:#a9b5ba;--line:#2a353b;--peach:#f5b08a;--burnt:#b95327;--panel:#1d2d3c;--key:#36495c;--green:#1c4125;
+--gut:clamp(18px,4vw,56px);--wrap:min(1240px,100vw - 2*var(--gut));--gap:clamp(76px,10vw,148px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{width:var(--wrap);margin-inline:auto}
+h1,h2,h3{margin:0;text-wrap:balance;font-stretch:108%}
+h1{font-size:clamp(35px,4.7vw,64px);line-height:1.03;font-weight:600;letter-spacing:-.03em}
+h2{font-size:clamp(31px,3.9vw,52px);line-height:1.06;font-weight:600;letter-spacing:-.025em}
+h3{font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}p:last-child{margin-bottom:0}
+a{color:var(--peach);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--peach);outline-offset:3px;border-radius:3px}
+img,canvas,svg{display:block}img{height:auto}figure{margin:0}
+.big{font-size:clamp(22px,2.3vw,30px);line-height:1.32;letter-spacing:-.012em;font-weight:500;max-width:30ch;margin-bottom:.8em;hanging-punctuation:first}
+.note{font-size:14px;line-height:1.5;color:var(--mute);max-width:70ch}
+.at{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+section{padding-top:var(--gap);scroll-margin-top:0}
+
+/* First screen: the summary, then the hall */
+header{display:flex;flex-direction:column;min-height:min(93svh,1000px)}
+.top{padding-top:clamp(28px,5vh,60px)}
+.src{color:var(--mute);font-size:15px;margin-bottom:clamp(18px,3.4vh,34px)}
+.lead{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:22px clamp(32px,6vw,96px);align-items:end}
+.lead p{font-size:18px;line-height:1.55}
+.go{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:5px;background:var(--peach);color:#1c1410;font-weight:600;text-decoration:none}
+.btn:hover{background:#ffc6a6}
+.hall{flex:1 0 clamp(290px,40vh,520px);position:relative;margin-top:4px;overflow:hidden}
+.hall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;-webkit-mask:linear-gradient(#0000,#000 30%);mask:linear-gradient(#0000,#000 30%);animation:strike 1.5s linear both}
+@keyframes strike{0%,8%{filter:brightness(.12)}9%{filter:brightness(.75)}13%{filter:brightness(.2)}46%{filter:brightness(.3)}47%,100%{filter:none}}
+
+/* The six ideas: outline and contents in one */
+.ideas{list-style:none;margin:clamp(22px,3vw,40px) 0 0;padding:0;border-bottom:1px solid var(--line)}
+.ideas a{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) auto;gap:4px clamp(24px,4vw,64px);align-items:baseline;padding:19px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.ideas b{font-size:clamp(21px,2.1vw,28px);line-height:1.2;font-weight:600;letter-spacing:-.018em;font-stretch:106%}
+.ideas span{color:var(--mute)}.ideas i{font-style:normal;color:var(--peach);font-size:15px;font-variant-numeric:tabular-nums}
+.ideas a:hover b{color:var(--peach)}
+
+.rooms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:30px}
+.rooms img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.rooms figcaption{padding:10px 14px 0;font-size:15px;color:var(--mute)}
+.rooms figure:first-child figcaption{padding-left:var(--gut)}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.two h2,.head h2{margin-bottom:.62em}
+.bleedl{margin-left:calc((var(--wrap) - 100vw)/2)}.bleedr{margin-right:calc((var(--wrap) - 100vw)/2)}
+.bleedl img{width:100%;aspect-ratio:1000/734;max-height:680px;object-fit:cover;object-position:60% 30%}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(30px,5vw,80px);align-items:start}.head h2{margin-bottom:0}
+
+/* Budget, drawn to scale by area */
+.scale{height:clamp(420px,46vw,660px);background:var(--burnt);color:#fff;padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between}
+.scale strong{display:block;font-size:clamp(38px,5.4vw,76px);line-height:1;letter-spacing:-.035em;font-weight:600;font-stretch:108%}
+.scale .s{display:flex;align-items:center;gap:14px;font-size:clamp(19px,1.8vw,24px);font-weight:600}
+.dot{flex:none;background:#fff;width:10px;height:10px}
+
+/* Spellbook */
+.lights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(32px,4vw,56px)}
+.lights figure{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:0}
+.lights img{width:100%;aspect-ratio:7/8;object-fit:cover;object-position:33% 50%}
+.lights h3{padding:20px clamp(16px,1.9vw,30px) 6px}
+.lights p{padding:0 clamp(16px,1.9vw,30px);margin:0;font-size:16px;line-height:1.5}
+.lights .fx{color:var(--mute);padding-bottom:14px}
+.lights button{justify-self:start;margin:14px clamp(16px,1.9vw,30px) 0}
+button{font:600 15px/1 Archivo,Arial,sans-serif;color:var(--ink);background:var(--key);border:0;border-radius:5px;min-height:44px;padding:0 16px;cursor:pointer}button:hover{background:#47607a}
+
+/* The real panel, and what one of its switches does */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:clamp(32px,4vw,56px)}
+.pair img{width:100%;aspect-ratio:2.19;object-fit:cover}
+.pair figcaption{padding:10px 0 0;font-size:15px;color:var(--mute)}
+.pair figure:first-child figcaption{padding-left:max(var(--gut),calc((100vw - 1240px)/2))}.pair figure:last-child figcaption{padding-left:clamp(15px,2.5vw,40px)}
+
+/* The part that isn't from the video */
+.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(30px,5vw,80px);margin-top:clamp(36px,4.5vw,64px)}
+.more h3{color:var(--mute);font-size:17px;font-stretch:100%;margin-bottom:10px}.more .big{margin:0;max-width:22ch}.more>div{border-top:1px solid var(--line);padding-top:22px}
+.ask{background:var(--panel);border-radius:6px;padding:20px 22px 22px;margin-top:22px}
+.ask p{margin-bottom:16px}
+
+/* How the ideas connect */
+.loop{list-style:none;margin:36px 0 28px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.loop li{background:var(--panel);padding:24px 18px 26px 40px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%);margin-right:-14px}
+.loop li:first-child{padding-left:24px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}.loop li:last-child{margin-right:0;background:var(--burnt)}
+.loop b{display:block;font-size:21px;line-height:1.2;letter-spacing:-.01em;margin-bottom:6px}.loop span{display:block;font-size:15px;line-height:1.45;padding-right:14px}
+
+#curve{width:100%;height:clamp(340px,40vw,560px);margin-top:20px}
+#curve text{fill:#fff;font:600 18px Archivo,Arial,sans-serif}#curve .m{fill:var(--mute);font-weight:400;font-size:15px}
+
+.art{background:var(--green);margin-top:var(--gap);padding-top:clamp(64px,8vw,120px)}
+.art .big{font-size:clamp(24px,2.9vw,38px);line-height:1.25;max-width:27ch}
+.art .note{color:#b9cdbd}
+.art img{width:100%;height:clamp(240px,42vw,640px);object-fit:cover;object-position:50% 70%;-webkit-mask:linear-gradient(#0000,#000 22%);mask:linear-gradient(#0000,#000 22%);margin-top:12px}
+
+.also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(30px,5vw,80px);margin-top:36px}
+.also h3{margin-bottom:.4em}.also p{color:var(--mute)}
+footer{margin-top:var(--gap);border-top:1px solid var(--line);padding:30px 0 90px}
+footer p+p{margin-top:0}
+#up{position:fixed;right:18px;bottom:18px;z-index:5;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:0 16px;min-height:44px;display:flex;align-items:center;border-radius:5px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+#up.on{opacity:1;visibility:visible}#up:hover{background:var(--key)}
+
+@media(max-width:1080px){
+ .lights{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+ .loop{grid-template-columns:minmax(0,1fr);gap:4px}.loop li,.loop li:first-child{clip-path:none;margin:0;padding:18px 22px}
+}
+@media(max-width:940px){.lead{grid-template-columns:minmax(0,1fr)}h1{font-size:clamp(35px,6.2vw,56px)}}
+@media(max-width:760px){
+ body{font-size:16.5px}
+ .lead,.two,.head,.more,.pair{grid-template-columns:minmax(0,1fr)}.more>div+div{border:0;padding-top:16px}.pair{row-gap:26px}.pair figure:last-child figcaption{padding-left:var(--gut)}.head h2{margin-bottom:.62em}
+ .lead p{font-size:17px}
+ .hall{flex-basis:clamp(260px,38svh,420px)}
+ .ideas a{grid-template-columns:minmax(0,1fr) auto;padding:16px 0}.ideas span{grid-row:2;grid-column:1/-1}
+ .rooms{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);padding-inline:var(--gut);gap:10px}
+ .rooms figure{flex:0 0 72vw;scroll-snap-align:start}.rooms figcaption,.rooms figure:first-child figcaption{padding:9px 0 0}
+ .bleedl,.bleedr{margin-inline:calc(var(--gut)*-1)}.scale{order:2}
+ .also{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:1080px){.lights img{aspect-ratio:4/3;object-position:40% 50%}}
+@media(max-width:620px){.lights{grid-template-columns:minmax(0,1fr)}.lights img{aspect-ratio:3/2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap top">
+  <p class="src">Notes on “xQc is addicted”, a 22-minute video by ThePrimeagen</p>
+  <div class="lead">
+   <h1>“I'm not a coder,” says xQc. He's building a horror game anyway.</h1>
+   <div>
+    <p>The streamer is using AI to make a game in Unreal Engine inspired by the show Severance, and he's hooked. ThePrimeagen, a programmer, watches the clips and likes how he works: he makes what he'd want to play, learns the words for what he's after, and builds his own controls. The slow part, he warns, comes after the first big result.</p>
+    <div class="go"><a class="btn" href="https://www.youtube.com/watch?v=c66R5BxfyCI">Watch on YouTube</a><a href="https://github.com/endgame302/ambitious-prompting-notes/blob/main/xqc-is-addicted/README.md">Read as Markdown</a></div>
+   </div>
+  </div>
+ </div>
+ <div class="hall"><img src="img/hall.jpg" width="2120" height="1000" fetchpriority="high" alt="The game's B2 hall: hundreds of identical desks with old computer terminals under long strip lights."></div>
+</header>
+
+<main>
+<section id="ideas" style="padding-top:clamp(40px,5vw,72px)">
+ <div class="wrap">
+  <div class="head"><h2>The six ideas</h2><p style="color:var(--mute);align-self:end">Each one covers what the video says, then a part called “Taking it further”, which was written for this page.</p></div>
+  <ul class="ideas">
+   <li><a href="#make"><b>Make the thing you'd want yourself</b><span>If the game wins no awards, it still wins his own.</span><i>4:32</i></a></li>
+   <li><a href="#budget"><b>You don't need his budget</b><span>ThePrimeagen's guess is that 99% of the spending is wasted.</span><i>7:26</i></a></li>
+   <li><a href="#words"><b>Learn the words for what you want</b><span>xQc had AI make him a 104-page picture guide to visual terms.</span><i>17:55</i></a></li>
+   <li><a href="#controls"><b>Build your own controls</b><span>A panel inside the game lets him set every light by hand.</span><i>13:33</i></a></li>
+   <li><a href="#middle"><b>The first big result is the easy part</b><span>After it come months of “a thousand little things”.</span><i>14:23</i></a></li>
+   <li><a href="#art"><b>Art is getting your idea across</b><span>It counts when somebody else can feel what you had in mind.</span><i>21:31</i></a></li>
+  </ul>
+ </div>
+</section>
+
+<section aria-labelledby="sofar">
+ <div class="wrap"><h2 id="sofar">What he has so far</h2></div>
+ <div class="rooms" tabindex="0" role="group" aria-label="Five rooms from the game">
+  <figure><img style="object-position:42% 50%" src="img/corridor.jpg" loading="lazy" width="1040" height="700" alt="A long, bright white office corridor."><figcaption>White office corridors</figcaption></figure>
+  <figure><img src="img/vent.jpg" loading="lazy" width="1040" height="640" alt="An air duct lined with warm brown panels, lit by caged lamps."><figcaption>Air ducts you crawl through</figcaption></figure>
+  <figure><img src="img/archive.jpg" loading="lazy" width="1040" height="700" alt="A dark archive with shelves of boxes and binders."><figcaption>A dark archive</figcaption></figure>
+  <figure><img style="object-position:36% 50%" src="img/stairs.jpg" loading="lazy" width="1040" height="700" alt="A concrete stairwell going down, lit by one caged lamp."><figcaption>Stairs down to the basement</figcaption></figure>
+  <figure><img style="object-position:4% 50%" src="img/desk.jpg" loading="lazy" width="1040" height="700" alt="An orange retro computer terminal and keyboard on a white desk."><figcaption>A desk in the B2 hall</figcaption></figure>
+ </div>
+</section>
+
+<section id="make">
+ <div class="wrap two">
+  <figure class="bleedl"><img src="img/xqc.jpg" loading="lazy" width="1000" height="734" alt="xQc in a blue T-shirt and headset, grinning with his arms thrown wide."></figure>
+  <div>
+   <h2>Make the thing you'd want yourself</h2>
+   <p class="big">“Go and make something you like. That's it.”</p>
+   <p>xQc says the last times he was this hooked, he went pro in Overwatch and hit max rank in Deadlock. He expects this game to win awards. If it doesn't, it wins his own award, and “that's all that matters.”</p>
+   <p>ThePrimeagen calls that “incredible advice” and says it's most of what he has told his viewers for eight years. Make what you truly like, and there's a small chance 10,000 people like it too. Mostly nobody will, so you keep taking shots.</p>
+   <p><a class="at" data-t="272">Watch from 4:32</a></p>
+  </div>
+ </div>
+ <div class="wrap more">
+  <div><h3>Taking it further</h3><p class="big">Would you use it if nobody else ever did?</p></div>
+  <div>
+   <p>Caring about the result does practical work. If you're the one who'll use it, you can tell in seconds whether a change helped, without asking anyone. It also carries you through the dull weeks later on.</p>
+   <p>So settle that question before you start. If the answer is no, name one real person who would use it, and build it for them.</p>
+  </div>
+ </div>
+</section>
+
+<section id="budget">
+ <div class="wrap two">
+  <div>
+   <h2>You don't need his budget</h2>
+   <p class="big">“I would argue that 99% of what he has spent is just really wasted stuff.”</p>
+   <p>xQc can afford to run many AI agents on the fastest, priciest settings. ThePrimeagen says nothing in the game needs that, and that a $100-a-month plan “could get you extremely far”. He agrees that is “still out of reach for a lot of people”.</p>
+   <p>His real warning is about comparing. Measuring yourself against someone who has means you don't is “the number one way to have a shitty time”.</p>
+   <p><a class="at" data-t="446">Watch from 7:26</a></p>
+   <p class="note">The orange field and the white dot are drawn to scale by area: $10,000 a day for 30 days, against $100 for the same month. Both are ThePrimeagen's round numbers. Elsewhere he puts xQc's bill at $1,000 a day.</p>
+  </div>
+  <div class="scale bleedr" id="scale">
+   <div><strong>$10,000 a day</strong></div>
+   <div class="s"><span class="dot"></span>$100 a month</div>
+  </div>
+ </div>
+ <div class="wrap more">
+  <div><h3>Taking it further</h3><p class="big">Ten agents on a vague request give you ten vague results.</p></div>
+  <div>
+   <p>More agents multiply whatever you ask for, so the request matters more than the number of them. Put the effort into a clear description and a way to check the result, and start with one agent.</p>
+   <p>Pay for more when you can name the limit you keep hitting: it's too slow, the job doesn't fit, or your usage runs out before the day does.</p>
+  </div>
+ </div>
+</section>
+
+<section id="words">
+ <div class="wrap head">
+  <h2>Learn the words for what you want</h2>
+  <div>
+   <p>You can't ask for a look you can't name. So xQc had AI make “The visual prompt guide”: 104 pages that pair each term with a picture, its effect and a prompt to copy.</p>
+   <p>“If you don't know any words about a topic,” ThePrimeagen says, “you should make AI make you a book about all the words.” He calls it a spell book. <a class="at" data-t="1075">Watch from 17:55</a></p>
+  </div>
+ </div>
+ <div class="lights" id="lights">
+  <figure><img style="object-position:62% 50%" src="img/point.jpg" loading="lazy" width="1200" height="800" alt="Red sphere with one tiny glint and a crisp shadow."><h3>Point light</h3><p class="fx">A small bulb lights in many directions and leaves a tiny glint.</p><p class="pr">“A glossy burgundy sphere on a gray floor. Light it from the upper left with a single bare bulb, leaving a tiny bright glint and a crisp shadow.”</p></figure>
+  <figure><img style="object-position:62% 50%" src="img/spot.jpg" loading="lazy" width="1200" height="800" alt="Red sphere in a bright pool of light, with the beam visible in haze."><h3>Spotlight</h3><p class="fx">The beam isolates the sphere in a bright pool against a dark studio.</p><p class="pr">“A glossy burgundy sphere on a gray floor under a narrow spotlight. A hint of haze reveals the cone of light. Keep the surrounding studio dark.”</p></figure>
+  <figure><img src="img/rect.jpg" loading="lazy" width="1200" height="800" alt="Red sphere beside a rectangular softbox, with a window-shaped highlight."><h3>Rectangular light</h3><p class="fx">The broad softbox leaves a bright rectangle on the glaze.</p><p class="pr">“A glossy burgundy sphere on a gray floor. A large rectangular softbox on the left creates a window-shaped highlight and a soft shadow.”</p></figure>
+  <figure><img src="img/round.jpg" loading="lazy" width="1200" height="800" alt="Red sphere beside a round softbox, with a round highlight."><h3>Round area light</h3><p class="fx">A large disk creates a round glint and a gradual shadow edge.</p><p class="pr">“A glossy burgundy sphere on a gray floor. Use an oversized round diffuser for a pale circular highlight and a softly feathered shadow.”</p></figure>
+ </div>
+ <div class="wrap head" style="margin-top:44px">
+  <p>The guide's own advice is to skip the long list. Start with the subject and the shot you want, add one light, surface or camera effect that helps, and “try one change at a time”.</p>
+  <p class="note">Terms, effects and prompts are from the first entries of xQc's guide. The pictures were made for this page. Only the light changes between them.</p>
+ </div>
+ <div class="wrap more">
+  <div><h3>Taking it further</h3><p class="big">“Make it look better” gives the AI nothing to aim at.</p></div>
+  <div>
+   <p>A named thing can be asked for, looked up and checked. “One large softbox on the left, soft shadow” gives the AI a target. The same holds for layout, type, motion, sound, databases and writing.</p>
+   <p>Start smaller than xQc did. Pick one area you struggle to describe and ask for twenty terms. Then look at your last result and name what's wrong with it.</p>
+   <div class="ask"><p class="pr">Make me a picture glossary of 20 terms for [the area]. For each one, give the term, an example, one line on what it changes, and a short prompt I can copy. Use the same subject in every example, so only the term changes. List your sources.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="controls">
+ <div class="wrap head">
+  <h2>Build your own controls</h2>
+  <div>
+   <p>xQc's game has a settings panel with tabs for playtesting, graphics and lighting. It sets brightness, flicker and the red alarm, room by room, while the game runs.</p>
+   <p>“I love his debug panel, by the way. Very smart,” says ThePrimeagen. In his experience, people get to this at “step two or step three”, once they see they have to control things by hand. <a class="at" data-t="813">Watch from 13:33</a></p>
+  </div>
+ </div>
+ <div class="pair">
+  <figure><img src="img/panel.jpg" loading="lazy" width="1072" height="488" alt="Settings panel: rotating red alarm off or on, basement light intensity 33%, stair foot limit 10%, lamp pattern custom flicker, flicker sound 11 of 11."><figcaption>Part of his panel, 13:27</figcaption></figure>
+  <figure><img src="img/alarm.jpg" loading="lazy" width="1240" height="605" alt="The same hall in darkness, with a red alarm light glowing across the floor."><figcaption>The hall with its lights off and the red alarm on, 13:54</figcaption></figure>
+ </div>
+ <div class="wrap more">
+  <div><h3>Taking it further</h3><p class="big">Asked for the same change three times? Ask for a control instead.</p></div>
+  <div>
+   <p>Each change made through a prompt costs a wait, and can disturb something you already liked. A control is instant and touches one thing. AI builds the mechanism, and your eye makes the decision.</p>
+   <p>This works far beyond games. Spacing on a web page, the speed of an animation or the tone of a summary can all be a slider.</p>
+   <div class="ask"><p class="pr">Put the values I keep changing (spacing, speed, colour, brightness) in a small panel that opens with a key. Apply changes live, show the current numbers, and add a button that copies them, so we can make them the defaults.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="middle">
+ <div class="wrap">
+  <div class="head">
+   <h2>The first big result is the easy part</h2>
+   <div>
+    <p>ThePrimeagen calls it “one of the deceptions of AI”. You say something and see a huge change. Then it takes months of being “a little insect going through a thousand little things”.</p>
+    <p>Your standards move as well. AI doing everything you ask for “doesn't mean you get everything you want”, and “your appetite just got 10 times larger”. <a class="at" data-t="863">Watch from 14:23</a></p>
+   </div>
+  </div>
+ </div>
+ <svg id="curve" role="img" aria-label="Sketch: progress leaps up with the first prompt, then climbs in many tiny steps, while what you want keeps rising further away."></svg>
+ <div class="wrap" style="margin-top:14px"><p class="note">A sketch of his point, with no measured data behind it.</p>
+ </div>
+ <div class="wrap more">
+  <div><h3>Taking it further</h3><p class="big">The list of small fixes is the real project.</p></div>
+  <div>
+   <p>It helps to expect this. The first version shows you a direction. What follows is a long run of small, separate fixes.</p>
+   <p>Keep them in one written list. Change one thing at a time, and save every version that works, so a bad change is easy to undo. Decide early what “done” means, because your standards will keep rising.</p>
+  </div>
+ </div>
+</section>
+
+<section id="art" class="art">
+ <div class="wrap two" style="align-items:start">
+  <div>
+   <h2>Art is getting your idea across</h2>
+   <p class="big">“Art is you taking an idea that's abstract in your head… and producing it out so somebody else can feel or experience the world.”</p>
+  </div>
+  <div>
+   <p>A viewer asks why anyone would use AI for a passion project. ThePrimeagen answers that you shouldn't “put a medium on it”. If you have an idea, bring it to life and make it yours, the result is your art.</p>
+   <p>He still sets a bar: it needs “some level of beauty”. He grants that a handmade version might well have been better, and that prompting is “not the same as programming it yourself”.</p>
+   <p><a class="at" data-t="1291" style="color:#ffd9a0">Watch from 21:31</a></p>
+   <p class="note">Below: the painting that hangs in the game's lounge.</p>
+  </div>
+ </div>
+ <div class="wrap more" style="--line:#3d6a48;margin-bottom:20px">
+  <div><h3>Taking it further</h3><p class="big">Show it to someone without explaining it.</p></div>
+  <div>
+   <p>This gives you a test that has nothing to do with tools. Write one sentence on what somebody should feel or understand. Use it to choose between versions, since AI will happily give you ten.</p>
+   <p>Then put it in front of someone and stay quiet. If they don't get it, the idea hasn't crossed yet, whatever it was made with.</p>
+  </div>
+ </div>
+ <img src="img/mural.jpg" loading="lazy" width="1860" height="860" alt="A stylised painting of a moonlit lake, green hills and dark pines, from the game.">
+</section>
+
+<section aria-labelledby="fit">
+ <div class="wrap">
+  <h2 id="fit">How the ideas fit together</h2>
+  <ol class="loop">
+   <li><b>Want it</b><span>You care enough to judge it and to keep going.</span></li>
+   <li><b>Name it</b><span>The right words let you ask for it.</span></li>
+   <li><b>Adjust it</b><span>Your own controls let you tune it by eye.</span></li>
+   <li><b>Keep at it</b><span>The first result was the start of the list.</span></li>
+   <li><b>Show it</b><span>It works when someone else feels it.</span></li>
+  </ol>
+  <p>Budget isn't one of the steps. That's the second idea: spending more doesn't replace any of these.</p>
+ </div>
+</section>
+
+<section aria-labelledby="alsoh">
+ <div class="wrap">
+  <h2 id="alsoh">Also in the video</h2>
+  <div class="also">
+   <div><h3>Enjoy it before you grade it</h3><p>A tweet says any decent engine could do one of these effects in minutes. “I'd rather just be stoked like him,” says ThePrimeagen. <a class="at" data-t="142">2:22</a></p></div>
+   <div><h3>“You can't” works as fuel</h3><p>He thinks Hasan said xQc would never make a fun game, and calls that all a driven person needs to hear. <a class="at" data-t="938">15:38</a></p></div>
+   <div><h3>Everyone builds on other people's work</h3><p>He has written his own web servers and protocols, and still stands on what others made. “You didn't write TCP.” <a class="at" data-t="1198">19:58</a></p></div>
+   <div><h3>Will he finish it?</h3><p>An open question. ThePrimeagen expected it to be over days earlier, and wonders aloud whether xQc will stick with this one. <a class="at" data-t="918">15:18</a></p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <p class="note">Source: <a href="https://www.youtube.com/watch?v=c66R5BxfyCI">“xQc is addicted”</a>, ThePrimeagenHighlights, 23 December 2026. Quotes come from the video's automatic captions, with stumbles trimmed.</p>
+ <p class="note">The four sphere pictures were rendered for this page to match the guide's prompts. Every other picture is a still from the video.</p>
+</div></footer>
+<a id="up" href="#ideas">All six ideas</a>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+for(const a of $$('[data-t]')) a.href='https://www.youtube.com/watch?v=c66R5BxfyCI&t='+a.dataset.t+'s';
+
+// Link back to the outline: shows whenever the reader scrolls up from below it
+let lastY=scrollY; addEventListener('scroll',()=>{const d=scrollY-lastY;if(Math.abs(d)<6)return;lastY=scrollY;
+  $('#up').classList.toggle('on',d<0&&$('.ideas').getBoundingClientRect().bottom<0)},{passive:true});
+
+// Budget: areas are 300,000 to 100, so sides are the square root of 3,000 apart
+const scale=$('#scale'), sizeDot=()=>{const s=Math.sqrt(scale.clientWidth*scale.clientHeight/3000);$('.dot').style.cssText=`width:${s}px;height:${s}px`};
+const scaleWatch=new ResizeObserver(sizeDot); scaleWatch.observe(scale);
+
+// Copy buttons for every prompt
+for(const f of $$('#lights figure, .ask')){
+  const b=document.createElement('button'), name=$('h3',f)?.textContent||'your own version'; b.type='button'; b.textContent='Copy prompt'; b.setAttribute('aria-label','Copy prompt: '+name);
+  b.onclick=async()=>{
+    try{await navigator.clipboard.writeText($('.pr',f).textContent.replace(/[“”]/g,''));b.textContent='Copied'}
+    catch{const r=document.createRange();r.selectNodeContents($('.pr',f));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+    setTimeout(()=>b.textContent='Copy prompt',1800)};
+  f.append(b);
+}
+
+// Progress sketch
+const svg=$('#curve');
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight,small=W<700; if(!W) return;
+  const L=$('.wrap').getBoundingClientRect().left, y=v=>H-v*(H-34); let s=11; const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  const jx=L+(small?26:(W-2*L)*.1), n=small?40:110; let p=`M-4 ${y(.03)}H${jx}V${y(.52)}`, v=.52;
+  for(let i=1;i<=n;i++){v+=.2/n*(.2+1.6*rnd()); p+=`H${(jx+(W+4-jx)*i/n).toFixed(1)}V${y(v).toFixed(1)}`}
+  const want=`M0 ${y(.36)}H${jx}C${jx+(W-jx)*.12} ${y(.78)} ${jx+(W-jx)*.42} ${y(.95)} ${W} ${y(1)}`;
+  const T=(a,b,c,k='',e='start')=>`<text x="${a}" y="${b}" class="${k}" text-anchor="${e}">${c}</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<path d="${p}V${H}H-4Z" fill="#b95327"/><path d="${want}" fill="none" stroke="#eef2f2" stroke-width="2.5" stroke-dasharray=".1 8" stroke-linecap="round"/>`+
+   T(jx+18,y(.27),'One prompt, one huge change')+
+   (small?T(jx+18,y(.27)+34,'Then “a thousand little things”')+T(W-L,20,'What you want by now','m','end')
+         :T(W-L,y(.27),'Then “a thousand little things”','','end')+T(W-L,y(.9),'What you want by now','m','end'));
+};
+const curveWatch=new ResizeObserver(draw); curveWatch.observe(svg);
+
+}
+</script>
+</body>
+</html>
