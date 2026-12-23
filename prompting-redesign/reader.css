@@ -273,3 +273,7 @@ h2[data-t] {padding:0;margin-inline:0}
   .visual-actions button {padding-inline:6px}
 }
 @media print {.visual-picker,.hide-frame {display:none}.passage {break-inside:avoid}}
+/* Shown when YouTube doesn't start the video. */
+#ythelp {position:fixed;z-index:94;left:50%;transform:translateX(-50%);bottom:calc(var(--pb) + 16px);width:min(540px,calc(100vw - 24px));padding:14px 16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 50px #0009;font-size:15px;line-height:1.45}
+#ythelp p {margin:0 0 12px}
+#ythelp div {display:flex;flex-wrap:wrap;gap:8px}
