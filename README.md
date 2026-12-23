@@ -8,4 +8,5 @@ Pictures are frames from the video. The video itself is streamed from YouTube, n
 
 ## More notes
 
+- [Ambitious prompting, redesigned](https://endgame302.github.io/ambitious-prompting-notes/prompting-redesign/): the same video in a newer reading layout. It shares the `frames/` folder with the page above, and keeps its own reading progress and settings.
 - [“xQc is addicted”](https://endgame302.github.io/ambitious-prompting-notes/xqc-is-addicted/) (ThePrimeagen): a summary and six ideas about making a game with AI. Also [in Markdown](xqc-is-addicted/README.md).
