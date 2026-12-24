@@ -170,6 +170,16 @@ film.onpointerup=film.onpointercancel=e=>{if(!pull)return;const was=pull;pull=nu
 /* two fingers sideways, or the wheel, move the strip too */
 let rolled=0;film.addEventListener('wheel',e=>{e.preventDefault();rolled+=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?24:1);const n=Math.trunc(rolled/50);if(n){rolled-=n*50;const i=clamp(at+n,0,list.length-1);if(i!==at)show(i)}},{passive:false});
 
+/* hold a side button of the mouse, back or forward, and scroll: one picture for each notch, over the picture and over the strip alike.
+   The browser goes back when such a button is let go, so that is stopped after scrolling or a longer hold. A short press stays the browser's own */
+const SIDES=8|16,isSide=e=>e.button===3||e.button===4;let thumb=null,small=0;
+addEventListener('mousedown',e=>{if(isSide(e))thumb=lb.open?{since:e.timeStamp,used:false}:null},true);
+addEventListener('mouseup',e=>{if(!isSide(e)||!thumb)return;if(thumb.used||e.timeStamp-thumb.since>350)e.preventDefault();thumb=null},true);
+lb.addEventListener('wheel',e=>{if(!(e.buttons&SIDES)||lb.classList.contains('all'))return;e.preventDefault();e.stopPropagation();if(thumb)thumb.used=true;
+ const v=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?33:1);
+ /* a wheel with notches sends one large step each time, a smooth one many small ones */
+ small=Math.abs(v)>=40?v:small+v;if(Math.abs(small)>=40){show(at+Math.sign(small));small=0}},{capture:true,passive:false});
+
 addEventListener('keydown',e=>{if(!lb.open||!lay.hidden||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('#dock')||e.target.id==='zr')return;const k=e.key,d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[k];
  if(lb.classList.contains('all')){const t=e.target.closest('.tile'),n=t&&/Left|Right/.test(k)&&$(`.tile[data-i="${+t.dataset.i+d}"]`,wall);if(n){e.preventDefault();n.focus()}return}
  if(d){e.preventDefault();if(z>1){/Left|Right/.test(k)?zx-=d*90:zy-=d*90;draw()}else if(/Left|Right/.test(k))show(at+d)}
