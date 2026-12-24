@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap">
 <link rel="stylesheet" href="style.css">
-<script>try{if(localStorage.getItem('rwc-toc')==='off')document.documentElement.classList.remove('pin');else if(localStorage.getItem('rwc-side')==='right')document.documentElement.classList.add('right');const w=+localStorage.getItem('rwc-tocw');if(w)document.documentElement.style.setProperty('--tocw',w+'px')}catch(e){}</script>
+<script>try{const t=localStorage.getItem('rwc-toc');if(t==='off'||!t&&innerWidth<1100)document.documentElement.classList.remove('pin');else if(localStorage.getItem('rwc-side')==='right')document.documentElement.classList.add('right');const w=+localStorage.getItem('rwc-tocw');if(w)document.documentElement.style.setProperty('--tocw',w+'px')}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the notes</a>
@@ -24,6 +24,7 @@
     <div class="seg cn" role="group" aria-label="When the contents show"><span>Contents</span><div><button type="button" data-when="shown">Shown</button><button type="button" data-when="hover">On hover</button><button type="button" data-when="hidden">Hidden</button></div></div>
     <div class="seg sd" role="group" aria-label="Side of the contents"><div><button type="button" data-side="left">Left</button><button type="button" data-side="right">Right</button><button type="button" data-side="both">Both</button></div></div>
     <div class="seg hv" role="group" aria-label="How they open when you point at the rail"><div><button type="button" data-how="over">On top</button><button type="button" data-how="room">Beside</button></div></div>
+    <p class="ln m">Beside the notes needs a wider window.</p><p class="ln p">On a small screen the button at the top left opens the contents.</p>
     <div class="seg" role="group" aria-label="Which side the rail is on"><span>Rail</span><div><button type="button" data-rail="left">Left</button><button type="button" data-rail="right">Right</button><button type="button" data-rail="both">Both</button></div></div>
     <div class="nw"><label for="nw">Width of the notes</label><input id="nw" type="range" min="0" max="100" value="100"></div>
   </details>

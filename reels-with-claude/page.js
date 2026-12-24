@@ -8,15 +8,16 @@ const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const ytUrl=t=>`https://www.youtube.com/watch?v=${VID}&t=${Math.floor(t)}s`;
 
 /* ---------- contents: part of the page on the left, the right or both sides; a drawer on small screens; or opened from the side whose rail you point at, on top of the notes or beside them */
-const toc=$('#toc'),tocbtn=$('#tocbtn'),tochide=$('#tochide'),wide=matchMedia('(min-width:1100px)'),one=(v,L)=>L.includes(v)?v:L[0];
-let peeking=false,home0=null,closeT=0,shut=false,toc2=null,links2=[],side=one(load('side'),['left','right','both']),onHover=one(load('hover'),['over','room','off']);
+const toc=$('#toc'),tocbtn=$('#tocbtn'),tochide=$('#tochide'),wide=matchMedia('(min-width:680px)'),one=(v,L)=>L.includes(v)?v:L[0];
+let asked=load('toc')!==null,tocW=+load('tocw')||264,peeking=false,home0=null,closeT=0,shut=false,toc2=null,links2=[],side=one(load('side'),['left','right','both']),onHover=one(load('hover'),['over','room','off']);
 const isPinned=()=>wide.matches&&root.classList.contains('pin');
 /* two panels only where the notes keep enough room between them */
 const two=()=>isPinned()&&side==='both'&&innerWidth-2*toc.offsetWidth>=640;
 const press=(k,v)=>{for(const b of $$(`[data-${k}]`,toc))b.setAttribute('aria-pressed',b.dataset[k]===v)};
-const dress=()=>{const on=isPinned(),t=two();if(on)root.classList.toggle('right',side==='right');root.classList.toggle('both',t);if(t&&!toc2)mirror();if(toc2)toc2.hidden=!t;
+const dress=()=>{if(!asked)root.classList.toggle('pin',innerWidth>=1100);root.style.setProperty('--tocw',(wide.matches?Math.min(tocW,Math.round(innerWidth*.38)):tocW)+'px');
+ const on=isPinned(),t=two();if(on)root.classList.toggle('right',side==='right');root.classList.toggle('both',t);if(t&&!toc2)mirror();if(toc2)toc2.hidden=!t;
  /* one switch says when they show; below it stands only what belongs to that choice */
- const when=on?'shown':onHover==='off'?'hidden':'hover';press('when',when);press('side',side);press('how',onHover);$('.seg.sd',toc).hidden=when!=='shown';$('.seg.hv',toc).hidden=when!=='hover'};
+ const when=on?'shown':onHover==='off'?'hidden':'hover';press('when',when);press('side',side);press('how',onHover);for(const b of $$('[data-when=shown],[data-how=room]',toc))b.disabled=!wide.matches;$('.seg.sd',toc).hidden=when!=='shown';$('.seg.hv',toc).hidden=when!=='hover'};
 /* the second panel is a copy of the first, without the settings */
 const mirror=()=>{toc2=document.createElement('nav');toc2.id='toc2';toc2.setAttribute('aria-label','Contents, right side');toc2.innerHTML='<div class="tochead"><a href="#top"></a><button type="button">Hide</button></div><div class="grip" aria-hidden="true"></div>';
  $('a',toc2).textContent=$('.tochead a',toc).textContent;$('.tochead',toc2).after($('.toclist',toc).cloneNode(true));toc.after(toc2);links2=$$('.toclist a',toc2);
@@ -33,9 +34,9 @@ const enter=(n=0)=>{if(!root.classList.contains('open'))return;const a=$('a',toc
 /* a press outside moves focus by itself; only if it landed on nothing, hand it back */
 const ifLost=f=>addEventListener('click',()=>{if(document.activeElement===document.body)f()},{once:true});
 /* part of the page or not, and on which side. What you were reading stays where it was */
-const pin=(on,s)=>{const had=toc.contains(document.activeElement);if(s)save('side',side=s);clearTimeout(closeT);closeT=0;
- steady(()=>{root.classList.remove('open','push');peeking=false;root.classList.toggle('pin',on);dress()});tocbtn.setAttribute('aria-expanded','false');if(!on&&had)backToBtn();save('toc',on?'on':'off');place()};
-tocbtn.onclick=()=>{if(wide.matches)return pin(true);root.classList.contains('open')?closeToc():(openToc('left'),enter())};
+const pin=(on,s)=>{asked=true;const had=toc.contains(document.activeElement);if(s)save('side',side=s);clearTimeout(closeT);closeT=0;
+ steady(()=>{root.classList.remove('open','push');peeking=false;root.classList.toggle('pin',on);dress()});tocbtn.setAttribute('aria-expanded','false');if(!on&&had)backToBtn();save('toc',on?'on':'off');refit()};
+tocbtn.onclick=()=>{if(wide.matches&&(asked||innerWidth>=1100))return pin(true);root.classList.contains('open')?closeToc():(openToc('left'),enter())};
 /* with two panels, hiding one leaves the other */
 tochide.onclick=()=>two()?pin(true,'right'):isPinned()?(pin(false),tocbtn.focus()):closeToc();
 for(const b of $$('[data-side]',toc))b.onclick=()=>pin(true,b.dataset.side);
@@ -62,7 +63,7 @@ document.addEventListener('pointermove',track);document.addEventListener('pointe
 toc.addEventListener('click',e=>{if(e.target.closest('a')&&!isPinned())closeToc(false)});
 document.addEventListener('pointerdown',e=>{shut=root.classList.contains('open')&&!isPinned()&&!e.target.closest('#toc,#tocbtn');if(shut){const had=toc.contains(document.activeElement);closeToc(false);if(had)ifLost(backToBtn)}});
 wide.addEventListener('change',()=>{closeToc();place()});addEventListener('resize',()=>dress());
-const setW=w=>{w=clamp(Math.round(w),220,460);root.style.setProperty('--tocw',w+'px');save('tocw',w);dress();place()};
+const setW=w=>{w=clamp(Math.round(w),220,460);save('tocw',tocW=w);dress();place()};
 const drag=(el,move,end)=>el.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button,a'))return;e.preventDefault();el.setPointerCapture(e.pointerId);root.classList.add('moving');const m=move(e),up=()=>{root.classList.remove('moving');el.removeEventListener('pointermove',m);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);end&&end()};el.addEventListener('pointermove',m);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
 const grip=$('#tocgrip');
 drag(grip,()=>ev=>setW(root.classList.contains('right')?innerWidth-ev.clientX:ev.clientX));
@@ -230,7 +231,7 @@ const canPlay=/^https?:$/.test(location.protocol)&&self===top;
 const home=$('#slot'),dock=$('#dock'),stage=$('#stage'),msg=$('#plm'),dktr=$('#dktr'),trb=$('#dktrb'),trs=$('#trs'),lay=$('#lay'),zone=$('#zone'),nowb=$('#now'),laybtn=$('#laybtn');
 const MODES=[['page','In the page'],['float','Floating'],['left','Dock left'],['right','Dock right'],['top','Dock top'],['bottom','Dock bottom'],['cinema','Cinema'],['full','Full screen']];
 let S={pref:'page',away:'',awayN:'',x:null,y:null,w:320,sw:400,swN:200,bh:0,tr:{dock:1,float:0,cinema:0,phone:0},th:0,tw:0,fh:170,cw:380,ph:170};try{S={...S,...JSON.parse(load('video')||'{}')}}catch(e){}
-const keep=()=>save('video',JSON.stringify(S)),vw=()=>root.clientWidth,narrow=()=>vw()<760,minW=()=>Math.min(320,vw()-16);
+const keep=()=>save('video',JSON.stringify(S)),vw=()=>root.clientWidth,narrow=()=>vw()-(isPinned()?toc.offsetWidth*(root.classList.contains('both')?2:1):0)<760,minW=()=>Math.min(320,vw()-16);
 let P=null,ready=false,state=-1,began=false,want=0,tries=0,api=null,stallT=0,mode='page',auto=false,before='page',lineNow=null,tocNow=null;
 
 const getApi=()=>api=api||new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=()=>ok(window.YT);const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{api=null;no()};document.head.append(s)});
@@ -277,8 +278,8 @@ const inset=k=>parseFloat(getComputedStyle(root).getPropertyValue(k))||0;
 const place=()=>{if(dock.hidden)return;const st=dock.style,w=vw(),h=innerHeight,left=inset('--tp'),right=inset('--tq'),n=narrow();const p={l:0,r:0,t:0,b:0};
  st.left=st.top=st.right=st.bottom=st.width='';stage.style.cssText='';const on=hasTr(),bar=$('.dkbar').offsetHeight;for(const [k,v] of [['--fh',n?S.ph:S.fh],['--cw',S.cw]])st.setProperty(k,v+'px');
  if(mode==='page'){const r=home.getBoundingClientRect();st.left=r.left+scrollX+'px';st.top=r.top+scrollY+'px';st.width=r.width+'px';stage.style.height=r.height+'px'}
- else if(mode==='float'){const fw=n&&S.x==null?w-16:clamp(S.w,minW(),w-16);st.width=fw+'px';root.style.setProperty('--fw',fw+'px');if(S.x!=null){st.left=clamp(S.x,8,Math.max(8,w-fw-8))+'px';st.top=clamp(S.y,8,Math.max(8,h-dock.offsetHeight-8))+'px'}else if(n)st.left=st.bottom='8px';else{st.right=30+right+'px';st.bottom='16px'}}
- else if(mode==='left'||mode==='right'){const d=n?clamp(S.swN,200,w*.62):clamp(S.sw,300,Math.max(300,w-left-right-400));/* 200 is the video itself, the smallest YouTube allows; the dock's border comes on top */
+ else if(mode==='float'){const fw=n&&S.x==null?w-left-right-16:clamp(S.w,minW(),w-16);st.width=fw+'px';root.style.setProperty('--fw',fw+'px');if(S.x!=null){st.left=clamp(S.x,8,Math.max(8,w-fw-8))+'px';st.top=clamp(S.y,8,Math.max(8,h-dock.offsetHeight-8))+'px'}else if(n){st.left=8+left+'px';st.bottom='8px'}else{st.right=30+right+'px';st.bottom='16px'}}
+ else if(mode==='left'||mode==='right'){const d=n?clamp(S.swN,200,(w-left-right)*.62):clamp(S.sw,300,Math.max(300,w-left-right-400));/* 200 is the video itself, the smallest YouTube allows; the dock's border comes on top */
   const dw=n?d+dock.offsetWidth-dock.clientWidth:d;st.width=dw+'px';p[mode[0]]=dw;if(on&&S.th)stage.style.height=clamp(S.th,200,Math.max(200,h-bar-90))+'px';st[mode]=(mode==='left'?left:right)+'px'}
  else if(mode==='top'||mode==='bottom'){const full=w-left-right,d=clamp(S.bh||(n?full*9/16:300),200,h*(n?.5:.62));st.left=left+'px';st.right=right+'px';stage.style.height=d+'px';if(on&&!n&&S.tw)stage.style.cssText+=`;aspect-ratio:auto;max-width:none;width:${clamp(S.tw,200,Math.max(200,full-220))}px`;st[mode]='0';p[mode[0]]=dock.offsetHeight}
  for(const k in p)if(p[k]!==pad[k]){pad[k]=p[k];root.style.setProperty('--d'+k,p[k]+'px')}trsAt()};
@@ -306,7 +307,8 @@ const setMode=(m,isAuto)=>{closeLay();if(lb.open&&m==='page')lb.close();if(m==='
 /* scrolled away while it plays: move beside the notes, and return when its place is back in view */
 const check=()=>{if(dock.hidden||lb.open)return;if(mode==='page'&&(state===1||state===3&&began)&&seen()<.3)setMode(away(),true);else if(auto&&mode!=='page'&&mode!=='cinema'&&seen()>.55)setMode('page',true)};
 let ct=0;addEventListener('scroll',()=>{ct=ct||requestAnimationFrame(()=>{ct=0;check()})},{passive:true});
-addEventListener('resize',()=>{dock.classList.toggle('n',narrow());fit();place();closeLay()});
+const refit=()=>{dock.classList.toggle('n',narrow());fit();place()};
+addEventListener('resize',()=>{refit();closeLay()});
 {const o=new ResizeObserver(()=>{showW();place()});o.observe(main);o.observe(document.body)}
 const goHome=()=>{setMode('page');if(seen()<.6)home.scrollIntoView({block:'center'})};
 $('#dkback').onclick=()=>mode==='cinema'?setMode(before==='cinema'?'page':before,before!=='page'&&S.pref==='page'):goHome();
@@ -334,7 +336,7 @@ const edgeAt=e=>e.clientX<26?'left':e.clientX>innerWidth-26?'right':e.clientY<20
 let drop='';
 drag($('.dkbar'),e=>{const r=dock.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,sx=e.clientX,sy=e.clientY,dy=Math.min(e.clientY-r.top,40);let on=false;drop='';return ev=>{if(mode==='cinema')return;if(!on){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<10)return;on=true;if(mode!=='float')setMode('float');if(S.x==null)S.w=dock.offsetWidth}S.x=ev.clientX-dock.offsetWidth*fx;S.y=ev.clientY-dy;auto=false;place();drop=edgeAt(ev);zone.hidden=!drop;zone.className=drop}},()=>{zone.hidden=true;if(drop)setMode(drop);else if(mode==='float'&&S.x!=null){const r=dock.getBoundingClientRect();S.x=r.left;S.y=r.top;S.pref='float';narrow()?S.awayN='float':S.away='float';keep()}drop=''});
 for(const h of $$('.rs'))drag(h,()=>{const r=dock.getBoundingClientRect(),L=/tl|bl/.test(h.className),T=/ tl| tr/.test(h.className);return ev=>{S.w=clamp(L?r.right-ev.clientX:ev.clientX-r.left,minW(),vw()-16);dock.style.width=S.w+'px';S.x=L?r.right-S.w:r.left;S.y=T?r.bottom-dock.offsetHeight:r.top;place()}},keep);
-const grow=(x,y)=>{if(mode==='left'||mode==='right'){const d=mode==='left'?x-inset('--tp'):innerWidth-inset('--tq')-x;narrow()?S.swN=clamp(d,200,vw()*.62):S.sw=Math.max(210,d)}const b=$('.dkbar').offsetHeight;if(narrow()&&hasTr()&&(mode==='top'||mode==='bottom')){S.ph=Math.round(clamp((mode==='top'?y:innerHeight-y)-b-stage.offsetHeight,80,Math.max(80,innerHeight*.45)));return place()}if(mode==='top')S.bh=y-b;if(mode==='bottom')S.bh=innerHeight-y-b;if(S.bh)S.bh=Math.max(200,S.bh);place()};
+const grow=(x,y)=>{if(mode==='left'||mode==='right'){const d=mode==='left'?x-inset('--tp'):innerWidth-inset('--tq')-x;narrow()?S.swN=clamp(d,200,(vw()-inset('--tp')-inset('--tq'))*.62):S.sw=Math.max(210,d)}const b=$('.dkbar').offsetHeight;if(narrow()&&hasTr()&&(mode==='top'||mode==='bottom')){S.ph=Math.round(clamp((mode==='top'?y:innerHeight-y)-b-stage.offsetHeight,80,Math.max(80,innerHeight*.45)));return place()}if(mode==='top')S.bh=y-b;if(mode==='bottom')S.bh=innerHeight-y-b;if(S.bh)S.bh=Math.max(200,S.bh);place()};
 drag($('#dkrs'),()=>ev=>grow(ev.clientX,ev.clientY),keep);
 $('#dkrs').addEventListener('keydown',e=>{const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(!d)return;e.preventDefault();const r=dock.getBoundingClientRect();grow((mode==='left'?r.right:r.left)+d[0],(mode==='top'?r.bottom:r.top)+d[1]);keep()});
 
@@ -363,7 +365,7 @@ if(canPlay){laybtn.hidden=false;const first=()=>{if(!stage.firstChild){mount(0,f
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='Escape'){if(!lay.hidden){closeLay();layBack()}else if(!pv.hidden)closePv();else if(mode==='cinema')$('#dkback').click();else if(lb.open)lb.close();else if(root.classList.contains('open'))closeToc();return}
  if(!keys.checked||e.target.matches('input:not([type=checkbox])'))return;const k=e.key.toLowerCase();
- if(k==='t'){if(!lb.open)wide.matches?pin(!isPinned()):tocbtn.click()}
+ if(k==='t'){if(!lb.open)isPinned()?pin(false):tocbtn.click()}
  else if(k==='p'){if(!lb.open)allPics(off.size>0)}
  else if(k==='g')lb.open?$('#lbg').click():gallery();
  else if(k==='k'&&canPlay)toggle();

@@ -53,7 +53,9 @@ figcaption .t{margin-right:.45em}
 .seg button{min-height:34px;padding:0 4px;border:1px solid var(--line);border-radius:7px;background:none;color:var(--soft)}.seg button:hover{border-color:var(--mute)}.seg [aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--dark);font-weight:650}
 .nw input{display:block;width:100%;height:24px;margin:0;accent-color:var(--cream);cursor:pointer}
 @media(hover:none){.seg button{min-height:42px}[data-when=hover]{display:none}}
-@media(max-width:1099px){.seg:is(.cn,.sd,.hv),#toc2{display:none}}
+.seg button:disabled{opacity:.38;cursor:default}.ln{display:none;margin:-4px 16px 14px 20px;line-height:1.45}
+/* a small window has no room for contents beside the notes, and a phone no mouse to point with: say so */
+@media(max-width:679px){#toc2{display:none}}@media(max-width:679px) and (hover:hover){.ln.m{display:block}}@media(max-width:679px) and (hover:none){.seg.cn,.seg:is(.sd,.hv){display:none}.ln.p{display:block}}
 /* what belongs to the choice above it stands closer to it */
 .seg.cn{margin-bottom:9px}.seg:is(.sd,.hv){padding-left:32px}.seg:is(.sd,.hv) button{min-height:32px}
 .grip{position:absolute;inset-block:0;right:-5px;width:10px;cursor:col-resize;touch-action:none}.right .grip{right:auto;left:-5px}
@@ -85,7 +87,7 @@ body:has(#dock.m-left) .rail[data-side=left],body:has(#dock.m-right) .rail[data-
 #bar .ic{display:none}.play{gap:0!important}
 #where{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute);font-size:15px}
 .docked #bar :is(.play,#now,#laybtn){display:none}
-@media(min-width:1100px){
+@media(min-width:680px){
  .pin #toc{visibility:visible;transform:none;box-shadow:none}.pin:not(.right) #toc{left:0;right:auto}.pin.right:not(.open) #toc{transform:none;border-right:0;border-left:1px solid var(--line)}
  /* pointed at: the panel slides in, and the notes step aside for it */
  .open.push #toc{box-shadow:none}.open.push:not(.right),.pin:not(.right){--tp:var(--tocw)}.open.push.right,.pin.right,.pin.both{--tq:var(--tocw)}
