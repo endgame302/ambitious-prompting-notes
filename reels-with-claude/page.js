@@ -57,7 +57,7 @@ const measure=()=>{const h=rails.find(r=>!r.hidden).offsetHeight,gap=Math.min(12
  inPage=[0,...at,1];onRail=[0,...y,h];for(const d of dots)d.forEach((b,i)=>b.style.top=y[i]+'px');fill()};
 const fill=()=>{const h=onRail.at(-1),y=match(clamp(scrollY/far(),0,1),inPage,onRail);for(const r of rails)r.firstChild.style.transform=`scaleY(${y/h})`};
 /* a press that has just closed contents does nothing more */
-for(const r of rails)r.onclick=e=>{clearTimeout(wakeT);if(shut)return;if(!matchMedia('(hover:hover)').matches){openToc(r.dataset.side);return enter()}const b=e.target.closest('span');b?secs[b.dataset.i].scrollIntoView():scrollTo(0,far()*match(e.clientY-r.getBoundingClientRect().top,onRail,inPage))};
+for(const r of rails)r.onclick=e=>{clearTimeout(wakeT);if(shut)return;if(!matchMedia('(hover:hover)').matches)return openToc(r.dataset.side);const b=e.target.closest('span');b?secs[b.dataset.i].scrollIntoView():scrollTo(0,far()*match(e.clientY-r.getBoundingClientRect().top,onRail,inPage))};
 let cur=-1,tick=0;
 const spot=()=>{tick=0;let n=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)n=i});
  fill();
