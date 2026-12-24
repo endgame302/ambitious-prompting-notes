@@ -13,7 +13,7 @@ let peeking=false,closeT=0;
 const isPinned=()=>wide.matches&&root.classList.contains('pin');
 const openToc=(side,peek)=>{clearTimeout(closeT);root.classList.toggle('right',side==='right');root.classList.add('open');peeking=!!peek;tocbtn.setAttribute('aria-expanded','true')};
 const closeToc=()=>{root.classList.remove('open');peeking=false;tocbtn.setAttribute('aria-expanded','false')};
-const pin=on=>{closeToc();root.classList.toggle('pin',on);if(on)root.classList.remove('right');save('toc',on?'on':'off')};
+const pin=on=>{closeToc();root.classList.toggle('pin',on);if(on)root.classList.remove('right');save('toc',on?'on':'off');place()};
 hov.checked=load('hover')!=='off';hov.onchange=()=>save('hover',hov.checked?'on':'off');
 tocbtn.onclick=()=>{if(wide.matches)return pin(true);root.classList.contains('open')?closeToc():(openToc('left'),$('a',toc).focus({preventScroll:true}))};
 $('#tochide').onclick=()=>isPinned()?(pin(false),tocbtn.focus()):closeToc();
@@ -23,7 +23,7 @@ toc.addEventListener('pointerenter',()=>clearTimeout(closeT));
 toc.addEventListener('click',e=>{if(e.target.closest('a')&&!isPinned())closeToc()});
 document.addEventListener('pointerdown',e=>{if(root.classList.contains('open')&&!isPinned()&&!e.target.closest('#toc,#tocbtn'))closeToc()});
 wide.addEventListener('change',closeToc);
-const setW=w=>{w=clamp(Math.round(w),220,460);root.style.setProperty('--tocw',w+'px');save('tocw',w)};
+const setW=w=>{w=clamp(Math.round(w),220,460);root.style.setProperty('--tocw',w+'px');save('tocw',w);place()};
 const drag=(el,move,end)=>el.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button,a'))return;e.preventDefault();el.setPointerCapture(e.pointerId);root.classList.add('moving');const m=move(e),up=()=>{root.classList.remove('moving');el.removeEventListener('pointermove',m);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);end&&end()};el.addEventListener('pointermove',m);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
 const grip=$('#tocgrip');
 drag(grip,()=>ev=>setW(root.classList.contains('right')?innerWidth-ev.clientX:ev.clientX));
@@ -67,47 +67,114 @@ $('#q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase()
  for(const h of $$('h3',tr)){let x=h.nextElementSibling,any=false;while(x&&x.tagName==='P'){any=any||!x.hidden;x=x.nextElementSibling}h.hidden=!any}
  $('#qn').textContent=q?(n===1?'1 line':n+' lines'):''});
 
-/* ---------- video: YouTube's own player, opened in the page at the moment you choose.
-   Where a page can't hold it (a file on disk, or inside another site), the links simply open YouTube. */
+/* ---------- video
+   YouTube's own embed sits in the page from the start, so its picture and play button are there to click.
+   The player is one element that is moved around, never re-inserted, because that would restart the video:
+   over a picture in the notes, floating, docked to an edge, or in cinema view.
+   Where a page can't hold it (a file on disk, or inside another site), every link simply opens YouTube. */
 const canPlay=/^https?:$/.test(location.protocol)&&self===top;
-const pl=$('#pl'),stage=$('#stage'),msg=$('#plm'),plo=$('#plo'),plt=$('#plt');
-let player=null,ready=false,state=-1,want=0,tries=0,api=null,lineNow=null,tocNow=null,back=null,stallT=0;
+const home=$('#slot'),dock=$('#dock'),stage=$('#stage'),msg=$('#plm'),dktr=$('#dktr'),lay=$('#lay'),zone=$('#zone'),nowb=$('#now'),laybtn=$('#laybtn');
+const MODES=[['page','In the page'],['float','Floating'],['left','Dock left'],['right','Dock right'],['top','Dock top'],['bottom','Dock bottom'],['cinema','Cinema'],['full','Full screen']];
+let S={pref:'page',away:'',awayN:'',x:null,y:null,w:440,sw:400,bh:0};try{S={...S,...JSON.parse(load('video')||'{}')}}catch(e){}
+const keep=()=>save('video',JSON.stringify(S)),vw=()=>root.clientWidth,narrow=()=>vw()<760;
+let P=null,ready=false,state=-1,began=false,want=0,tries=0,api=null,stallT=0,slot=home,mode='page',auto=false,before='page',lineNow=null,tocNow=null;
+
 const getApi=()=>api=api||new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=()=>ok(window.YT);const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{api=null;no()};document.head.append(s)});
-const label=t=>{plo.href=ytUrl(t);const i=secs.findIndex(s=>s.dataset.a&&t>=+s.dataset.a&&t<+s.dataset.b);plt.textContent=clock(t)+(i<0?'':'  '+$('span',links[i]).textContent);
+const calm=()=>{clearTimeout(stallT);stallT=0};
+const note=t=>{$('#plmt').textContent=t;$('#plo').href=ytUrl(want);msg.hidden=!t;place()};
+const arm=()=>{if(stallT)return;stallT=setTimeout(()=>{stallT=0;if(state===1||state===2||state===0)return;if(document.hidden)return arm();note('YouTube hasn’t started the video. If an ad is playing, let it finish. Ad blockers and VPNs can cause this.')},10000)};
+
+/* go: start by itself. Without it the embed waits, showing YouTube's own picture and play button. */
+const mount=(t,go)=>{want=t;P=null;ready=began=false;state=-1;calm();msg.hidden=true;
+ const f=document.createElement('iframe');f.title='YouTube video: Sorry, But Your Claude Video Looks Boring';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;
+ f.src=`https://www.youtube.com/embed/${VID}?enablejsapi=1&playsinline=1&rel=0&start=${Math.floor(t)}${go?'&autoplay=1':''}&origin=${encodeURIComponent(location.origin)}`;
+ /* show the player before it loads: YouTube stalls, and picks a tiny picture, when it starts out hidden or without a size */
+ dock.hidden=false;place();stage.replaceChildren(f);if(go)arm();
+ getApi().then(YT=>{if(!f.isConnected)return;const mine=g=>e=>{if(f.isConnected)g(e)};const p=new YT.Player(f,{events:{
+  onReady:mine(()=>{P=p;ready=true;place();if(go&&state!==1)p.playVideo()}),
+  onStateChange:mine(e=>{state=e.data;if(state===1){began=true;tries=0;calm();msg.hidden=true}else if(state===-1||state===3)arm();else calm();ui();check()}),
+  onAutoplayBlocked:mine(()=>{calm();note('Your browser wants the first play to come from the video itself. Press its play button once.')}),
+  /* YouTube sometimes refuses at first. Try once more, then leave its own play button at the right moment. */
+  onError:mine(()=>{calm();if(began)return note('YouTube stopped the video.');tries++;
+   if(tries===1)mount(want,true);else if(tries===2){mount(want,false);note('YouTube didn’t start it by itself. Press the play button on the video.')}else note('YouTube won’t play the video here right now.')})}})}).catch(()=>{if(go)note('YouTube couldn’t load here.')})};
+
+const play=(t,spot)=>{want=t;msg.hidden=true;
+ if(spot){slot=spot;setMode('page',true)}
+ else{if(slot!==home&&mode==='page')slot=home;if(mode==='page'){if(S.pref!=='page')setMode(S.pref);else if(seen()<.3)setMode(away(),true)}}
+ if(ready&&began){P.seekTo(t,true);P.playVideo()}else{tries=0;mount(t,true)}
+ place();ui();label(t)};
+const toggle=()=>{if(!ready||!began)play(want);else state===1?P.pauseVideo():P.playVideo()};
+$('#plr').onclick=()=>{tries=0;mount(want,true)};
+
+/* pictures shaped like the video play in place; narrower ones start the player beside the notes */
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-t]');if(!a||!canPlay||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(lb.open)lb.close();
+ let spot=a.closest('#slot')?home:null;if(a.classList.contains('shot')&&S.pref==='page'){const r=a.getBoundingClientRect(),k=r.width/r.height;if(r.width>=340&&k>1.6&&k<1.95)spot=a}
+ play(+a.dataset.t,spot)});
+
+/* ---------- where the video sits */
+const away=()=>(narrow()?S.awayN:S.away)||(narrow()?'top':'float');
+const pad={l:0,r:0,t:0,b:0};
+const seen=()=>{const r=slot.getBoundingClientRect(),a=Math.max(r.top,pad.t+54),b=Math.min(r.bottom,innerHeight-pad.b);return r.height?Math.max(0,b-a)/r.height:0};
+/* the first line you can see, so a change of layout can put it back where it was */
+const anchor=()=>{const top=pad.t+58;for(const e of $$('main p,main h2,main h3,main h4,main li,main tr')){const r=e.getBoundingClientRect();if(r.height&&r.top>=top&&r.top<innerHeight)return [e,r.top]}return null};
+const place=()=>{if(dock.hidden)return;const st=dock.style,w=vw(),h=innerHeight,left=isPinned()?toc.offsetWidth:0,n=narrow();const p={l:0,r:0,t:0,b:0};
+ st.left=st.top=st.right=st.bottom=st.width='';stage.style.height='';
+ if(mode==='page'){const r=slot.getBoundingClientRect();st.left=r.left+scrollX+'px';st.top=r.top+scrollY+'px';st.width=r.width+'px';stage.style.height=r.height+'px'}
+ else if(mode==='float'){S.w=clamp(S.w,Math.min(356,w-16),w-16);st.width=S.w+'px';if(S.x!=null){st.left=clamp(S.x,8,Math.max(8,w-S.w-8))+'px';st.top=clamp(S.y,8,Math.max(8,h-dock.offsetHeight-8))+'px'}else{st.right=st.bottom='16px'}}
+ else if(mode==='left'||mode==='right'){const d=clamp(S.sw,n?210:300,n?w*.62:Math.max(300,w-left-400));st.width=d+'px';p[mode[0]]=d;st[mode]=mode==='left'?left+'px':'0'}
+ else if(mode==='top'||mode==='bottom'){const full=w-left,d=clamp(S.bh||(n?full*9/16:300),200,h*(n?.5:.62));st.left=left+'px';st.right='0';stage.style.height=d+'px';st[mode]='0';p[mode[0]]=dock.offsetHeight}
+ for(const k in p)if(p[k]!==pad[k]){pad[k]=p[k];root.style.setProperty('--d'+k,p[k]+'px')}};
+const setMode=(m,isAuto)=>{closeLay();if(m==='full'){const go=()=>stage.requestFullscreen&&stage.requestFullscreen().catch(()=>setMode('cinema'));return stage.requestFullscreen?go():setMode('cinema')}
+ if(m==='cinema'&&mode!=='cinema')before=mode;
+ const a=mode==='float'&&m==='page'||mode==='page'&&m==='float'?null:anchor();
+ mode=m;auto=!!isAuto;if(!isAuto&&m!=='cinema'){S.pref=m;if(m!=='page')narrow()?S.awayN=m:S.away=m;keep()}
+ dock.className='m-'+m+(narrow()?' n':'');root.classList.toggle('slim',narrow()&&(m==='left'||m==='right'));root.classList.toggle('dim',m==='cinema');if(m!=='page'&&m!=='float'&&m!=='cinema')fillLines();
+ place();place();if(a)scrollBy(0,a[0].getBoundingClientRect().top-Math.max(a[1],pad.t+70));ui();if(lineNow)follow(true)};
+/* scrolled away while it plays: move beside the notes, and return when its place is back in view */
+const check=()=>{if(dock.hidden)return;if(mode==='page'&&(state===1||state===3&&began)&&seen()<.3)setMode(away(),true);else if(auto&&mode!=='page'&&mode!=='cinema'&&seen()>.55)setMode('page',true)};
+let ct=0;addEventListener('scroll',()=>{ct=ct||requestAnimationFrame(()=>{ct=0;check()})},{passive:true});
+addEventListener('resize',()=>{dock.classList.toggle('n',narrow());root.classList.toggle('slim',narrow()&&(mode==='left'||mode==='right'));place();closeLay()});
+new ResizeObserver(()=>place()).observe($('main'));
+const goHome=()=>{setMode('page');if(seen()<.6)slot.scrollIntoView({block:'center'})};
+$('#dkback').onclick=()=>mode==='cinema'?setMode(before==='cinema'?'page':before,before!=='page'&&S.pref==='page'):goHome();
+$('#dkx').onclick=()=>{if(ready&&state===1)P.pauseVideo();S.pref='page';keep();setMode('page',true)};
+$('#dkplay').onclick=nowb.onclick=toggle;
+
+/* layout menu, shared by the top bar and the player's own bar */
+lay.innerHTML=MODES.map(([k,n])=>`<button type="button" role="menuitemradio" data-m="${k}"><i class="ic ${k}"></i>${n}</button>`).join('')+'<p>Drag the floating video by its bar, and drop it at a screen edge to dock it there. Keys: K play or pause, J and L ten seconds back or on, T contents.</p>';
+let layFrom=null;
+const closeLay=()=>{lay.hidden=true};
+const openLay=b=>{if(!lay.hidden&&layFrom===b)return closeLay();layFrom=b;lay.hidden=false;for(const x of $$('button',lay))x.setAttribute('aria-checked',x.dataset.m===mode);const r=b.getBoundingClientRect(),w=lay.offsetWidth,h=lay.offsetHeight;lay.style.left=clamp(r.right-w,8,innerWidth-w-8)+'px';lay.style.top=clamp(r.bottom+6+h>innerHeight?r.top-h-6:r.bottom+6,8,Math.max(8,innerHeight-h-8))+'px';$('[aria-checked=true]',lay)?.focus({preventScroll:true})};
+laybtn.onclick=()=>openLay(laybtn);$('#dklay').onclick=e=>openLay(e.currentTarget);
+lay.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;dock.hidden=false;if(!stage.firstChild)mount(want,false);m==='page'?(slot=slot.isConnected?slot:home,goHome()):setMode(m)};
+document.addEventListener('pointerdown',e=>{if(!lay.hidden&&!e.target.closest('#lay,#laybtn,#dklay'))closeLay()});
+
+/* move by the bar (drop at an edge to dock), resize from corners or the inner edge */
+const edgeAt=e=>e.clientX<26?'left':e.clientX>innerWidth-26?'right':e.clientY<20?'top':e.clientY>innerHeight-20?'bottom':'';
+let drop='';
+drag($('.dkbar'),e=>{const r=dock.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,sx=e.clientX,sy=e.clientY,dy=Math.min(e.clientY-r.top,40);let on=mode==='float';drop='';return ev=>{if(mode==='cinema')return;if(!on){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<10)return;on=true;setMode('float')}S.x=ev.clientX-dock.offsetWidth*fx;S.y=ev.clientY-dy;auto=false;place();drop=edgeAt(ev);zone.hidden=!drop;zone.className=drop}},()=>{zone.hidden=true;if(drop)setMode(drop);else if(mode==='float'){const r=dock.getBoundingClientRect();S.x=r.left;S.y=r.top;S.pref='float';S.away='float';keep()}drop=''});
+for(const h of $$('.rs'))drag(h,()=>{const r=dock.getBoundingClientRect(),L=/tl|bl/.test(h.className),T=/ tl| tr/.test(h.className);return ev=>{S.w=clamp(L?r.right-ev.clientX:ev.clientX-r.left,Math.min(356,innerWidth-16),innerWidth-16);dock.style.width=S.w+'px';S.x=L?r.right-S.w:r.left;S.y=T?r.bottom-dock.offsetHeight:r.top;place()}},keep);
+const grow=(x,y)=>{const left=isPinned()?toc.offsetWidth:0;if(mode==='left')S.sw=x-left;if(mode==='right')S.sw=innerWidth-x;const b=$('.dkbar').offsetHeight;if(mode==='top')S.bh=y-b;if(mode==='bottom')S.bh=innerHeight-y-b;S.sw=Math.max(210,S.sw);if(S.bh)S.bh=Math.max(200,S.bh);place()};
+drag($('#dkrs'),()=>ev=>grow(ev.clientX,ev.clientY),keep);
+$('#dkrs').addEventListener('keydown',e=>{const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(!d)return;e.preventDefault();const r=dock.getBoundingClientRect();grow((mode==='left'?r.right:r.left)+d[0],(mode==='top'?r.bottom:r.top)+d[1]);keep()});
+
+/* ---------- what's playing: chapter in the contents, line in the transcripts */
+const label=t=>{const i=secs.findIndex(s=>s.dataset.a&&t>=+s.dataset.a&&t<+s.dataset.b);$('#dkt').textContent=clock(t)+(i<0?'':'  '+$('span',links[i]).textContent);nowb.textContent=clock(t);
  if(tocNow!==i){if(links[tocNow])links[tocNow].classList.remove('on');if(links[i])links[i].classList.add('on');tocNow=i}};
-const start=t=>{want=t;player=null;ready=false;state=-1;msg.hidden=true;
- const f=document.createElement('iframe');f.title='YouTube video';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;
- f.src=`https://www.youtube.com/embed/${VID}?enablejsapi=1&playsinline=1&rel=0&autoplay=1&start=${Math.floor(t)}&origin=${encodeURIComponent(location.origin)}`;
- stage.replaceChildren(f);
- /* a player can also stall without reporting anything */
- clearTimeout(stallT);stallT=setTimeout(()=>{if(f.isConnected&&state!==1&&state!==2)msg.hidden=false},9000);
- getApi().then(YT=>{if(!f.isConnected)return;const p=new YT.Player(f,{events:{
-  onReady:()=>{if(!f.isConnected)return;player=p;ready=true;if(state!==1)p.playVideo()},
-  onStateChange:e=>{state=e.data;if(state===1){tries=0;msg.hidden=true}},
-  /* YouTube sometimes refuses the first try (150, 101) and accepts a fresh player */
-  onError:()=>{if(!f.isConnected)return;if(tries<2){tries++;setTimeout(()=>f.isConnected&&start(want),700*tries)}else msg.hidden=false}}})}).catch(()=>{})};
-const play=t=>{want=t;pl.hidden=false;fit();label(t);if(ready&&state>0&&player.seekTo){player.seekTo(t,true);player.playVideo()}else{tries=0;start(t)}};
-$('#plr').onclick=()=>{tries=0;start(want)};
-const stop=()=>{stage.replaceChildren();player=null;ready=false;state=-1;pl.hidden=true;if(lineNow)lineNow.p.classList.remove('now');lineNow=null;if(links[tocNow])links[tocNow].classList.remove('on');tocNow=null;if(back&&back.isConnected)back.focus({preventScroll:true})};
-$('#plx').onclick=stop;
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-t]');if(!a||!canPlay||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(lb.open)lb.close();back=a;play(+a.dataset.t)});
-setInterval(()=>{if(!ready||state!==1||!player.getCurrentTime)return;const t=player.getCurrentTime();want=t;label(t);
+const ui=()=>{const live=began||tries||!msg.hidden||state===3;$('.play').hidden=canPlay&&!!live;nowb.hidden=!live;for(const b of [nowb,$('#dkplay')])b.classList.toggle('on',state===1||state===3);root.classList.toggle('playing',state===1);home.classList.toggle('empty',mode!=='page'||slot!==home)};
+let twin=null;
+const fillLines=()=>{if(twin)return;twin=new Map();const f=document.createDocumentFragment();for(const l of lines){const p=document.createElement('p'),a=$('a',l.p).cloneNode(true),s=document.createElement('span');s.textContent=l.text;p.append(a,s);p.onclick=e=>{if(!e.target.closest('a')&&!String(getSelection()))a.click()};twin.set(l,p);f.append(p)}dktr.append(f);if(lineNow)twin.get(lineNow).classList.add('now')};
+const follow=now=>{for(const [b,p] of [[tr,lineNow.p],[dktr,twin&&twin.get(lineNow)]])if(p&&b.clientHeight&&(now||!b.matches(':hover,:focus-within')))b.scrollTop=p.offsetTop-b.clientHeight/2+p.offsetHeight/2};
+setInterval(()=>{if(!ready||state!==1||!P.getCurrentTime)return;const t=P.getCurrentTime();want=t;label(t);
  let n=null;for(const l of lines){if(l.t<=t+.2)n=l;else break}
- if(n===lineNow)return;if(lineNow)lineNow.p.classList.remove('now');lineNow=n;if(!n)return;n.p.classList.add('now');
- if(!tr.matches(':hover,:focus-within'))tr.scrollTop=n.p.offsetTop-tr.clientHeight/2},400);
+ if(n===lineNow)return;if(lineNow){lineNow.p.classList.remove('now');twin&&twin.get(lineNow).classList.remove('now')}lineNow=n;if(!n)return;n.p.classList.add('now');twin&&twin.get(n).classList.add('now');follow()},300);
 
-/* move it by its bar, resize it from any corner; place and size are remembered */
-let box=null;try{box=JSON.parse(load('player'))}catch(e){}
-const fit=()=>{const mw=innerWidth-16,w=clamp(box?box.w:460,Math.min(356,mw),mw);pl.style.width=w+'px';if(!box){pl.style.left=pl.style.top='';return}
- pl.style.right=pl.style.bottom='auto';pl.style.left=clamp(box.x,8,Math.max(8,innerWidth-w-8))+'px';pl.style.top=clamp(box.y,8,Math.max(8,innerHeight-pl.offsetHeight-8))+'px'};
-const hold=()=>{const r=pl.getBoundingClientRect();box={x:r.left,y:r.top,w:r.width};save('player',JSON.stringify(box))};
-drag($('.plbar'),e=>{const r=pl.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;return ev=>{box={x:ev.clientX-dx,y:ev.clientY-dy,w:r.width};fit()}},hold);
-for(const h of $$('.rs'))drag(h,()=>{const r=pl.getBoundingClientRect(),L=/tl|bl/.test(h.className),T=/ tl| tr/.test(h.className);return ev=>{const w=clamp(L?r.right-ev.clientX:ev.clientX-r.left,Math.min(356,innerWidth-16),innerWidth-16);pl.style.width=w+'px';const ht=pl.offsetHeight;box={w,x:L?r.right-w:r.left,y:T?r.bottom-ht:r.top};fit()}},hold);
-addEventListener('resize',()=>{if(!pl.hidden)fit()});
+if(canPlay){laybtn.hidden=false;const first=()=>{if(!stage.firstChild){mount(0,false);if(S.pref!=='page'&&!narrow())setMode(S.pref)}};document.readyState==='complete'?first():addEventListener('load',first)}
 
-/* ---------- keys: T contents, K play or pause, Esc closes what's open */
+/* ---------- keys: T contents, K play or pause, J and L ten seconds, Esc closes what's open */
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input:not([type=checkbox])'))return;const k=e.key.toLowerCase();
  if(k==='t'){wide.matches?pin(!isPinned()):tocbtn.click()}
- else if(k==='k'){if(!canPlay)return;if(!ready)play(want);else state===1?player.pauseVideo():player.playVideo()}
- else if(e.key==='Escape'&&!lb.open){if(root.classList.contains('open'))closeToc();else if(!pl.hidden)stop()}});
+ else if(k==='k'&&canPlay)toggle();
+ else if((k==='j'||k==='l')&&ready&&began)P.seekTo(Math.max(0,P.getCurrentTime()+(k==='j'?-10:10)),true);
+ else if(e.key==='Escape'&&!lb.open){if(!lay.hidden)closeLay();else if(root.classList.contains('open'))closeToc();else if(mode==='cinema')$('#dkback').click()}});
 }
