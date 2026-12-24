@@ -303,7 +303,7 @@ The rule on the slide is about where things come from. The ship that follows als
 | How it is shown | Close, bright and sharp | Far away, dark, with rain or mist in front |
 | How long you see it | One long look | A few seconds, then a new camera |
 
-There is a third lesson in how it ended. Twelve minutes after the car was given up, there was a better idea. Nobody spent the morning repairing something that was wrong from the start.
+How it ended is worth copying as well. Twelve minutes after the car was given up, there was a better idea. Nobody spent the morning repairing something that was wrong from the start.
 
 ## Collect real things first
 
