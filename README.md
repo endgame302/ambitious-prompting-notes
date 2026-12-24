@@ -8,6 +8,7 @@ Pictures are frames from the video. The video itself is streamed from YouTube, n
 
 ## More notes
 
+- [Storm film with Claude](https://endgame302.github.io/ambitious-prompting-notes/storm-film-with-claude/) (Claude Workflows): detailed notes on making a photoreal 3D film with Claude and Blender. A car scene that failed, seven steps, pictures to compare before and after, every prompt, every slide, a checklist, a glossary and the full transcript. Also [in Markdown](storm-film-with-claude/README.md).
 - [Reels with Claude](https://endgame302.github.io/ambitious-prompting-notes/reels-with-claude/) (Claude Workflows): detailed notes on making short vertical videos with Claude. Five rules, seven steps, every prompt, every slide, a checklist, a glossary and the full transcript. Also [in Markdown](reels-with-claude/README.md).
 - [Ambitious prompting, redesigned](https://endgame302.github.io/ambitious-prompting-notes/prompting-redesign/): the same video in a newer reading layout. It shares the `frames/` folder with the page above, and keeps its own reading progress and settings.
 - [“xQc is addicted”](https://endgame302.github.io/ambitious-prompting-notes/xqc-is-addicted/) (ThePrimeagen): a summary and six ideas about making a game with AI. Also [in Markdown](xqc-is-addicted/README.md).
