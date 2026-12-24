@@ -79,32 +79,85 @@ const count=()=>$('#cnt').textContent=`${boxes.filter(b=>b.checked).length} of $
 for(const b of boxes){const k=b.nextElementSibling.textContent;b.checked=!!done[k];b.onchange=()=>{b.checked?done[k]=1:delete done[k];save('checks',JSON.stringify(done));count()}}
 $('#reset').onclick=()=>{done={};boxes.forEach(b=>b.checked=false);save('checks','{}');count()};count();
 
-/* ---------- the preview window: any picture or slide, large, with the one before and after it */
-const lb=$('#lb'),lbi=$('#lbi'),lbs=$('#lbs'),lbt=$('#lbt'),behind=$$('main,#bar,#toc,.rail,.edge');
-const pics=$$('main a.shot').map(a=>({el:a,src:$('img',a).src,big:a.href,cap:a.dataset.cap,t:+a.dataset.at}));
-const slides=$$('.gal button').map(b=>{const s=$('img',b).src;return {el:b,src:s,big:s.replace('/frames/','/big/'),cap:$('span',b).textContent,t:+b.dataset.t}});
-let list=pics,at=0;
-const fresh=(it,n)=>{const i=new Image();i.onload=()=>{if(lb.open&&list[at]===it){lbi.src=it.big;scale()}};i.src=it.big;if(n)new Image().src=n.big};
-/* a picture with more in it than fits can be pressed again to see it at full size */
-const scale=()=>{const r=Math.min(lbs.clientWidth/lbi.naturalWidth,lbs.clientHeight/lbi.naturalHeight);lbs.classList.toggle('can',r<.85)};
-const show=i=>{at=(i+list.length)%list.length;const it=list[at];lbs.classList.remove('zoom');lbi.src=it.src;lbi.alt=it.cap;$('#lbc').textContent=it.cap;$('#lbk').textContent=`${list===pics?'Picture':'Slide'} ${at+1} of ${list.length}`;
- lbt.href=ytUrl(it.t);lbt.dataset.t=it.t;lbt.textContent='Play from '+clock(it.t);fresh(it,list[(at+1)%list.length])};
+/* ---------- the preview window: any picture or slide, large. Zoom, pan, scrub along the strip, or see them all */
+const lb=$('#lb'),lbi=$('#lbi'),lbs=$('#lbs'),lbt=$('#lbt'),film=$('#film'),wall=$('#wall'),behind=$$('main,#bar,#toc,.rail,.edge');
+const pic=(el,im,big,cap,t)=>{const s=el.closest('section'),src=im.src;return {el,src,big,cap,t,tiny:src.startsWith('data:')?src:src.replace('/frames/','/').replace('/img/','/img/t/'),r:im.getAttribute('width')/im.getAttribute('height'),part:s?$(`.toclist a[href="#${s.id}"] span`).textContent:'The finished reel'}};
+const pics=$$('main a.shot').map(a=>pic(a,$('img',a),a.href,a.dataset.cap,+a.dataset.at));
+const slides=$$('.gal button').map(b=>pic(b,$('img',b),$('img',b).src.replace('/frames/','/big/'),$('span',b).textContent,+b.dataset.t));
+let list=null,at=0,looked=false,opener=null,openedAt=0,loadT=0;
+
+/* zoom 1 fits the window. zx and zy are how far the picture's middle has been moved */
+const MOST=5;let z=1,zx=0,zy=0;
+const size=()=>{const it=list[at],W=lbs.clientWidth,H=lbs.clientHeight,w=Math.min(W,H*it.r);return [W,H,w,w/it.r]};
+const draw=()=>{const [W,H,w,h]=size(),mx=Math.max(0,(w*z-W)/2),my=Math.max(0,(h*z-H)/2);zx=clamp(zx,-mx,mx);zy=clamp(zy,-my,my);
+ lbi.style.transform=z===1?'':`translate(${zx}px,${zy}px) scale(${z})`;lbs.classList.toggle('zoomed',z>1);$('#zv').textContent=z===1?'Fit':(z<10?z.toFixed(1):z)+'×';$('#zr').value=Math.log(z)/Math.log(MOST)*100;$('#zo').disabled=z===1;$('#zi').disabled=z===MOST};
+/* the point x,y (from the middle of the window) stays under the finger or the mouse */
+const zoom=(v,x=0,y=0)=>{v=clamp(v,1,MOST);if(v<1.02)v=1;const k=v/z;zx=x-(x-zx)*k;zy=y-(y-zy)*k;z=v;draw()};
+
+/* a small copy at once, the full one when you stop on it, so scrubbing stays quick */
+const show=i=>{at=(i+list.length)%list.length;looked=true;const it=list[at],own=$('img',it.el);z=1;zx=zy=0;
+ lbi.src=it.full?it.big:own.complete&&own.naturalWidth?it.src:it.tiny;lbi.alt=it.cap;draw();
+ clearTimeout(loadT);const get=(p,n)=>{const m=new Image();m.onload=()=>{p.full=true;if(n)n(p.big)};m.onerror=()=>n&&n(p.src);m.src=p.big};
+ if(!it.full)loadT=setTimeout(()=>get(it,s=>{if(list[at]===it)lbi.src=s;const nx=list[(at+1)%list.length];if(!nx.full)get(nx)}),110);
+ $('#lbc').textContent=it.cap;$('#lbk').innerHTML=`<b>${at+1} of ${list.length}</b> <span></span>`;$('#lbk span').textContent=it.part;
+ lbt.href=ytUrl(it.t);lbt.dataset.t=it.t;lbt.textContent='Play from '+clock(it.t);
+ film.style.setProperty('--at',(at+.5)/list.length);film.setAttribute('aria-valuenow',at+1);film.setAttribute('aria-valuetext',`${at+1} of ${list.length}: ${it.cap}`)};
+const use=set=>{if(list===set)return;list=set;at=0;film.setAttribute('aria-valuemax',set.length);film.replaceChildren(...set.map(p=>{const m=new Image();m.src=p.tiny;m.alt='';m.draggable=false;return m}),document.createElement('i'))};
+
+/* the gallery: everything at once, part by part */
+const tiles=()=>{wall.replaceChildren();const tabs=document.createElement('div');tabs.className='tabs';
+ for(const [set,n] of [[pics,'In the notes'],[slides,'Every slide']]){const b=document.createElement('button');b.type='button';b.textContent=`${n} (${set.length})`;b.setAttribute('aria-pressed',set===list);b.onclick=()=>{use(set);tiles();$('.tabs [aria-pressed=true]',wall).focus()};tabs.append(b)}
+ wall.append(tabs);let part,box;
+ list.forEach((p,i)=>{if(p.part!==part){part=p.part;const h=document.createElement('h3');h.textContent=part;box=document.createElement('div');box.className='tiles';wall.append(h,box)}
+  const b=document.createElement('button'),m=new Image();b.type='button';b.className='tile';b.dataset.i=i;b.dataset.t=p.t;b.title=p.cap;b.style.setProperty('--r',p.r);m.loading='lazy';m.src=p.tiny;m.alt=p.cap;b.append(m);box.append(b)});wall.scrollTop=0};
+const setWall=on=>{lb.classList.toggle('all',on);$('#lbg').textContent=on?'Back':'Gallery';$('#lbg').hidden=on&&!looked;hideHp();if(!on)return;tiles();$('#lbk').innerHTML='<b>Gallery</b>';const t=looked&&$(`.tile[data-i="${at}"]`,wall);if(t){t.scrollIntoView({block:'center'});t.focus({preventScroll:true})}else $('button',wall).focus({preventScroll:true})};
+
 /* not a modal dialog: the video has to stay usable beside the picture */
-const view=(set,el)=>{list=set;closeLay();closePv();if(!isPinned())closeToc(false);lb.show();root.classList.add('viewing');for(const e of behind)e.inert=true;show(set.findIndex(p=>p.el===el));lb.focus()};
-$('#lbp').onclick=()=>show(at-1);$('#lbn').onclick=()=>show(at+1);$('#lbx').onclick=()=>lb.close();
-lbi.onclick=e=>{if(!lbs.classList.contains('can')&&!lbs.classList.contains('zoom'))return;const r=lbi.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
- if(lbs.classList.toggle('zoom'))lbs.scrollTo(lbi.offsetWidth*x-lbs.clientWidth/2,lbi.offsetHeight*y-lbs.clientHeight/2)};
-lbi.onload=()=>scale();addEventListener('resize',()=>lb.open&&scale());
-addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&lb.open&&lay.hidden&&!e.target.closest('#dock')&&!lbs.classList.contains('zoom')){e.preventDefault();show(at+d)}});
-let sx=null;lbs.addEventListener('touchstart',e=>{sx=e.touches.length===1&&!lbs.classList.contains('zoom')?e.touches[0].clientX:null},{passive:true});
-lbs.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)show(at+(d<0?1:-1))});
+const openLb=()=>{opener=document.activeElement;openedAt=performance.now();closeLay();closePv();if(!isPinned())closeToc(false);looked=false;lb.show();root.classList.add('viewing');for(const e of behind)e.inert=true};
+const view=(set,el)=>{openLb();use(set);setWall(false);show(set.findIndex(p=>p.el===el));lb.focus()};
+const gallery=()=>{if(!lb.open){openLb();use(pics)}setWall(true)};
+$('#lbp').onclick=()=>show(at-1);$('#lbn').onclick=()=>show(at+1);$('#lbx').onclick=()=>lb.close();$('#seeall').onclick=gallery;
+$('#lbg').onclick=()=>{if(!lb.classList.contains('all'))return gallery();setWall(false);show(at);lb.focus()};
+$('#zi').onclick=()=>zoom(z*1.5);$('#zo').onclick=()=>zoom(z/1.5);$('#zv').onclick=()=>zoom(1);$('#zr').oninput=e=>zoom(MOST**(e.target.value/100));
+
+/* wheel or pinch to zoom, drag to move. A press zooms in and out with a mouse; on a touch screen it takes a double tap, and a swipe goes on */
+const from=e=>{const r=lbs.getBoundingClientRect();return [e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2]};
+lbs.addEventListener('wheel',e=>{e.preventDefault();if(!e.ctrlKey&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){zx-=e.deltaX;return draw()}zoom(z*Math.exp(-e.deltaY*(e.deltaMode?24:1)*(e.ctrlKey?.012:.0022)),...from(e))},{passive:false});
+const pts=new Map;let go0=null,moved=false,pinched=false,tapAt=0;
+lbs.onpointerdown=e=>{if(e.button)return;e.preventDefault();lb.focus({preventScroll:true});lbs.setPointerCapture(e.pointerId);const p=from(e);pts.set(e.pointerId,p);if(pts.size===1){go0=p;moved=pinched=false}else pinched=true};
+lbs.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const n=from(e);pts.set(e.pointerId,n);
+ if(pts.size===2){const q=[...pts].find(([k])=>k!==e.pointerId)[1],d=p=>Math.max(1,Math.hypot(p[0]-q[0],p[1]-q[1]));zx+=(n[0]-o[0])/2;zy+=(n[1]-o[1])/2;return zoom(z*d(n)/d(o),(n[0]+q[0])/2,(n[1]+q[1])/2)}
+ if(!moved&&Math.hypot(n[0]-go0[0],n[1]-go0[1])<6)return;moved=true;if(z>1){lbs.classList.add('held');zx+=n[0]-o[0];zy+=n[1]-o[1];draw()}};
+lbs.onpointerup=lbs.onpointercancel=e=>{const o=pts.get(e.pointerId);if(!o)return;pts.delete(e.pointerId);lbs.classList.remove('held');if(pts.size||pinched||e.type==='pointercancel')return;const mouse=e.pointerType==='mouse',[,,w,h]=size();
+ if(moved){const dx=o[0]-go0[0],dy=o[1]-go0[1];if(z===1&&!mouse&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(at+(dx<0?1:-1));return}
+ if(z===1&&(Math.abs(o[0])>w/2||Math.abs(o[1])>h/2))return;if(!mouse&&e.timeStamp-tapAt>330){tapAt=e.timeStamp;return}tapAt=0;zoom(z>1?1:2.5,...o)};
+new ResizeObserver(()=>{if(lb.open&&looked&&!lb.classList.contains('all'))draw()}).observe(lbs);
+
+/* the strip: every picture side by side, and dragging along it runs through them */
+let scrub=false;const pick=e=>{const r=film.getBoundingClientRect(),i=clamp(Math.floor((e.clientX-r.left)/r.width*list.length),0,list.length-1);if(i!==at||!looked)show(i)};
+film.onpointerdown=e=>{if(e.button)return;e.preventDefault();lb.focus({preventScroll:true});film.setPointerCapture(e.pointerId);scrub=true;pick(e)};film.onpointermove=e=>scrub&&pick(e);film.onpointerup=film.onpointercancel=()=>scrub=false;
+
+addEventListener('keydown',e=>{if(!lb.open||!lay.hidden||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('#dock')||e.target.id==='zr')return;const k=e.key,d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[k];
+ if(lb.classList.contains('all')){const t=e.target.closest('.tile'),n=t&&/Left|Right/.test(k)&&$(`.tile[data-i="${+t.dataset.i+d}"]`,wall);if(n){e.preventDefault();n.focus()}return}
+ if(d){e.preventDefault();if(z>1){/Left|Right/.test(k)?zx-=d*90:zy-=d*90;draw()}else if(/Left|Right/.test(k))show(at+d)}
+ else if(k==='Home'||k==='End'){e.preventDefault();show(k==='Home'?0:list.length-1)}
+ else if(k==='+'||k==='=')zoom(z*1.5);else if(k==='-')zoom(z/1.5);else if(k==='0')zoom(1)});
 /* closing goes back to the picture you were looking at */
-lb.addEventListener('close',()=>{root.classList.remove('viewing');for(const e of behind)e.inert=false;const b=list[at].el,d=b.closest('details:not([open])'),off=b.closest('.nopics'),f=d?$('summary',d):off&&list===pics?$('.ptog',off)||picbtn:b;f.focus({preventScroll:true});f.scrollIntoView({block:'nearest'});check()});
+lb.addEventListener('close',()=>{root.classList.remove('viewing');lb.classList.remove('all');hideHp();clearTimeout(loadT);for(const e of behind)e.inert=false;check();
+ if(!looked)return (opener&&opener.isConnected&&opener!==document.body?opener:picbtn).focus({preventScroll:true});
+ const b=list[at].el,d=b.closest('details:not([open])'),o=b.closest('.nopics'),f=d?$('summary',d):o&&list===pics?$('.ptog',o)||picbtn:b;f.focus({preventScroll:true});f.scrollIntoView({block:'nearest'})});
+
+/* pointing at a picture offers its video, in the corner */
+const hp=$('#hp');let hot=null;const hideHp=()=>{hp.hidden=true;hot=null};
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||e.target.closest('#hp'))return;const s=e.target.closest('a.shot,.gal button,.tile');if(s===hot)return;hideHp();if(!s||pts.size)return;
+ const r=$('img',s).getBoundingClientRect(),y=Math.min(r.bottom,innerHeight-pad.b)-50,top=lb.open?lb.getBoundingClientRect().top+48:pad.t+58;if(y<top||r.width<64)return;
+ const t=+(s.dataset.at||s.dataset.t);hot=s;hp.href=ytUrl(t);hp.dataset.t=t;hp.title='Play from '+clock(t);hp.style.left=r.right-50+'px';hp.style.top=y+'px';hp.hidden=false});
+addEventListener('scroll',hideHp,{passive:true,capture:true});root.addEventListener('pointerleave',hideHp);
 
 /* ---------- pictures on or off: everywhere, or in one part */
 const pv=$('#pv'),picbtn=$('#picbtn'),parts=[[$('#top'),'At the top'],...$$('main>section').filter(s=>$('.shot',s)).map(s=>[s,$(`.toclist a[href="#${s.id}"] span`).textContent])];
 let off=new Set;try{off=new Set(JSON.parse(load('pics'))||[])}catch(e){}
-pv.innerHTML='<label class="all"><input type="checkbox" id="pall"> <span>All pictures</span></label><div class="each">'+parts.map(([s,n])=>`<label><input type="checkbox" data-part="${s.id}"> <span>${n}</span></label>`).join('')+'</div><label class="all"><input type="checkbox" id="pgo"> <span>Play buttons by the pictures</span></label>';
+pv.innerHTML='<button type="button" id="pgal">Open the gallery</button><label class="all"><input type="checkbox" id="pall"> <span>All pictures</span></label><div class="each">'+parts.map(([s,n])=>`<label><input type="checkbox" data-part="${s.id}"> <span>${n}</span></label>`).join('')+'</div><label class="all"><input type="checkbox" id="pgo"> <span>Play buttons by the pictures</span></label>';
 for(const [s] of parts){const l=$('.lab',s);if(!l)continue;const b=document.createElement('button');b.type='button';b.className='ptog';b.onclick=()=>setPics([s.id],off.has(s.id),b);l.append(b)}
 const paint=()=>{for(const [s] of parts){const o=off.has(s.id),b=$('.ptog',s);s.classList.toggle('nopics',o);if(b)b.textContent=o?'Show pictures':'Hide pictures';$(`[data-part="${s.id}"]`,pv).checked=!o}
  const all=$('#pall');all.checked=!off.size;all.indeterminate=!!off.size&&off.size<parts.length};
@@ -115,8 +168,9 @@ const allPics=on=>setPics(parts.map(p=>p[0].id),on);
 const pgo=$('#pgo');pgo.checked=load('plays')!=='off';root.classList.toggle('noplay',!pgo.checked);
 pgo.onchange=()=>steady(()=>{root.classList.toggle('noplay',!pgo.checked);save('plays',pgo.checked?'on':'off')});
 $('#pall').onchange=e=>allPics(e.target.checked);for(const i of $$('[data-part]',pv))i.onchange=()=>setPics([i.dataset.part],i.checked);
+$('#pgal').onclick=()=>{closePv();gallery()};
 const closePv=()=>{if(pv.hidden)return;const had=pv.contains(document.activeElement);pv.hidden=true;picbtn.setAttribute('aria-expanded','false');if(had)picbtn.focus({preventScroll:true})};
-picbtn.onclick=()=>{if(!pv.hidden)return closePv();closeLay();pv.hidden=false;picbtn.setAttribute('aria-expanded','true');const r=picbtn.getBoundingClientRect();pv.style.top=r.bottom+6+'px';pv.style.left=clamp(r.right-pv.offsetWidth,8,innerWidth-pv.offsetWidth-8)+'px';$('#pall').focus({preventScroll:true})};
+picbtn.onclick=()=>{if(!pv.hidden)return closePv();closeLay();pv.hidden=false;picbtn.setAttribute('aria-expanded','true');const r=picbtn.getBoundingClientRect();pv.style.top=r.bottom+6+'px';pv.style.left=clamp(r.right-pv.offsetWidth,8,innerWidth-pv.offsetWidth-8)+'px';$('#pgal').focus({preventScroll:true})};
 document.addEventListener('pointerdown',e=>{if(!pv.hidden&&!e.target.closest('#pv,#picbtn')){closePv();ifLost(()=>picbtn.focus({preventScroll:true}))}});
 
 /* ---------- transcript search */
@@ -166,7 +220,9 @@ const toggle=()=>{if(!ready||!began)play(want);else state===1?P.pauseVideo():P.p
 $('#plr').onclick=()=>{tries=0;mount(want,true)};
 
 /* a picture opens large; a time or a play button starts the video, and the picture stays */
-document.addEventListener('click',e=>{if(lb.open&&!e.target.closest('#lb,#dock,#lay')){e.preventDefault();return lb.close()}
+document.addEventListener('click',e=>{/* the press that opened the window is not a press outside it */
+ if(lb.open&&e.timeStamp>openedAt&&!e.composedPath().some(n=>n.matches?.('#lb,#dock,#lay,#hp'))){e.preventDefault();return lb.close()}
+ const w=e.target.closest('.tile');if(w){setWall(false);show(+w.dataset.i);return lb.focus()}
  const g=e.target.closest('.gal button');if(g)return view(slides,g);if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  const s=e.target.closest('a.shot');if(s){e.preventDefault();return view(pics,s)}
  const a=e.target.closest('a[data-t]');if(!a||!canPlay)return;e.preventDefault();if(a.closest('#slot')&&mode!=='page')setMode('page',true);play(+a.dataset.t)});
@@ -206,7 +262,7 @@ $('#dkx').onclick=()=>{if(ready&&state===1)P.pauseVideo();S.pref='page';keep();s
 $('#dkplay').onclick=nowb.onclick=toggle;
 
 /* layout menu, shared by the top bar and the player's own bar */
-lay.innerHTML=MODES.map(([k,n])=>`<button type="button" role="menuitemradio" data-m="${k}"><i class="ic ${k}"></i>${n}</button>`).join('')+'<p>Drag the floating video by its bar, and drop it at a screen edge to dock it there. Keys: K play or pause, J and L ten seconds back or on, T contents, P pictures.</p><label class="ks" for="keys"><input type="checkbox" id="keys" checked> <span>Single-key shortcuts</span></label>';
+lay.innerHTML=MODES.map(([k,n])=>`<button type="button" role="menuitemradio" data-m="${k}"><i class="ic ${k}"></i>${n}</button>`).join('')+'<p>Drag the floating video by its bar, and drop it at a screen edge to dock it there. Keys: K play or pause, J and L ten seconds back or on, T contents, P pictures on or off, G gallery.</p><label class="ks" for="keys"><input type="checkbox" id="keys" checked> <span>Single-key shortcuts</span></label>';
 const keys=$('#keys'),dklay=$('#dklay');keys.checked=load('keys')!=='off';keys.onchange=()=>save('keys',keys.checked?'on':'off');
 let layFrom=null;
 /* cinema covers the top bar, and some layouts hide one of the two buttons */
@@ -244,12 +300,13 @@ setInterval(()=>{if(!ready||state!==1||!P.getCurrentTime)return;const t=P.getCur
 paint();
 if(canPlay){laybtn.hidden=false;const first=()=>{if(!stage.firstChild){mount(0,false);if(S.pref!=='page'&&!narrow())setMode(S.pref)}};document.readyState==='complete'?first():addEventListener('load',first)}
 
-/* ---------- keys: T contents, P pictures, K play or pause, J and L ten seconds (all can be switched off), Esc closes what's open */
+/* ---------- keys: T contents, P pictures, G gallery, K play or pause, J and L ten seconds (all can be switched off), Esc closes what's open */
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='Escape'){if(!lay.hidden){closeLay();layBack()}else if(!pv.hidden)closePv();else if(mode==='cinema')$('#dkback').click();else if(lb.open)lb.close();else if(root.classList.contains('open'))closeToc();return}
  if(!keys.checked||e.target.matches('input:not([type=checkbox])'))return;const k=e.key.toLowerCase();
  if(k==='t'){if(!lb.open)wide.matches?pin(!isPinned()):tocbtn.click()}
- else if(k==='p')allPics(off.size>0);
+ else if(k==='p'){if(!lb.open)allPics(off.size>0)}
+ else if(k==='g')lb.open?$('#lbg').click():gallery();
  else if(k==='k'&&canPlay)toggle();
  else if((k==='j'||k==='l')&&ready&&began)P.seekTo(Math.max(0,P.getCurrentTime()+(k==='j'?-10:10)),true)});
 }
