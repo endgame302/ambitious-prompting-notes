@@ -48,6 +48,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .toclist a.on:not([aria-current]) time{color:var(--saf)}
 .tocfoot{padding:10px 16px 10px 20px;border-top:1px solid var(--line);font-size:15px;line-height:1.35;color:var(--mute)}.tocfoot label{display:flex;gap:10px;align-items:center;margin-top:9px;cursor:pointer}
 .seg{display:flex;align-items:center;gap:5px}.seg span{margin-right:auto}.seg button{min-height:34px;padding:0 9px;border:1px solid var(--line);border-radius:7px;background:none;color:var(--soft)}@media(hover:none){.seg button{min-height:42px;padding:0 13px}}.seg button:hover{border-color:var(--mute)}.seg [aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--dark);font-weight:650}
+.tocfoot .nw{display:flex;align-items:center;gap:14px;margin-top:9px;min-height:30px}.nw label{display:block!important;margin:0!important;white-space:nowrap}.nw input{flex:1;width:0;margin:0;accent-color:var(--cream);cursor:pointer}
 @media(hover:none){.tocfoot label{display:none}}
 input[type=checkbox]{accent-color:var(--cream);width:18px;height:18px;flex:none;margin:0}
 .grip{position:absolute;inset-block:0;right:-5px;width:10px;cursor:col-resize;touch-action:none}.right .grip{right:auto;left:-5px}
@@ -87,7 +88,10 @@ body:has(#dock.m-left) .rail[data-side=left],body:has(#dock.m-right) .rail[data-
 }
 
 /* ---- page frame */
-main{container-type:inline-size;background:var(--bg)}
+main{container-type:inline-size;background:var(--bg);width:min(100%,var(--nw,100%));margin-inline:auto}
+/* the handles beside the notes: pull either one, and both sides move */
+.wd{position:fixed;z-index:19;top:calc(var(--dt) + 54px);bottom:var(--db);width:12px;cursor:col-resize;touch-action:none}.wd::after{content:"";position:absolute;inset:0;margin:auto;width:4px;height:54px;border-radius:4px;background:var(--dim);opacity:.75;transition:height .15s}.wd:hover::after,.wd.held::after{height:96px;background:var(--saf);opacity:1}
+@media(hover:none){.wd{display:none}}
 main>*{padding-inline:var(--pad)}
 section{padding-top:var(--sp);scroll-margin-top:-14px}
 section>header,.cover header{padding-left:var(--tm)}
@@ -229,7 +233,7 @@ mark{background:#ffb6487a;color:inherit;border-radius:4px;padding:0 .18em;box-de
 
 /* ---- overview and reference */
 /* where the story ends, the ground gets darker */
-.back{background:var(--deep);margin-top:clamp(80px,10cqi,130px);padding-block:clamp(56px,7cqi,84px) 80px}.back section{padding-top:64px}.back section>header{margin-bottom:18px}
+.back{background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax);margin-top:clamp(80px,10cqi,130px);padding-block:clamp(56px,7cqi,84px) 80px}.back section{padding-top:64px}.back section>header{margin-bottom:18px}
 .look{padding-left:0}.look p{max-width:var(--read);margin-top:14px;color:var(--soft)}.back .ref h2{font-size:clamp(28px,3.7cqi,40px)}
 .ref>header,.ref .in{padding-left:0;margin-left:0}.ref .in{margin-top:22px}#overview .in{max-width:1080px}
 .ideas{columns:2;column-gap:44px;margin-top:20px}.ideas li{break-inside:avoid}.ideas a{display:block;padding:12px 0;border-top:1px solid var(--line);text-decoration:none}.ideas b{display:block;font-size:21px;line-height:1.25;font-stretch:86%;letter-spacing:-.01em}.ideas span{font-size:15px;color:var(--mute)}.ideas a:hover b{text-decoration:underline;text-decoration-color:var(--saf);text-underline-offset:.2em}

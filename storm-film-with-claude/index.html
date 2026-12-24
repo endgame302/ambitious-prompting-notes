@@ -23,6 +23,7 @@
   <div class="tocfoot">
     <div class="seg" role="group" aria-label="Which side the rail is on"><span>Rail</span><button type="button" data-rail="left">Left</button><button type="button" data-rail="right">Right</button><button type="button" data-rail="both">Both</button></div>
     <label for="hov"><input type="checkbox" id="hov" checked> <span>Hover it to open contents</span></label>
+    <div class="nw"><label for="nw">Notes width</label><input id="nw" type="range" min="0" max="100" value="100"></div>
   </div>
   <div class="grip" id="tocgrip" role="separator" aria-orientation="vertical" aria-label="Resize contents" tabindex="0"></div>
 </nav>
@@ -30,6 +31,8 @@
 <div class="edge" data-side="right" aria-hidden="true"></div>
 <div class="rail" data-side="left" aria-hidden="true"></div>
 <div class="rail" data-side="right" aria-hidden="true"></div>
+<div class="wd" aria-hidden="true" title="Pull to change the width of the notes. Double-click: edge to edge"></div>
+<div class="wd" aria-hidden="true" title="Pull to change the width of the notes. Double-click: edge to edge"></div>
 
 <div id="bar">
   <button id="tocbtn" type="button" aria-controls="toc" aria-expanded="false"><i class="ic list" aria-hidden="true"></i><span>Contents</span></button>

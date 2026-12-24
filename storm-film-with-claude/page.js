@@ -80,7 +80,7 @@ for(const b of boxes){const k=b.nextElementSibling.textContent;b.checked=!!done[
 $('#reset').onclick=()=>{done={};boxes.forEach(b=>b.checked=false);save('checks','{}');count()};count();
 
 /* ---------- the preview window: any picture or slide, large. Zoom, pan, scrub along the strip, or see them all */
-const lb=$('#lb'),lbi=$('#lbi'),lbs=$('#lbs'),lbt=$('#lbt'),film=$('#film'),trk=$('#trk'),sbar=$('#sbar'),wall=$('#wall'),behind=$$('main,#bar,#toc,.rail,.edge');
+const lb=$('#lb'),lbi=$('#lbi'),lbs=$('#lbs'),lbt=$('#lbt'),film=$('#film'),trk=$('#trk'),sbar=$('#sbar'),wall=$('#wall'),behind=$$('main,#bar,#toc,.rail,.edge,.wd');
 const pic=(el,im,big,cap,t)=>{const s=el.closest('section'),src=im.src;return {el,src,big,cap,t,tiny:src.startsWith('data:')?src:src.replace('/frames/','/').replace('/img/','/img/t/'),r:im.getAttribute('width')/im.getAttribute('height'),part:s?$(`.toclist a[href="#${s.id}"] span`).textContent:TOP}};
 /* the six small ones at the top are the six at the end, so they count once */
 const pics=$$('main a.shot:not(.again)').map(a=>pic(a,$('img',a),a.href,a.dataset.cap,+a.dataset.at));
@@ -186,6 +186,22 @@ const closePv=()=>{if(pv.hidden)return;const had=pv.contains(document.activeElem
 picbtn.onclick=()=>{if(!pv.hidden)return closePv();closeLay();pv.hidden=false;picbtn.setAttribute('aria-expanded','true');const r=picbtn.getBoundingClientRect();pv.style.top=r.bottom+6+'px';pv.style.left=clamp(r.right-pv.offsetWidth,8,innerWidth-pv.offsetWidth-8)+'px';$('#pgal').focus({preventScroll:true})};
 document.addEventListener('pointerdown',e=>{if(!pv.hidden&&!e.target.closest('#pv,#picbtn')){closePv();ifLost(()=>picbtn.focus({preventScroll:true}))}});
 
+/* ---------- how wide the notes are: pull either side, or use the slider under the contents. All the way out is edge to edge */
+const main=$('main'),sides=$$('.wd'),nw=$('#nw'),LEAST=520;let NW=+load('width')||0;
+const room=()=>{const b=getComputedStyle(document.body);return document.body.clientWidth-parseFloat(b.paddingLeft)-parseFloat(b.paddingRight)};
+const showW=()=>{const R=room(),r=main.getBoundingClientRect(),p=parseFloat(getComputedStyle($('#overview')).paddingLeft),few=R<760;
+ sides[0].style.left=r.left+p-20+'px';sides[1].style.left=r.right-p+8+'px';for(const e of [...sides,nw.parentNode])e.hidden=few;
+ const all=!NW||NW>=R;nw.value=all?100:(NW-LEAST)/(R-LEAST)*100;nw.setAttribute('aria-valuetext',all?'Edge to edge':NW+' pixels')};
+const putW=w=>{const R=room();NW=w>=R-8?0:Math.round(clamp(w,LEAST,R));root.style.setProperty('--nw',NW?NW+'px':'100%');showW()};
+/* the line you were reading stays where it was, however the page gets longer or shorter around it */
+const hold=()=>{const a=anchor();return w=>{putW(w);if(a)scrollBy(0,a[0].getBoundingClientRect().top-a[1])}};
+const keepW=()=>save('width',NW);
+for(const [i,h] of sides.entries()){drag(h,e=>{const set=hold(),r=main.getBoundingClientRect(),mid=(r.left+r.right)/2,off=i?r.right-e.clientX:e.clientX-r.left;h.classList.add('held');
+  return ev=>set(2*((i?ev.clientX-mid:mid-ev.clientX)+off))},()=>{h.classList.remove('held');keepW()});
+ h.ondblclick=()=>{hold()(1e5);keepW()}}
+let sliding=null;nw.oninput=()=>{sliding=sliding||hold();const R=room();sliding(+nw.value>=99?1e5:LEAST+(R-LEAST)*nw.value/100)};nw.onchange=()=>{sliding=null;keepW()};
+if(NW)root.style.setProperty('--nw',NW+'px');
+
 /* ---------- transcript search */
 const tr=$('#tr'),lines=$$('p[data-s]',tr).map(p=>({p,t:+p.dataset.s,s:$('span',p),text:$('span',p).textContent}));
 $('#q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase().replace(/'/g,'’');let n=0;
@@ -268,7 +284,7 @@ const setMode=(m,isAuto)=>{closeLay();if(lb.open&&m==='page')lb.close();if(m==='
 const check=()=>{if(dock.hidden||lb.open)return;if(mode==='page'&&(state===1||state===3&&began)&&seen()<.3)setMode(away(),true);else if(auto&&mode!=='page'&&mode!=='cinema'&&seen()>.55)setMode('page',true)};
 let ct=0;addEventListener('scroll',()=>{ct=ct||requestAnimationFrame(()=>{ct=0;check()})},{passive:true});
 addEventListener('resize',()=>{dock.classList.toggle('n',narrow());fit();place();closeLay()});
-new ResizeObserver(()=>place()).observe($('main'));
+{const o=new ResizeObserver(()=>{showW();place()});o.observe(main);o.observe(document.body)}
 const goHome=()=>{setMode('page');if(seen()<.6)home.scrollIntoView({block:'center'})};
 $('#dkback').onclick=()=>mode==='cinema'?setMode(before==='cinema'?'page':before,before!=='page'&&S.pref==='page'):goHome();
 $('#dkx').onclick=()=>{if(ready&&state===1)P.pauseVideo();S.pref='page';keep();setMode('page',true)};
