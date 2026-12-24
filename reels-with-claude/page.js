@@ -7,28 +7,50 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const ytUrl=t=>`https://www.youtube.com/watch?v=${VID}&t=${Math.floor(t)}s`;
 
-/* ---------- contents: pinned, a drawer, or opened from the side whose rail you hover */
-const toc=$('#toc'),tocbtn=$('#tocbtn'),wide=matchMedia('(min-width:1100px)'),hov=$('#hov');
-let peeking=false,closeT=0,shut=false;
+/* ---------- contents: part of the page on the left, the right or both sides; a drawer on small screens; or opened from the side whose rail you point at, on top of the notes or beside them */
+const toc=$('#toc'),tocbtn=$('#tocbtn'),tochide=$('#tochide'),wide=matchMedia('(min-width:1100px)'),one=(v,L)=>L.includes(v)?v:L[0];
+let peeking=false,home0=null,closeT=0,shut=false,toc2=null,links2=[],side=one(load('side'),['left','right','both']),onHover=one(load('hover'),['over','room','off']);
 const isPinned=()=>wide.matches&&root.classList.contains('pin');
-const openToc=(side,peek)=>{clearTimeout(closeT);closeT=0;const r=side==='right';
- /* put it behind the right edge first, unseen, or it would slide in across the page from the other side */
- if(root.classList.contains('right')!==r){toc.style.transition='none';root.classList.remove('open');root.classList.toggle('right',r);toc.offsetWidth;toc.style.transition=''}
- root.classList.add('open');peeking=!!peek;tocbtn.setAttribute('aria-expanded','true')};
+/* two panels only where the notes keep enough room between them */
+const two=()=>isPinned()&&side==='both'&&innerWidth-2*toc.offsetWidth>=640;
+const press=(k,v)=>{for(const b of $$(`[data-${k}]`,toc))b.setAttribute('aria-pressed',b.dataset[k]===v)};
+const dress=()=>{const on=isPinned(),t=two();if(on)root.classList.toggle('right',side==='right');root.classList.toggle('both',t);if(t&&!toc2)mirror();if(toc2)toc2.hidden=!t;
+ /* one switch says when they show; below it stands only what belongs to that choice */
+ const when=on?'shown':onHover==='off'?'hidden':'hover';press('when',when);press('side',side);press('how',onHover);$('.seg.sd',toc).hidden=when!=='shown';$('.seg.hv',toc).hidden=when!=='hover'};
+/* the second panel is a copy of the first, without the settings */
+const mirror=()=>{toc2=document.createElement('nav');toc2.id='toc2';toc2.setAttribute('aria-label','Contents, right side');toc2.innerHTML='<div class="tochead"><a href="#top"></a><button type="button">Hide</button></div><div class="grip" aria-hidden="true"></div>';
+ $('a',toc2).textContent=$('.tochead a',toc).textContent;$('.tochead',toc2).after($('.toclist',toc).cloneNode(true));toc.after(toc2);links2=$$('.toclist a',toc2);
+ $('button',toc2).onclick=()=>pin(true,'left');drag($('.grip',toc2),()=>ev=>setW(innerWidth-ev.clientX))};
+const openToc=(s,peek)=>{clearTimeout(closeT);closeT=0;const r=s==='right',room=!!peek&&onHover==='room'&&wide.matches;
+ const go=()=>{/* put it behind the right edge first, unseen, or it would slide in across the page from the other side */
+  if(root.classList.contains('right')!==r){toc.style.transition='none';root.classList.remove('open');root.classList.toggle('right',r);toc.offsetWidth;toc.style.transition=''}
+  root.classList.add('open');root.classList.toggle('push',room)};
+ const y=scrollY,was=root.classList.contains('push');room||was?steady(go):go();if(room&&!was)home0=[y,scrollY];peeking=!!peek;dress();if(room||was)place();tocbtn.setAttribute('aria-expanded','true')};
 const backToBtn=()=>tocbtn.focus({preventScroll:true});
-const closeToc=(back=true)=>{const had=toc.contains(document.activeElement);clearTimeout(closeT);closeT=0;root.classList.remove('open');peeking=false;tocbtn.setAttribute('aria-expanded','false');if(back&&had)backToBtn()};
+const closeToc=(back=true)=>{const had=toc.contains(document.activeElement),go=()=>root.classList.remove('open','push');clearTimeout(closeT);closeT=0;if(!root.classList.contains('push'))go();else if(home0&&Math.abs(scrollY-home0[1])<2){go();scrollTo(0,home0[0])}else steady(go);home0=null;peeking=false;dress();place();tocbtn.setAttribute('aria-expanded','false');if(back&&had)backToBtn()};
 /* the panel stays visibility:hidden until its slide has begun, and can't take focus before then */
 const enter=(n=0)=>{if(!root.classList.contains('open'))return;const a=$('a',toc);a.focus({preventScroll:true});if(document.activeElement!==a&&n<20)requestAnimationFrame(()=>enter(n+1))};
 /* a press outside moves focus by itself; only if it landed on nothing, hand it back */
 const ifLost=f=>addEventListener('click',()=>{if(document.activeElement===document.body)f()},{once:true});
-const pin=on=>{const had=toc.contains(document.activeElement);closeToc(false);root.classList.toggle('pin',on);if(on)root.classList.remove('right');else if(had)backToBtn();save('toc',on?'on':'off');place()};
-hov.checked=load('hover')!=='off';hov.onchange=()=>save('hover',hov.checked?'on':'off');
+/* part of the page or not, and on which side. What you were reading stays where it was */
+const pin=(on,s)=>{const had=toc.contains(document.activeElement);if(s)save('side',side=s);clearTimeout(closeT);closeT=0;
+ steady(()=>{root.classList.remove('open','push');peeking=false;root.classList.toggle('pin',on);dress()});tocbtn.setAttribute('aria-expanded','false');if(!on&&had)backToBtn();save('toc',on?'on':'off');place()};
 tocbtn.onclick=()=>{if(wide.matches)return pin(true);root.classList.contains('open')?closeToc():(openToc('left'),enter())};
-$('#tochide').onclick=()=>isPinned()?(pin(false),tocbtn.focus()):closeToc();
+/* with two panels, hiding one leaves the other */
+tochide.onclick=()=>two()?pin(true,'right'):isPinned()?(pin(false),tocbtn.focus()):closeToc();
+for(const b of $$('[data-side]',toc))b.onclick=()=>pin(true,b.dataset.side);
+const setHover=v=>{save('hover',onHover=v);if(v!=='off')save('how',v);dress()},here=()=>root.classList.contains('right')?'right':'left';
+for(const b of $$('[data-how]',toc))b.onclick=()=>{setHover(b.dataset.how);if(peeking)openToc(here(),true)};
+/* shown: they stay where they are now. On hover: they are open until you leave them. Hidden: only the Contents button brings them back */
+for(const b of $$('[data-when]',toc))b.onclick=()=>{const v=b.dataset.when,s=here(),was=isPinned();
+ if(v==='shown'){if(!was)pin(true,root.classList.contains('open')?s:undefined)}
+ else if(v==='hover'){if(onHover==='off')setHover(one(load('how'),['over','room']));if(was){pin(false);openToc(s,true);b.focus({preventScroll:true})}}
+ else{setHover('off');was?pin(false):closeToc()}};
+{const ly=$('#ly');ly.open=load('ly')==='on';ly.ontoggle=()=>save('ly',ly.open?'on':'off')}
 /* the rails sit beside the notes. Next to a docked video its resize handle is close by, so there only the thin strip at the screen's edge opens contents */
 const rails=$$('.rail'),strips=[...rails,...$$('.edge')];let wakeT=0;
 const opens=t=>{const e=t.closest('.rail,.edge');return e&&(e.className==='edge'||!$('#dock').classList.contains('m-'+e.dataset.side))};
-for(const e of strips){e.addEventListener('pointerenter',ev=>{clearTimeout(wakeT);if(ev.pointerType==='mouse'&&opens(e))wakeT=setTimeout(()=>{if(hov.checked&&!isPinned()&&(peeking||!root.classList.contains('open')))openToc(e.dataset.side,true)},110)});e.addEventListener('pointerleave',()=>clearTimeout(wakeT))}
+for(const e of strips){e.addEventListener('pointerenter',ev=>{clearTimeout(wakeT);if(ev.pointerType==='mouse'&&opens(e))wakeT=setTimeout(()=>{if(onHover!=='off'&&!isPinned()&&(peeking||!root.classList.contains('open')))openToc(e.dataset.side,true)},110)});e.addEventListener('pointerleave',()=>clearTimeout(wakeT))}
 const setRail=s=>{if(!['left','right','both'].includes(s))s='both';for(const e of strips)e.hidden=s!=='both'&&e.dataset.side!==s;for(const b of $$('[data-rail]'))b.setAttribute('aria-pressed',b.dataset.rail===s);return s};
 setRail(load('rail'));for(const b of $$('[data-rail]'))b.onclick=()=>{save('rail',setRail(b.dataset.rail));measure()};
 /* a panel opened by hovering closes once the mouse is clearly away, whether or not it ever got inside */
@@ -39,15 +61,16 @@ const track=e=>{if(!peeking||e.pointerType!=='mouse')return;const x=e.clientX,l=
 document.addEventListener('pointermove',track);document.addEventListener('pointerover',track);root.addEventListener('pointerleave',leave);
 toc.addEventListener('click',e=>{if(e.target.closest('a')&&!isPinned())closeToc(false)});
 document.addEventListener('pointerdown',e=>{shut=root.classList.contains('open')&&!isPinned()&&!e.target.closest('#toc,#tocbtn');if(shut){const had=toc.contains(document.activeElement);closeToc(false);if(had)ifLost(backToBtn)}});
-wide.addEventListener('change',closeToc);
-const setW=w=>{w=clamp(Math.round(w),220,460);root.style.setProperty('--tocw',w+'px');save('tocw',w);place()};
+wide.addEventListener('change',()=>{closeToc();place()});addEventListener('resize',()=>dress());
+const setW=w=>{w=clamp(Math.round(w),220,460);root.style.setProperty('--tocw',w+'px');save('tocw',w);dress();place()};
 const drag=(el,move,end)=>el.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button,a'))return;e.preventDefault();el.setPointerCapture(e.pointerId);root.classList.add('moving');const m=move(e),up=()=>{root.classList.remove('moving');el.removeEventListener('pointermove',m);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);end&&end()};el.addEventListener('pointermove',m);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
 const grip=$('#tocgrip');
 drag(grip,()=>ev=>setW(root.classList.contains('right')?innerWidth-ev.clientX:ev.clientX));
 grip.addEventListener('keydown',e=>{const d={ArrowLeft:-20,ArrowRight:20}[e.key];if(d){e.preventDefault();setW(toc.offsetWidth+(root.classList.contains('right')?-d:d))}});
+dress();
 
 /* ---------- where am I */
-const links=$$('.toclist a'),secs=links.map(a=>$(a.getAttribute('href'))),where=$('#where');
+const links=$$('.toclist a',toc),marks=(i,f)=>{for(const L of [links,links2])if(L[i])f(L[i])},secs=links.map(a=>$(a.getAttribute('href'))),where=$('#where');
 /* the rail is the whole page from top to bottom: a dot for each part, filled in as far as you have read. Dots of short parts are kept apart, so places on the rail and in the page are matched dot by dot */
 for(const r of rails)r.innerHTML='<i></i>'+links.map((a,i)=>`<span data-i="${i}"${$('time',a)?'':' class="ref"'} data-n="${$('span',a).textContent}"></span>`).join('');
 const dots=rails.map(r=>$$('span',r)),far=()=>Math.max(1,root.scrollHeight-innerHeight);let inPage=[0,1],onRail=[0,1];
@@ -61,9 +84,8 @@ for(const r of rails)r.onclick=e=>{clearTimeout(wakeT);if(shut)return;if(!matchM
 let cur=-1,tick=0;
 const spot=()=>{tick=0;let n=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)n=i});
  fill();
- if(n===cur)return;if(links[cur])links[cur].removeAttribute('aria-current');cur=n;for(const d of dots)d.forEach((b,i)=>{b.classList.toggle('on',i===n);b.classList.toggle('past',i<n)});const a=links[n];
- where.textContent=a?$('span',a).textContent:'';if(!a)return;a.setAttribute('aria-current','true');
- const L=$('.toclist'),r=a.getBoundingClientRect(),b=L.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)L.scrollTop+=r.top-b.top-b.height/2};
+ if(n===cur)return;marks(cur,a=>a.removeAttribute('aria-current'));cur=n;for(const d of dots)d.forEach((b,i)=>{b.classList.toggle('on',i===n);b.classList.toggle('past',i<n)});const a=links[n];
+ where.textContent=a?$('span',a).textContent:'';marks(n,a=>{a.setAttribute('aria-current','true');const L=a.closest('.toclist'),r=a.getBoundingClientRect(),b=L.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)L.scrollTop+=r.top-b.top-b.height/2})};
 addEventListener('scroll',()=>{tick=tick||requestAnimationFrame(spot)},{passive:true});addEventListener('resize',()=>{measure();spot()});new ResizeObserver(measure).observe($('main'));measure();spot();
 
 /* ---------- copy */
@@ -80,7 +102,7 @@ for(const b of boxes){const k=b.nextElementSibling.textContent;b.checked=!!done[
 $('#reset').onclick=()=>{done={};boxes.forEach(b=>b.checked=false);save('checks','{}');count()};count();
 
 /* ---------- the preview window: any picture or slide, large. Zoom, pan, scrub along the strip, or see them all */
-const lb=$('#lb'),lbi=$('#lbi'),lbs=$('#lbs'),lbt=$('#lbt'),film=$('#film'),wall=$('#wall'),behind=$$('main,#bar,#toc,.rail,.edge');
+const lb=$('#lb'),lbi=$('#lbi'),lbs=$('#lbs'),lbt=$('#lbt'),film=$('#film'),wall=$('#wall'),behind=()=>$$('main,#bar,#toc,#toc2,.rail,.edge,.wd');
 const pic=(el,im,big,cap,t)=>{const s=el.closest('section'),src=im.src;return {el,src,big,cap,t,tiny:src.startsWith('data:')?src:src.replace('/frames/','/').replace('/img/','/img/t/'),r:im.getAttribute('width')/im.getAttribute('height'),part:s?$(`.toclist a[href="#${s.id}"] span`).textContent:'The finished reel'}};
 const pics=$$('main a.shot').map(a=>pic(a,$('img',a),a.href,a.dataset.cap,+a.dataset.at));
 const slides=$$('.gal button').map(b=>pic(b,$('img',b),$('img',b).src.replace('/frames/','/big/'),$('span',b).textContent,+b.dataset.t));
@@ -113,7 +135,7 @@ const tiles=()=>{wall.replaceChildren();const tabs=document.createElement('div')
 const setWall=on=>{lb.classList.toggle('all',on);$('#lbg').textContent=on?'Back':'Gallery';$('#lbg').hidden=on&&!looked;hideHp();if(!on)return;tiles();$('#lbk').innerHTML='<b>Gallery</b>';const t=looked&&$(`.tile[data-i="${at}"]`,wall);if(t){t.scrollIntoView({block:'center'});t.focus({preventScroll:true})}else $('button',wall).focus({preventScroll:true})};
 
 /* not a modal dialog: the video has to stay usable beside the picture */
-const openLb=()=>{opener=document.activeElement;openedAt=performance.now();closeLay();closePv();if(!isPinned())closeToc(false);looked=false;lb.show();root.classList.add('viewing');for(const e of behind)e.inert=true};
+const openLb=()=>{opener=document.activeElement;openedAt=performance.now();closeLay();closePv();if(!isPinned())closeToc(false);looked=false;lb.show();root.classList.add('viewing');for(const e of behind())e.inert=true};
 const view=(set,el)=>{openLb();use(set);setWall(false);show(set.findIndex(p=>p.el===el));lb.focus()};
 const gallery=()=>{if(!lb.open){openLb();use(pics)}setWall(true)};
 $('#lbp').onclick=()=>show(at-1);$('#lbn').onclick=()=>show(at+1);$('#lbx').onclick=()=>lb.close();$('#seeall').onclick=gallery;
@@ -143,7 +165,7 @@ addEventListener('keydown',e=>{if(!lb.open||!lay.hidden||e.ctrlKey||e.metaKey||e
  else if(k==='Home'||k==='End'){e.preventDefault();show(k==='Home'?0:list.length-1)}
  else if(k==='+'||k==='=')zoom(z*1.5);else if(k==='-')zoom(z/1.5);else if(k==='0')zoom(1)});
 /* closing goes back to the picture you were looking at */
-lb.addEventListener('close',()=>{root.classList.remove('viewing');lb.classList.remove('all');hideHp();clearTimeout(loadT);for(const e of behind)e.inert=false;check();
+lb.addEventListener('close',()=>{root.classList.remove('viewing');lb.classList.remove('all');hideHp();clearTimeout(loadT);for(const e of behind())e.inert=false;check();
  if(!looked)return (opener&&opener.isConnected&&opener!==document.body?opener:picbtn).focus({preventScroll:true});
  const b=list[at].el,d=b.closest('details:not([open])'),o=b.closest('.nopics'),f=d?$('summary',d):o&&list===pics?$('.ptog',o)||picbtn:b;f.focus({preventScroll:true});f.scrollIntoView({block:'nearest'})});
 
@@ -173,6 +195,24 @@ const closePv=()=>{if(pv.hidden)return;const had=pv.contains(document.activeElem
 picbtn.onclick=()=>{if(!pv.hidden)return closePv();closeLay();pv.hidden=false;picbtn.setAttribute('aria-expanded','true');const r=picbtn.getBoundingClientRect();pv.style.top=r.bottom+6+'px';pv.style.left=clamp(r.right-pv.offsetWidth,8,innerWidth-pv.offsetWidth-8)+'px';$('#pgal').focus({preventScroll:true})};
 document.addEventListener('pointerdown',e=>{if(!pv.hidden&&!e.target.closest('#pv,#picbtn')){closePv();ifLost(()=>picbtn.focus({preventScroll:true}))}});
 
+/* ---------- how wide the notes are: pull either side, or use the slider under the contents. Until you do, they keep the width they were made for; all the way out is edge to edge */
+const main=$('main'),sides=$$('.wd'),nw=$('#nw'),LEAST=520,MADE=1074;let NW=+load('width')||0;
+const room=()=>{const b=getComputedStyle(document.body);return document.body.clientWidth-parseFloat(b.paddingLeft)-parseFloat(b.paddingRight)};
+const asMade=w=>Math.min(w,MADE+2*clamp(w*.04,34,56));
+const showW=()=>{const R=room(),r=main.getBoundingClientRect(),p=parseFloat(getComputedStyle($('#overview')).paddingLeft),few=R<760,now=NW?Math.min(NW,R):asMade(R);
+ const free=(R-r.width)/2+p-8-(R<1000?14:28),z=clamp(free,12,44);sides[0].style.left=r.left+p-8-z+'px';sides[1].style.left=r.right-p+8+'px';for(const e of sides)e.style.width=z+'px';for(const e of [...sides,nw.parentNode])e.hidden=few;
+ nw.value=(now-LEAST)/(R-LEAST)*100;nw.setAttribute('aria-valuetext',!NW?'As designed':NW>=R?'Edge to edge':NW+' pixels')};
+const dressW=()=>{root.style.setProperty('--nw',NW?NW+'px':'100%');root.style.setProperty('--cap',NW?'1400px':MADE+'px')};
+const putW=w=>{const R=room();NW=!w?0:w>=R-8?1e4:Math.round(clamp(w,LEAST,R));dressW();showW()};
+/* the line you were reading stays where it was, however the page gets longer or shorter around it */
+const hold=()=>{const a=anchor();return w=>{putW(w);if(a)scrollBy(0,a[0].getBoundingClientRect().top-a[1])}};
+const keepW=()=>save('width',NW);
+for(const [i,h] of sides.entries()){drag(h,e=>{const set=hold(),r=main.getBoundingClientRect(),mid=(r.left+r.right)/2,w=NW?r.width:asMade(r.width),off=w/2-Math.abs(e.clientX-mid);h.classList.add('held');
+  return ev=>set(2*((i?ev.clientX-mid:mid-ev.clientX)+off))},()=>{h.classList.remove('held');keepW()});
+ h.ondblclick=()=>{hold()(0);keepW()}}
+let sliding=null,seenT=0;nw.oninput=()=>{sliding=sliding||hold();root.classList.add('sizing');clearTimeout(seenT);seenT=setTimeout(()=>root.classList.remove('sizing'),900);const R=room();sliding(+nw.value>=99?1e5:LEAST+(R-LEAST)*nw.value/100)};nw.onchange=()=>{sliding=null;keepW()};
+if(NW)dressW();
+
 /* ---------- transcript search */
 const tr=$('#tr'),lines=$$('p[data-s]',tr).map(p=>({p,t:+p.dataset.s,s:$('span',p),text:$('span',p).textContent}));
 $('#q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase().replace(/'/g,'’');let n=0;
@@ -187,9 +227,9 @@ $('#q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase()
    over a picture in the notes, floating, docked to an edge, or in cinema view.
    Where a page can't hold it (a file on disk, or inside another site), every link simply opens YouTube. */
 const canPlay=/^https?:$/.test(location.protocol)&&self===top;
-const home=$('#slot'),dock=$('#dock'),stage=$('#stage'),msg=$('#plm'),dktr=$('#dktr'),lay=$('#lay'),zone=$('#zone'),nowb=$('#now'),laybtn=$('#laybtn');
+const home=$('#slot'),dock=$('#dock'),stage=$('#stage'),msg=$('#plm'),dktr=$('#dktr'),trb=$('#dktrb'),trs=$('#trs'),lay=$('#lay'),zone=$('#zone'),nowb=$('#now'),laybtn=$('#laybtn');
 const MODES=[['page','In the page'],['float','Floating'],['left','Dock left'],['right','Dock right'],['top','Dock top'],['bottom','Dock bottom'],['cinema','Cinema'],['full','Full screen']];
-let S={pref:'page',away:'',awayN:'',x:null,y:null,w:320,sw:400,swN:200,bh:0};try{S={...S,...JSON.parse(load('video')||'{}')}}catch(e){}
+let S={pref:'page',away:'',awayN:'',x:null,y:null,w:320,sw:400,swN:200,bh:0,tr:{dock:1,float:0,cinema:0,phone:0},th:0,tw:0,fh:170,cw:380,ph:170};try{S={...S,...JSON.parse(load('video')||'{}')}}catch(e){}
 const keep=()=>save('video',JSON.stringify(S)),vw=()=>root.clientWidth,narrow=()=>vw()<760,minW=()=>Math.min(320,vw()-16);
 let P=null,ready=false,state=-1,began=false,want=0,tries=0,api=null,stallT=0,mode='page',auto=false,before='page',lineNow=null,tocNow=null;
 
@@ -233,16 +273,28 @@ const pad={l:0,r:0,t:0,b:0};
 const seen=()=>{const r=home.getBoundingClientRect(),a=Math.max(r.top,pad.t+54),b=Math.min(r.bottom,innerHeight-pad.b);return r.height?Math.max(0,b-a)/r.height:0};
 /* the first line you can see, so a change of layout can put it back where it was */
 const anchor=()=>{const top=pad.t+58;for(const e of $$('main p,main h2,main h3,main h4,main li,main tr')){const r=e.getBoundingClientRect();if(!e.closest('figure')&&e.checkVisibility?.()!==false&&r.height&&r.top>=top&&r.top<innerHeight)return [e,r.top]}return null};
-const place=()=>{if(dock.hidden)return;const st=dock.style,w=vw(),h=innerHeight,left=isPinned()?toc.offsetWidth:0,n=narrow();const p={l:0,r:0,t:0,b:0};
- st.left=st.top=st.right=st.bottom=st.width='';stage.style.height='';
+const inset=k=>parseFloat(getComputedStyle(root).getPropertyValue(k))||0;
+const place=()=>{if(dock.hidden)return;const st=dock.style,w=vw(),h=innerHeight,left=inset('--tp'),right=inset('--tq'),n=narrow();const p={l:0,r:0,t:0,b:0};
+ st.left=st.top=st.right=st.bottom=st.width='';stage.style.cssText='';const on=hasTr(),bar=$('.dkbar').offsetHeight;for(const [k,v] of [['--fh',n?S.ph:S.fh],['--cw',S.cw]])st.setProperty(k,v+'px');
  if(mode==='page'){const r=home.getBoundingClientRect();st.left=r.left+scrollX+'px';st.top=r.top+scrollY+'px';st.width=r.width+'px';stage.style.height=r.height+'px'}
- else if(mode==='float'){const fw=n&&S.x==null?w-16:clamp(S.w,minW(),w-16);st.width=fw+'px';root.style.setProperty('--fw',fw+'px');if(S.x!=null){st.left=clamp(S.x,8,Math.max(8,w-fw-8))+'px';st.top=clamp(S.y,8,Math.max(8,h-dock.offsetHeight-8))+'px'}else if(n)st.left=st.bottom='8px';else{st.right='30px';st.bottom='16px'}}
- else if(mode==='left'||mode==='right'){const d=n?clamp(S.swN,200,w*.62):clamp(S.sw,300,Math.max(300,w-left-400));/* 200 is the video itself, the smallest YouTube allows; the dock's border comes on top */
-  const dw=n?d+dock.offsetWidth-dock.clientWidth:d;st.width=dw+'px';p[mode[0]]=dw;st[mode]=mode==='left'?left+'px':'0'}
- else if(mode==='top'||mode==='bottom'){const full=w-left,d=clamp(S.bh||(n?full*9/16:300),200,h*(n?.5:.62));st.left=left+'px';st.right='0';stage.style.height=d+'px';st[mode]='0';p[mode[0]]=dock.offsetHeight}
- for(const k in p)if(p[k]!==pad[k]){pad[k]=p[k];root.style.setProperty('--d'+k,p[k]+'px')}};
-/* a side dock on a phone leaves no room for the second transcript */
-const fit=()=>{const side=mode==='left'||mode==='right',slim=narrow()&&side;root.classList.toggle('slim',slim);dktr.hidden=slim;if(!slim&&(side||mode==='top'||mode==='bottom'))fillLines()};
+ else if(mode==='float'){const fw=n&&S.x==null?w-16:clamp(S.w,minW(),w-16);st.width=fw+'px';root.style.setProperty('--fw',fw+'px');if(S.x!=null){st.left=clamp(S.x,8,Math.max(8,w-fw-8))+'px';st.top=clamp(S.y,8,Math.max(8,h-dock.offsetHeight-8))+'px'}else if(n)st.left=st.bottom='8px';else{st.right=30+right+'px';st.bottom='16px'}}
+ else if(mode==='left'||mode==='right'){const d=n?clamp(S.swN,200,w*.62):clamp(S.sw,300,Math.max(300,w-left-right-400));/* 200 is the video itself, the smallest YouTube allows; the dock's border comes on top */
+  const dw=n?d+dock.offsetWidth-dock.clientWidth:d;st.width=dw+'px';p[mode[0]]=dw;if(on&&S.th)stage.style.height=clamp(S.th,200,Math.max(200,h-bar-90))+'px';st[mode]=(mode==='left'?left:right)+'px'}
+ else if(mode==='top'||mode==='bottom'){const full=w-left-right,d=clamp(S.bh||(n?full*9/16:300),200,h*(n?.5:.62));st.left=left+'px';st.right=right+'px';stage.style.height=d+'px';if(on&&!n&&S.tw)stage.style.cssText+=`;aspect-ratio:auto;max-width:none;width:${clamp(S.tw,200,Math.max(200,full-220))}px`;st[mode]='0';p[mode[0]]=dock.offsetHeight}
+ for(const k in p)if(p[k]!==pad[k]){pad[k]=p[k];root.style.setProperty('--d'+k,p[k]+'px')}trsAt()};
+/* the transcript by the video: on or off for docked, floating and cinema, each remembered. Beside a side dock on a phone there is no room for it */
+const kind=()=>narrow()?'phone':mode==='float'||mode==='cinema'?mode:'dock',tight=()=>narrow()&&(mode==='left'||mode==='right'),hasTr=()=>mode!=='page'&&!tight()&&!!S.tr[kind()];
+const fit=()=>{const on=hasTr();root.classList.toggle('slim',tight());dock.classList.toggle('withtext',on);dktr.hidden=!on;trb.hidden=tight();trb.setAttribute('aria-pressed',on);if(on)fillLines()};
+const setTr=on=>{S.tr={...S.tr,[kind()]:on?1:0};keep();steady(()=>{fit();place();place()});if(lineNow)follow(true)};
+/* the edge between the two. It lies on the transcript's side, never on YouTube's picture */
+const trsAt=()=>{const on=hasTr()&&(!narrow()||mode==='float'),t=trs.style;trs.hidden=!on;if(!on)return;const col=mode==='top'||mode==='bottom'||mode==='cinema';trs.className=col?'col':'';
+ t.cssText=mode==='cinema'?`left:${dktr.offsetLeft-6}px;top:${dktr.offsetTop}px;width:12px;height:${dktr.offsetHeight}px`:col?`left:${stage.offsetLeft+stage.offsetWidth}px;top:${stage.offsetTop}px;width:10px;height:${stage.offsetHeight}px`:`left:0;right:0;top:${stage.offsetTop+stage.offsetHeight}px;height:10px`};
+/* close to the video's own shape it snaps to it, so no black bars are left */
+const sizeTr=(x,y)=>{const s=stage.getBoundingClientRect(),snap=(v,own)=>Math.abs(v-own)<14?0:Math.round(v);
+ if(mode==='float'){const r=dock.getBoundingClientRect(),v=Math.round(clamp(r.bottom-1-y,80,Math.max(80,r.bottom-9-s.height-$('.dkbar').offsetHeight)));if(S.x!=null)S.y=r.bottom-(r.height+v-dktr.offsetHeight);S[narrow()?'ph':'fh']=v}
+ else if(mode==='cinema')S.cw=Math.round(clamp(innerWidth-x,240,Math.max(240,innerWidth-420)));
+ else if(mode==='top'||mode==='bottom')S.tw=snap(clamp(x-s.left,200,Math.max(200,dock.clientWidth-220)),s.height*16/9);
+ else S.th=snap(clamp(y-s.top,200,Math.max(200,innerHeight-$('.dkbar').offsetHeight-90)),Math.max(200,s.width*9/16));place()};
 /* a side panel comes in from its own side. Not before the player is ready: YouTube stalls when it loads out of sight */
 const slideIn=m=>{const from={left:'-100%,0',right:'100%,0',top:'0,-100%',bottom:'0,100%'}[m];if(from&&ready&&!matchMedia('(prefers-reduced-motion:reduce)').matches)dock.animate([{transform:`translate(${from})`},{transform:'none'}],{duration:160,easing:'ease-out'})};
 const setMode=(m,isAuto)=>{closeLay();if(lb.open&&m==='page')lb.close();if(m==='full'){const go=()=>stage.requestFullscreen&&stage.requestFullscreen().catch(()=>setMode('cinema'));return stage.requestFullscreen?go():setMode('cinema')}
@@ -255,21 +307,21 @@ const setMode=(m,isAuto)=>{closeLay();if(lb.open&&m==='page')lb.close();if(m==='
 const check=()=>{if(dock.hidden||lb.open)return;if(mode==='page'&&(state===1||state===3&&began)&&seen()<.3)setMode(away(),true);else if(auto&&mode!=='page'&&mode!=='cinema'&&seen()>.55)setMode('page',true)};
 let ct=0;addEventListener('scroll',()=>{ct=ct||requestAnimationFrame(()=>{ct=0;check()})},{passive:true});
 addEventListener('resize',()=>{dock.classList.toggle('n',narrow());fit();place();closeLay()});
-new ResizeObserver(()=>place()).observe($('main'));
+{const o=new ResizeObserver(()=>{showW();place()});o.observe(main);o.observe(document.body)}
 const goHome=()=>{setMode('page');if(seen()<.6)home.scrollIntoView({block:'center'})};
 $('#dkback').onclick=()=>mode==='cinema'?setMode(before==='cinema'?'page':before,before!=='page'&&S.pref==='page'):goHome();
 $('#dkx').onclick=()=>{if(ready&&state===1)P.pauseVideo();S.pref='page';keep();setMode('page',true)};
 $('#dkplay').onclick=nowb.onclick=toggle;
 
 /* layout menu, shared by the top bar and the player's own bar */
-lay.innerHTML=MODES.map(([k,n])=>`<button type="button" role="menuitemradio" data-m="${k}"><i class="ic ${k}"></i>${n}</button>`).join('')+'<p>Drag the floating video by its bar, and drop it at a screen edge to dock it there. Keys: K play or pause, J and L ten seconds back or on, T contents, P pictures on or off, G gallery.</p><label class="ks" for="keys"><input type="checkbox" id="keys" checked> <span>Single-key shortcuts</span></label>';
+lay.innerHTML=MODES.map(([k,n])=>`<button type="button" role="menuitemradio" data-m="${k}"><i class="ic ${k}"></i>${n}</button>`).join('')+'<p>Drag the video by its bar, and drop it at a screen edge to dock it there.</p><p class="kt">Keys: K play or pause, J and L ten seconds back or on, T contents, P pictures on or off, G gallery.</p><label class="lt" for="ltr"><input type="checkbox" id="ltr"> <span>Transcript by the video</span></label><label class="ks" for="keys"><input type="checkbox" id="keys" checked> <span>Single-key shortcuts</span></label>';
 const keys=$('#keys'),dklay=$('#dklay');keys.checked=load('keys')!=='off';keys.onchange=()=>save('keys',keys.checked?'on':'off');
 let layFrom=null;
 /* cinema covers the top bar, and some layouts hide one of the two buttons */
 const shown=e=>e&&e.getClientRects().length&&(mode!=='cinema'||dock.contains(e));
 const layBack=()=>[layFrom,laybtn,dklay].find(shown)?.focus({preventScroll:true});
 const closeLay=()=>{if(lay.hidden)return;const had=lay.contains(document.activeElement);lay.hidden=true;layFrom.setAttribute('aria-expanded','false');if(had)layBack()};
-const openLay=b=>{if(!lay.hidden&&layFrom===b)return closeLay();closeLay();closePv();layFrom=b;lay.hidden=false;b.setAttribute('aria-expanded','true');for(const x of $$('button',lay))x.setAttribute('aria-checked',x.dataset.m===mode);const r=b.getBoundingClientRect(),w=lay.offsetWidth,h=lay.offsetHeight;lay.style.left=clamp(r.right-w,8,innerWidth-w-8)+'px';lay.style.top=clamp(r.bottom+6+h>innerHeight?r.top-h-6:r.bottom+6,8,Math.max(8,innerHeight-h-8))+'px';$('[aria-checked=true]',lay)?.focus({preventScroll:true})};
+const openLay=b=>{if(!lay.hidden&&layFrom===b)return closeLay();closeLay();closePv();layFrom=b;lay.hidden=false;b.setAttribute('aria-expanded','true');for(const x of $$('button',lay))x.setAttribute('aria-checked',x.dataset.m===mode);$('#ltr').checked=!!S.tr[kind()];$('.lt',lay).hidden=tight();const r=b.getBoundingClientRect(),w=lay.offsetWidth,h=lay.offsetHeight;lay.style.left=clamp(r.right-w,8,innerWidth-w-8)+'px';lay.style.top=clamp(r.bottom+6+h>innerHeight?r.top-h-6:r.bottom+6,8,Math.max(8,innerHeight-h-8))+'px';$('[aria-checked=true]',lay)?.focus({preventScroll:true})};
 laybtn.onclick=()=>openLay(laybtn);dklay.onclick=()=>openLay(dklay);
 lay.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;closeLay();dock.hidden=false;if(!stage.firstChild)mount(want,false);m==='page'?goHome():setMode(m);layBack()};
 lay.addEventListener('keydown',e=>{const a=$$('button,input',lay),i=a.indexOf(document.activeElement),j={ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:-1}[e.key];if(j!==undefined){e.preventDefault();a.at(j%a.length).focus()}});
@@ -282,13 +334,20 @@ const edgeAt=e=>e.clientX<26?'left':e.clientX>innerWidth-26?'right':e.clientY<20
 let drop='';
 drag($('.dkbar'),e=>{const r=dock.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,sx=e.clientX,sy=e.clientY,dy=Math.min(e.clientY-r.top,40);let on=false;drop='';return ev=>{if(mode==='cinema')return;if(!on){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<10)return;on=true;if(mode!=='float')setMode('float');if(S.x==null)S.w=dock.offsetWidth}S.x=ev.clientX-dock.offsetWidth*fx;S.y=ev.clientY-dy;auto=false;place();drop=edgeAt(ev);zone.hidden=!drop;zone.className=drop}},()=>{zone.hidden=true;if(drop)setMode(drop);else if(mode==='float'&&S.x!=null){const r=dock.getBoundingClientRect();S.x=r.left;S.y=r.top;S.pref='float';narrow()?S.awayN='float':S.away='float';keep()}drop=''});
 for(const h of $$('.rs'))drag(h,()=>{const r=dock.getBoundingClientRect(),L=/tl|bl/.test(h.className),T=/ tl| tr/.test(h.className);return ev=>{S.w=clamp(L?r.right-ev.clientX:ev.clientX-r.left,minW(),vw()-16);dock.style.width=S.w+'px';S.x=L?r.right-S.w:r.left;S.y=T?r.bottom-dock.offsetHeight:r.top;place()}},keep);
-const grow=(x,y)=>{const left=isPinned()?toc.offsetWidth:0;if(mode==='left'||mode==='right'){const d=mode==='left'?x-left:innerWidth-x;narrow()?S.swN=clamp(d,200,vw()*.62):S.sw=Math.max(210,d)}const b=$('.dkbar').offsetHeight;if(mode==='top')S.bh=y-b;if(mode==='bottom')S.bh=innerHeight-y-b;if(S.bh)S.bh=Math.max(200,S.bh);place()};
+const grow=(x,y)=>{if(mode==='left'||mode==='right'){const d=mode==='left'?x-inset('--tp'):innerWidth-inset('--tq')-x;narrow()?S.swN=clamp(d,200,vw()*.62):S.sw=Math.max(210,d)}const b=$('.dkbar').offsetHeight;if(narrow()&&hasTr()&&(mode==='top'||mode==='bottom')){S.ph=Math.round(clamp((mode==='top'?y:innerHeight-y)-b-stage.offsetHeight,80,Math.max(80,innerHeight*.45)));return place()}if(mode==='top')S.bh=y-b;if(mode==='bottom')S.bh=innerHeight-y-b;if(S.bh)S.bh=Math.max(200,S.bh);place()};
 drag($('#dkrs'),()=>ev=>grow(ev.clientX,ev.clientY),keep);
 $('#dkrs').addEventListener('keydown',e=>{const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(!d)return;e.preventDefault();const r=dock.getBoundingClientRect();grow((mode==='left'?r.right:r.left)+d[0],(mode==='top'?r.bottom:r.top)+d[1]);keep()});
 
+/* where that edge is now; the spot you took hold of stays under the mouse */
+const edgeTr=()=>{const s=stage.getBoundingClientRect();return [mode==='cinema'?dktr.getBoundingClientRect().left:s.right,s.bottom]};
+drag(trs,e=>{const [x,y]=edgeTr(),dx=e.clientX-x,dy=e.clientY-y;return ev=>sizeTr(ev.clientX-dx,ev.clientY-dy)},keep);
+trs.addEventListener('keydown',e=>{const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(!d)return;e.preventDefault();const [x,y]=edgeTr();sizeTr(x+d[0],y+d[1]);keep()});
+trs.ondblclick=()=>{Object.assign(S,mode==='float'?{fh:170,ph:170}:mode==='cinema'?{cw:380}:mode==='top'||mode==='bottom'?{tw:0}:{th:0});keep();place()};
+trb.onclick=()=>setTr(!hasTr());$('#ltr').onchange=e=>{if(mode==='page')S.tr={...S.tr,[kind()]:e.target.checked?1:0},keep();else setTr(e.target.checked)};
+
 /* ---------- what's playing: chapter in the contents, line in the transcripts */
 const label=t=>{const i=secs.findIndex(s=>s.dataset.a&&t>=+s.dataset.a&&t<+s.dataset.b);$('#dkt').textContent=clock(t)+(i<0?'':'  '+$('span',links[i]).textContent);nowb.textContent=clock(t);
- if(tocNow!==i){if(links[tocNow])links[tocNow].classList.remove('on');if(links[i])links[i].classList.add('on');for(const d of dots)d.forEach((b,j)=>b.classList.toggle('live',j===i));tocNow=i}};
+ if(tocNow!==i){marks(tocNow,a=>a.classList.remove('on'));marks(i,a=>a.classList.add('on'));for(const d of dots)d.forEach((b,j)=>b.classList.toggle('live',j===i));tocNow=i}};
 const ui=()=>{const live=began||tries||!msg.hidden||state===3;$('.play').hidden=canPlay&&!!live;nowb.hidden=!live;for(const b of [nowb,$('#dkplay')])b.classList.toggle('on',state===1||state===3);root.classList.toggle('playing',state===1);home.classList.toggle('empty',mode!=='page'||slot!==home)};
 let twin=null;
 const fillLines=()=>{if(twin)return;twin=new Map();const f=document.createDocumentFragment();for(const l of lines){const p=document.createElement('p'),a=$('a',l.p).cloneNode(true),s=document.createElement('span');s.textContent=l.text;p.append(a,s);p.onclick=e=>{if(!e.target.closest('a')&&!String(getSelection()))a.click()};twin.set(l,p);f.append(p)}dktr.append(f);if(lineNow)twin.get(lineNow).classList.add('now')};

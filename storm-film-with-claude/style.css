@@ -50,11 +50,13 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 /* how the page is laid out, folded away until you want it */
 .tocfoot{border-top:1px solid var(--line);font-size:15px;line-height:1.35;color:var(--mute);max-height:62%;overflow:auto;flex:none}
 .tocfoot summary{display:flex;align-items:center;gap:11px;min-height:46px;padding:0 20px;color:var(--soft)}.tocfoot summary:hover{color:var(--ink);background:var(--up)}.tocfoot .ic{width:20px;height:15px}.tocfoot summary::after{content:"";width:8px;height:8px;margin-left:auto;border:solid currentColor;border-width:2px 0 0 2px;transform:rotate(45deg) translate(2px,2px)}.tocfoot[open] summary::after{transform:rotate(225deg) translate(2px,2px)}
-.seg,.nw{padding:0 16px 0 20px;margin:4px 0 14px}.seg>span,.nw label{display:block;margin-bottom:6px}.seg>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px}
+.seg,.nw{padding:0 16px 0 20px;margin:4px 0 14px}.seg>span,.nw label{display:block;margin-bottom:6px}.seg>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:5px}
 .seg button{min-height:34px;padding:0 4px;border:1px solid var(--line);border-radius:7px;background:none;color:var(--soft)}.seg button:hover{border-color:var(--mute)}.seg [aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--dark);font-weight:650}
 .nw input{display:block;width:100%;height:24px;margin:0;accent-color:var(--cream);cursor:pointer}
-@media(hover:none){.seg button{min-height:42px}.seg.hv{display:none}}
-@media(max-width:1099px){.seg.sd,#toc2{display:none}}
+@media(hover:none){.seg button{min-height:42px}[data-when=hover]{display:none}}
+@media(max-width:1099px){.seg:is(.cn,.sd,.hv),#toc2{display:none}}
+/* what belongs to the choice above it stands closer to it */
+.seg.cn{margin-bottom:9px}.seg:is(.sd,.hv){padding-left:32px}.seg:is(.sd,.hv) button{min-height:32px}
 .grip{position:absolute;inset-block:0;right:-5px;width:10px;cursor:col-resize;touch-action:none}.right .grip{right:auto;left:-5px}
 /* an edge you can pull shows itself only when you reach for it: it lights up, as in a code editor */
 .grip::after,.wd::after{content:"";position:absolute;inset-block:0;left:4px;width:2px;background:var(--saf);opacity:0;transition:opacity .12s .07s}
@@ -273,12 +275,12 @@ footer{margin-top:80px;color:var(--mute);font-size:15px}
 .dkbar{display:flex;align-items:center;gap:2px;padding:4px 6px 4px 8px;background:var(--up);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 #dkt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;padding-inline:6px}
 .dkbar :focus-visible{outline-offset:-3px}.dkbar button{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:38px;height:38px;padding:0 7px;border:0;border-radius:7px;background:none;position:relative;font-weight:600}.dkbar button:hover{background:var(--line)}
-.dkbar .w{display:none}@container dock (min-width:370px){#dkback .w{display:inline}#dkback{padding:0 9px}}@container dock (min-width:470px){.dkbar .w{display:inline}.dkbar button:has(.w){padding:0 11px}}
+.dkbar .w{display:none}@container dock (min-width:410px){#dkback .w{display:inline}#dkback{padding:0 9px}}@container dock (min-width:560px){.dkbar .w{display:inline}.dkbar button:has(.w){padding:0 11px}}
 #dkplay::before,#now::before{content:"";display:inline-block;border:solid transparent;border-width:7px 0 7px 12px;border-left-color:var(--saf)}
 #dkplay.on::before,#now.on::before{border:solid var(--saf);border-width:0 4px;width:12px;height:14px}
 .x::before,.x::after{content:"";position:absolute;left:11px;top:18px;width:16px;height:2px;background:currentColor;transform:rotate(45deg)}.x::after{transform:rotate(-45deg)}
 .m-page{position:absolute;border-radius:12px}#dock.m-page,.m-page #stage{background:none}.m-page #stage{border-radius:inherit;overflow:hidden;min-height:0}
-.m-page .dkbar,.m-page #dktr,.m-float #dktr,.m-cinema #dktr,.n #dktr,#dkrs,.rs{display:none}
+.m-page .dkbar,#dkrs,.rs{display:none}
 #dock.m-page{z-index:8}
 .m-float{position:fixed;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 60px #000c}.m-float .dkbar{border-radius:11px 11px 0 0}.m-float #stage{border-radius:0 0 11px 11px;overflow:hidden}.m-float .rs{display:block}
 .m-left,.m-right{position:fixed;top:0;bottom:0;display:flex;flex-direction:column}#dock:is(.m-left,.m-right){background:var(--deep)}.m-left{border-right:1px solid var(--line)}.m-right{border-left:1px solid var(--line)}
@@ -291,6 +293,16 @@ footer{margin-top:80px;color:var(--mute);font-size:15px}
 #dock.m-cinema{position:fixed;inset:0!important;z-index:60;display:flex;flex-direction:column;background:#05090c}.m-cinema .dkbar{background:none;cursor:default}
 .m-cinema #stage{width:min(100vw,(100dvh - 60px)*16/9);aspect-ratio:16/9;margin:auto}.dim body{overflow:hidden}
 #dktr{flex:1;min-height:0;overflow:auto;background:var(--deep);padding:10px 8px 24px;position:relative;overscroll-behavior:contain}.m-top #dktr,.m-bottom #dktr{height:0;min-height:100%}
+/* the transcript in the other layouts: under a floating video, at the right in cinema, under the video on a phone */
+:is(.m-float,.n.m-top,.n.m-bottom).withtext #dktr{height:var(--fh);min-height:0;flex:none}.m-float.withtext #stage{border-radius:0}.m-float #dktr{border-radius:0 0 11px 11px}
+#dock.m-cinema.withtext{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) var(--cw)}.m-cinema.withtext .dkbar{grid-column:1/-1}.m-cinema.withtext #stage{width:min(100vw - var(--cw),(100dvh - 60px)*16/9)}.m-cinema.withtext #plm{grid-column:1/-1}
+#dock.n.m-cinema.withtext{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr)}.n.m-cinema.withtext #stage{width:100%}
+/* switched off: a side dock is only as tall as the video, and a top or bottom dock shows it in the middle */
+:is(.m-left,.m-right):not(.withtext,.n){bottom:auto;border-bottom:1px solid var(--line);border-radius:0 0 10px 10px}:is(.m-top,.m-bottom):not(.withtext,.n) #stage{grid-column:1/-1;width:100%;max-width:none;aspect-ratio:auto}
+#trs{position:absolute;z-index:3;cursor:row-resize;touch-action:none}#trs.col{cursor:col-resize}#trs::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--saf);opacity:0;transition:opacity .12s .07s}#trs.col::after{inset:0 auto 0 0;width:2px;height:auto}.m-cinema #trs::after{left:5px}#trs:hover::after,#trs:focus-visible::after{opacity:1}#trs:focus-visible{outline:0}
+@media(hover:none){#trs::after{opacity:.55;left:calc(50% - 24px)!important;right:auto!important;width:48px;height:4px;border-radius:4px}}
+.ic.lines{border-width:2px 0;border-radius:0;width:18px;height:15px}.ic.lines::after{inset:4.5px 5px auto 0;height:2px}#dktrb[aria-pressed=true]{background:var(--line)}
+.lt{grid-column:1/-1;display:flex;gap:10px;align-items:center;min-height:40px;margin:4px 0 2px;padding:0 10px;border-block:1px solid var(--line);color:var(--ink);cursor:pointer}
 #dktr p{display:grid;grid-template-columns:66px minmax(0,1fr);margin:0;padding:6px 8px;border-radius:7px;line-height:1.45;cursor:pointer;color:var(--soft)}#dktr p:hover{background:var(--up)}
 #dktr p.now{background:var(--saf);color:var(--dark)}#dktr p.now a{color:inherit}
 #plm{margin:0;padding:12px 14px;background:var(--cream);color:var(--dark);line-height:1.5}#plm button{background:var(--dark);color:var(--cream);border:0;border-radius:6px;padding:5px 12px;font-weight:650}#plm a{font-weight:650;margin-left:6px}
