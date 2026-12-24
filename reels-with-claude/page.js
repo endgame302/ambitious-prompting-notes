@@ -7,11 +7,14 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const ytUrl=t=>`https://www.youtube.com/watch?v=${VID}&t=${Math.floor(t)}s`;
 
-/* ---------- contents: pinned, drawer, or opened at the edge you hover */
+/* ---------- contents: pinned, a drawer, or opened from the side whose rail you hover */
 const toc=$('#toc'),tocbtn=$('#tocbtn'),wide=matchMedia('(min-width:1100px)'),hov=$('#hov');
-let peeking=false,closeT=0;
+let peeking=false,closeT=0,shut=false;
 const isPinned=()=>wide.matches&&root.classList.contains('pin');
-const openToc=(side,peek)=>{clearTimeout(closeT);closeT=0;root.classList.toggle('right',side==='right');root.classList.add('open');peeking=!!peek;tocbtn.setAttribute('aria-expanded','true')};
+const openToc=(side,peek)=>{clearTimeout(closeT);closeT=0;const r=side==='right';
+ /* put it behind the right edge first, unseen, or it would slide in across the page from the other side */
+ if(root.classList.contains('right')!==r){toc.style.transition='none';root.classList.remove('open');root.classList.toggle('right',r);toc.offsetWidth;toc.style.transition=''}
+ root.classList.add('open');peeking=!!peek;tocbtn.setAttribute('aria-expanded','true')};
 const backToBtn=()=>tocbtn.focus({preventScroll:true});
 const closeToc=(back=true)=>{const had=toc.contains(document.activeElement);clearTimeout(closeT);closeT=0;root.classList.remove('open');peeking=false;tocbtn.setAttribute('aria-expanded','false');if(back&&had)backToBtn()};
 /* the panel stays visibility:hidden until its slide has begun, and can't take focus before then */
@@ -22,15 +25,20 @@ const pin=on=>{const had=toc.contains(document.activeElement);closeToc(false);ro
 hov.checked=load('hover')!=='off';hov.onchange=()=>save('hover',hov.checked?'on':'off');
 tocbtn.onclick=()=>{if(wide.matches)return pin(true);root.classList.contains('open')?closeToc():(openToc('left'),enter())};
 $('#tochide').onclick=()=>isPinned()?(pin(false),tocbtn.focus()):closeToc();
-for(const e of $$('.edge'))e.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse'&&hov.checked&&!isPinned()&&(peeking||!root.classList.contains('open')))openToc(e.dataset.side,true)});
+/* the rails sit beside the notes. Next to a docked video its resize handle is close by, so there only the thin strip at the screen's edge opens contents */
+const rails=$$('.rail'),strips=[...rails,...$$('.edge')];let wakeT=0;
+const opens=t=>{const e=t.closest('.rail,.edge');return e&&(e.className==='edge'||!$('#dock').classList.contains('m-'+e.dataset.side))};
+for(const e of strips){e.addEventListener('pointerenter',ev=>{clearTimeout(wakeT);if(ev.pointerType==='mouse'&&opens(e))wakeT=setTimeout(()=>{if(hov.checked&&!isPinned()&&(peeking||!root.classList.contains('open')))openToc(e.dataset.side,true)},110)});e.addEventListener('pointerleave',()=>clearTimeout(wakeT))}
+const setRail=s=>{if(!['left','right','both'].includes(s))s='both';for(const e of strips)e.hidden=s!=='both'&&e.dataset.side!==s;for(const b of $$('[data-rail]'))b.setAttribute('aria-pressed',b.dataset.rail===s);return s};
+setRail(load('rail'));for(const b of $$('[data-rail]'))b.onclick=()=>{save('rail',setRail(b.dataset.rail));measure()};
 /* a panel opened by hovering closes once the mouse is clearly away, whether or not it ever got inside */
 const stay=()=>{clearTimeout(closeT);closeT=0},leave=()=>{if(peeking&&!closeT)closeT=setTimeout(()=>{closeT=0;if(peeking&&!root.classList.contains('moving'))closeToc()},300)};
 const track=e=>{if(!peeking||e.pointerType!=='mouse')return;const x=e.clientX,l=toc.offsetLeft,d=Math.max(l-x,x-l-toc.offsetWidth);
  /* the video's frame swallows later moves, so entering it anywhere outside the panel counts */
- root.classList.contains('moving')||e.target.closest('.edge')||d<=(e.target.tagName==='IFRAME'?0:24)?stay():leave()};
+ root.classList.contains('moving')||opens(e.target)||d<=(e.target.tagName==='IFRAME'?0:24)?stay():leave()};
 document.addEventListener('pointermove',track);document.addEventListener('pointerover',track);root.addEventListener('pointerleave',leave);
 toc.addEventListener('click',e=>{if(e.target.closest('a')&&!isPinned())closeToc(false)});
-document.addEventListener('pointerdown',e=>{if(root.classList.contains('open')&&!isPinned()&&!e.target.closest('#toc,#tocbtn')){const had=toc.contains(document.activeElement);closeToc(false);if(had)ifLost(backToBtn)}});
+document.addEventListener('pointerdown',e=>{shut=root.classList.contains('open')&&!isPinned()&&!e.target.closest('#toc,#tocbtn');if(shut){const had=toc.contains(document.activeElement);closeToc(false);if(had)ifLost(backToBtn)}});
 wide.addEventListener('change',closeToc);
 const setW=w=>{w=clamp(Math.round(w),220,460);root.style.setProperty('--tocw',w+'px');save('tocw',w);place()};
 const drag=(el,move,end)=>el.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button,a'))return;e.preventDefault();el.setPointerCapture(e.pointerId);root.classList.add('moving');const m=move(e),up=()=>{root.classList.remove('moving');el.removeEventListener('pointermove',m);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);end&&end()};el.addEventListener('pointermove',m);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
@@ -39,14 +47,24 @@ drag(grip,()=>ev=>setW(root.classList.contains('right')?innerWidth-ev.clientX:ev
 grip.addEventListener('keydown',e=>{const d={ArrowLeft:-20,ArrowRight:20}[e.key];if(d){e.preventDefault();setW(toc.offsetWidth+(root.classList.contains('right')?-d:d))}});
 
 /* ---------- where am I */
-const links=$$('.toclist a'),secs=links.map(a=>$(a.getAttribute('href'))),where=$('#where'),prog=$('#prog');
+const links=$$('.toclist a'),secs=links.map(a=>$(a.getAttribute('href'))),where=$('#where');
+/* the rail is the whole page from top to bottom: a dot for each part, filled in as far as you have read. Dots of short parts are kept apart, so places on the rail and in the page are matched dot by dot */
+for(const r of rails)r.innerHTML='<i></i>'+links.map((a,i)=>`<span data-i="${i}"${$('time',a)?'':' class="ref"'} data-n="${$('span',a).textContent}"></span>`).join('');
+const dots=rails.map(r=>$$('span',r)),far=()=>Math.max(1,root.scrollHeight-innerHeight);let inPage=[0,1],onRail=[0,1];
+const match=(x,a,b)=>{let i=1;while(i<a.length-1&&a[i]<x)i++;const d=a[i]-a[i-1];return b[i-1]+(d?clamp((x-a[i-1])/d,0,1):1)*(b[i]-b[i-1])};
+const measure=()=>{const h=rails.find(r=>!r.hidden).offsetHeight,gap=Math.min(12,h/(secs.length+1)),m=far(),at=secs.map(s=>clamp((s.getBoundingClientRect().top+scrollY-innerHeight*.35)/m,0,1)),y=at.map(v=>v*h);
+ for(let i=1;i<y.length;i++)y[i]=Math.max(y[i],y[i-1]+gap);for(let i=y.length-1,b=h;i>=0;i--,b-=gap)y[i]=Math.min(y[i],b);
+ inPage=[0,...at,1];onRail=[0,...y,h];for(const d of dots)d.forEach((b,i)=>b.style.top=y[i]+'px');fill()};
+const fill=()=>{const h=onRail.at(-1),y=match(clamp(scrollY/far(),0,1),inPage,onRail);for(const r of rails)r.firstChild.style.transform=`scaleY(${y/h})`};
+/* a press that has just closed contents does nothing more */
+for(const r of rails)r.onclick=e=>{clearTimeout(wakeT);if(shut)return;if(!matchMedia('(hover:hover)').matches){openToc(r.dataset.side);return enter()}const b=e.target.closest('span');b?secs[b.dataset.i].scrollIntoView():scrollTo(0,far()*match(e.clientY-r.getBoundingClientRect().top,onRail,inPage))};
 let cur=-1,tick=0;
 const spot=()=>{tick=0;let n=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)n=i});
- const max=root.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?clamp(scrollY/max,0,1):0})`;
- if(n===cur)return;if(links[cur])links[cur].removeAttribute('aria-current');cur=n;const a=links[n];
+ fill();
+ if(n===cur)return;if(links[cur])links[cur].removeAttribute('aria-current');cur=n;for(const d of dots)d.forEach((b,i)=>{b.classList.toggle('on',i===n);b.classList.toggle('past',i<n)});const a=links[n];
  where.textContent=a?$('span',a).textContent:'';if(!a)return;a.setAttribute('aria-current','true');
  const L=$('.toclist'),r=a.getBoundingClientRect(),b=L.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)L.scrollTop+=r.top-b.top-b.height/2};
-addEventListener('scroll',()=>{tick=tick||requestAnimationFrame(spot)},{passive:true});addEventListener('resize',spot);spot();
+addEventListener('scroll',()=>{tick=tick||requestAnimationFrame(spot)},{passive:true});addEventListener('resize',()=>{measure();spot()});new ResizeObserver(measure).observe($('main'));measure();spot();
 
 /* ---------- copy */
 const card=e=>e.closest('.prompt,.pf');
@@ -131,17 +149,19 @@ const anchor=()=>{const top=pad.t+58;for(const e of $$('main p,main h2,main h3,m
 const place=()=>{if(dock.hidden)return;const st=dock.style,w=vw(),h=innerHeight,left=isPinned()?toc.offsetWidth:0,n=narrow();const p={l:0,r:0,t:0,b:0};
  st.left=st.top=st.right=st.bottom=st.width='';stage.style.height='';
  if(mode==='page'){const r=slot.getBoundingClientRect();st.left=r.left+scrollX+'px';st.top=r.top+scrollY+'px';st.width=r.width+'px';stage.style.height=r.height+'px'}
- else if(mode==='float'){const fw=n&&S.x==null?w-16:clamp(S.w,minW(),w-16);st.width=fw+'px';if(S.x!=null){st.left=clamp(S.x,8,Math.max(8,w-fw-8))+'px';st.top=clamp(S.y,8,Math.max(8,h-dock.offsetHeight-8))+'px'}else if(n)st.left=st.bottom='8px';else st.right=st.bottom='16px'}
+ else if(mode==='float'){const fw=n&&S.x==null?w-16:clamp(S.w,minW(),w-16);st.width=fw+'px';if(S.x!=null){st.left=clamp(S.x,8,Math.max(8,w-fw-8))+'px';st.top=clamp(S.y,8,Math.max(8,h-dock.offsetHeight-8))+'px'}else if(n)st.left=st.bottom='8px';else{st.right='30px';st.bottom='16px'}}
  else if(mode==='left'||mode==='right'){const d=n?clamp(S.swN,200,w*.62):clamp(S.sw,300,Math.max(300,w-left-400));/* 200 is the video itself, the smallest YouTube allows; the dock's border comes on top */
   const dw=n?d+dock.offsetWidth-dock.clientWidth:d;st.width=dw+'px';p[mode[0]]=dw;st[mode]=mode==='left'?left+'px':'0'}
  else if(mode==='top'||mode==='bottom'){const full=w-left,d=clamp(S.bh||(n?full*9/16:300),200,h*(n?.5:.62));st.left=left+'px';st.right='0';stage.style.height=d+'px';st[mode]='0';p[mode[0]]=dock.offsetHeight}
  for(const k in p)if(p[k]!==pad[k]){pad[k]=p[k];root.style.setProperty('--d'+k,p[k]+'px')}};
 /* a side dock on a phone leaves no room for the second transcript */
 const fit=()=>{const side=mode==='left'||mode==='right',slim=narrow()&&side;root.classList.toggle('slim',slim);dktr.hidden=slim;if(!slim&&(side||mode==='top'||mode==='bottom'))fillLines()};
+/* a side panel comes in from its own side. Not before the player is ready: YouTube stalls when it loads out of sight */
+const slideIn=m=>{const from={left:'-100%,0',right:'100%,0',top:'0,-100%',bottom:'0,100%'}[m];if(from&&ready&&!matchMedia('(prefers-reduced-motion:reduce)').matches)dock.animate([{transform:`translate(${from})`},{transform:'none'}],{duration:160,easing:'ease-out'})};
 const setMode=(m,isAuto)=>{closeLay();if(m==='full'){const go=()=>stage.requestFullscreen&&stage.requestFullscreen().catch(()=>setMode('cinema'));return stage.requestFullscreen?go():setMode('cinema')}
  if(m==='cinema'&&mode!=='cinema')before=mode;
  const a=mode==='float'&&m==='page'||mode==='page'&&m==='float'?null:anchor();
- mode=m;auto=!!isAuto;if(!isAuto&&m!=='cinema'){S.pref=m;if(m!=='page')narrow()?S.awayN=m:S.away=m;keep()}
+ if(m!==mode)slideIn(m);mode=m;auto=!!isAuto;if(!isAuto&&m!=='cinema'){S.pref=m;if(m!=='page')narrow()?S.awayN=m:S.away=m;keep()}
  dock.className='m-'+m+(narrow()?' n':'');root.classList.toggle('docked',m!=='page');root.classList.toggle('dim',m==='cinema');fit();
  place();place();if(a)scrollBy(0,a[0].getBoundingClientRect().top-Math.max(a[1],pad.t+70));ui();if(lineNow)follow(true)};
 /* scrolled away while it plays: move beside the notes, and return when its place is back in view */
@@ -181,7 +201,7 @@ $('#dkrs').addEventListener('keydown',e=>{const d={ArrowLeft:[-20,0],ArrowRight:
 
 /* ---------- what's playing: chapter in the contents, line in the transcripts */
 const label=t=>{const i=secs.findIndex(s=>s.dataset.a&&t>=+s.dataset.a&&t<+s.dataset.b);$('#dkt').textContent=clock(t)+(i<0?'':'  '+$('span',links[i]).textContent);nowb.textContent=clock(t);
- if(tocNow!==i){if(links[tocNow])links[tocNow].classList.remove('on');if(links[i])links[i].classList.add('on');tocNow=i}};
+ if(tocNow!==i){if(links[tocNow])links[tocNow].classList.remove('on');if(links[i])links[i].classList.add('on');for(const d of dots)d.forEach((b,j)=>b.classList.toggle('live',j===i));tocNow=i}};
 const ui=()=>{const live=began||tries||!msg.hidden||state===3;$('.play').hidden=canPlay&&!!live;nowb.hidden=!live;for(const b of [nowb,$('#dkplay')])b.classList.toggle('on',state===1||state===3);root.classList.toggle('playing',state===1);home.classList.toggle('empty',mode!=='page'||slot!==home)};
 let twin=null;
 const fillLines=()=>{if(twin)return;twin=new Map();const f=document.createDocumentFragment();for(const l of lines){const p=document.createElement('p'),a=$('a',l.p).cloneNode(true),s=document.createElement('span');s.textContent=l.text;p.append(a,s);p.onclick=e=>{if(!e.target.closest('a')&&!String(getSelection()))a.click()};twin.set(l,p);f.append(p)}dktr.append(f);if(lineNow)twin.get(lineNow).classList.add('now')};

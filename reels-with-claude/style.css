@@ -2,7 +2,8 @@
    Yellow means play, where you are, or the one rule to remember. Cream cards are something to copy.
    Two widths: reading text at 690px, everything else at the full 996px. Six text sizes: 15, 17, 21, 28, 46, 60. */
 :root{color-scheme:dark;--bg:#1a1715;--deep:#141110;--up:#25211e;--line:#3b352f;--ink:#f8f1e4;--soft:#ddd3c4;--mute:#bbb0a2;--saf:#f4b41f;--cream:#f5ecd9;--dark:#1a1715;--tan:#6b5d48;--quote:#f7cfa6;--coral:#ef8260;--leaf:#7fcfa0;
---tocw:264px;--gut:clamp(16px,4cqi,56px);--pad:max(var(--gut),(100cqi - 1074px)/2);--tm:78px;--dl:0px;--dr:0px;--dt:0px;--db:0px}
+--tocw:264px;--gut:clamp(16px,4cqi,56px);--pad:max(var(--gut),(100cqi - 1074px)/2);--tm:78px;--tp:0px;--dl:0px;--dr:0px;--dt:0px;--db:0px}
+@media(hover:hover){:root{--gut:clamp(34px,4cqi,56px)}}
 *,::before,::after{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;scroll-padding-top:calc(72px + var(--dt));-webkit-text-size-adjust:100%}
 body{margin:0;padding:var(--dt) var(--dr) var(--db) var(--dl);background:var(--bg);color:var(--ink);font:17px/1.62 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -39,18 +40,30 @@ figcaption .t{margin-right:.45em}
 .tochead button{background:none;border:0;color:var(--mute);padding:9px 10px;font-size:15px;border-radius:6px}.tochead button:hover{color:var(--ink);background:var(--up)}
 .toclist{flex:1;overflow-y:auto;padding:10px 10px 20px;overscroll-behavior:contain}
 .toclist p{margin:16px 12px 6px;font-size:15px;color:var(--mute)}
-.toclist a{display:flex;gap:12px;padding:7px 12px;border-radius:7px;color:var(--soft);font-size:15px;line-height:1.4;text-decoration:none}
+.toclist a{display:flex;gap:12px;padding:6px 12px;border-radius:7px;color:var(--soft);font-size:15px;line-height:1.4;text-decoration:none}
 .toclist a:hover{background:var(--up);color:var(--ink)}
 .toclist b{width:11px;flex:none;color:var(--mute);font-weight:750}.toclist time{color:var(--mute);margin-left:auto}
 .toclist a[aria-current]{background:var(--saf);color:var(--dark);font-weight:700}.toclist a[aria-current] :is(b,time){color:inherit}
 .toclist a.on:not([aria-current]) time{color:var(--saf)}
-.tocfoot{display:flex;gap:10px;align-items:center;padding:11px 20px;border-top:1px solid var(--line);font-size:15px;line-height:1.35;color:var(--mute);cursor:pointer}
+.tocfoot{padding:10px 16px 10px 20px;border-top:1px solid var(--line);font-size:15px;line-height:1.35;color:var(--mute)}.tocfoot label{display:flex;gap:10px;align-items:center;margin-top:9px;cursor:pointer}
+.seg{display:flex;align-items:center;gap:5px}.seg span{margin-right:auto}.seg button{min-height:34px;padding:0 9px;border:1px solid var(--line);border-radius:7px;background:none;color:var(--soft)}@media(hover:none){.seg button{min-height:42px;padding:0 13px}}.seg button:hover{border-color:var(--mute)}.seg [aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--dark);font-weight:650}
+@media(hover:none){.tocfoot label{display:none}}
 input[type=checkbox]{accent-color:var(--cream);width:18px;height:18px;flex:none;margin:0}
 .grip{position:absolute;inset-block:0;right:-5px;width:10px;cursor:col-resize;touch-action:none}.right .grip{right:auto;left:-5px}
 .grip::after{content:"";position:absolute;top:50%;left:3px;width:4px;height:44px;margin-top:-22px;border-radius:4px;background:var(--line)}.grip:hover::after,.grip:focus-visible::after{background:var(--saf)}
-/* the strips that open contents stay at the true edge of the screen, clear of a docked player's resize handle */
-.edge{display:none;position:fixed;z-index:25;inset-block:0;left:0;width:12px}.edge[data-side=right]{left:auto;right:0}
-body:has(#dock.m-left) .edge[data-side=left],body:has(#dock.m-right) .edge[data-side=right]{width:5px}
+/* the rail: the page from top to bottom, at the left, the right or both. It stays beside the notes when a video is docked */
+.rail{--o:0px;position:fixed;z-index:21;top:calc(var(--dt) + 72px);bottom:calc(var(--db) + 18px);width:20px;cursor:pointer;background:linear-gradient(var(--bg),var(--bg)) 0/100% 100% no-repeat;box-shadow:-9px 0 var(--bg)}.rail[data-side=right]{box-shadow:9px 0 var(--bg)}
+.rail[data-side=left]{left:calc(var(--tp) + var(--dl) + var(--o))}.rail[data-side=right]{right:calc(var(--dr) + var(--o))}
+body:has(#dock.m-left) .rail[data-side=left],body:has(#dock.m-right) .rail[data-side=right]{--o:9px}
+.rail::before,.rail i{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;border-radius:2px;background:var(--line)}.rail i{background:var(--saf);transform-origin:0 0}
+.rail span{position:absolute;left:5px;width:10px;height:10px;margin-top:-5px;padding:0;border:2px solid #857a6b;border-radius:50%;background:var(--bg)}.rail .ref{left:7px;width:6px;height:6px;margin-top:-3px;border:0;background:#857a6b}
+.rail span::before{content:"";position:absolute;inset:-4px -7px}.rail .past{border-color:var(--saf);background:var(--saf)}.rail :is(.on,span:hover){border-color:var(--saf);background:var(--saf);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--saf)}.rail .live:not(.on){box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--cream)}
+.rail span:hover::after{content:attr(data-n);position:absolute;top:50%;left:20px;transform:translateY(-50%);padding:6px 11px;border:1px solid var(--line);border-radius:7px;background:var(--up);color:var(--ink);font-size:15px;line-height:1.3;white-space:nowrap;pointer-events:none}.rail[data-side=right] span:hover::after{left:auto;right:20px}
+/* beside a docked video, contents opens from the strip at the true edge of the screen, clear of the resize handle */
+.edge{display:none;position:fixed;z-index:25;inset-block:0;left:0;width:5px}.edge[data-side=right]{left:auto;right:0}
+@media(hover:hover){body:has(#dock.m-left) .edge[data-side=left],body:has(#dock.m-right) .edge[data-side=right]{display:block}}
+/* on a touch screen the rail is slimmer, and a tap on it opens contents from that side */
+@media(hover:none){.rail{width:14px;background-size:8px 100%;box-shadow:none!important}.rail::before,.rail i{left:3px}.rail span{left:1px;width:6px;height:6px;margin-top:-3px;border-width:1px}.rail .ref{left:2px;width:4px;height:4px;margin-top:-2px}.rail[data-side=right]{transform:scaleX(-1)}.rail :is(.on,span:hover){box-shadow:0 0 0 2px var(--saf)}.rail span:hover::after{display:none}}
 
 .ic{position:relative;display:inline-block;flex:none;width:24px;height:17px;border:2px solid currentColor;border-radius:3px}.ic::after{content:"";position:absolute;background:currentColor}
 .ic.page::after{inset:2px 4px 5px}.ic.float::after{right:1px;bottom:1px;width:9px;height:6px}.ic.left::after{inset:0 60% 0 0}.ic.right::after{inset:0 0 0 60%}.ic.top::after{inset:0 0 55%}.ic.bottom::after{inset:55% 0 0}.ic.cinema::after{inset:2px}.ic.full::after{inset:0}
@@ -61,13 +74,11 @@ body:has(#dock.m-left) .edge[data-side=left],body:has(#dock.m-right) .edge[data-
 #bar button:hover,.play:hover{border-color:var(--saf)}
 #bar .ic{display:none}
 #where{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute);font-size:15px}
-#prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--saf);transform:scaleX(0);transform-origin:0 0}
 .docked #bar :is(.play,#now,#laybtn){display:none}
 @media(min-width:1100px){
  .pin body{padding-left:calc(var(--tocw) + var(--dl))}
  .pin #toc{visibility:visible;transform:none;box-shadow:none;left:0;right:auto}
- .pin #tocbtn{display:none}
- html:not(.pin) .edge{display:block}
+ .pin{--tp:var(--tocw)}.pin #tocbtn,.pin .edge{display:none!important}.pin .rail[data-side=left]{--o:7px}
 }
 
 /* ---- page frame */
@@ -310,4 +321,4 @@ footer{margin-top:80px;color:var(--mute);font-size:15px}
  #bar{gap:8px;padding-inline:10px}#bar .ic{display:inline-block}#bar button>span{display:none}#bar #tocbtn,#bar #laybtn{width:44px;padding:0}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important}}
-@media print{#toc,#bar,#dock,#lay,.edge,.copy,.slides,.pn{display:none!important}.pin body{padding:0}body{background:#fff;color:#000}.prompt,.pf{border:1px solid #999}.q{color:inherit}}
+@media print{#toc,#bar,.rail,#dock,#lay,.edge,.copy,.slides,.pn{display:none!important}.pin body{padding:0}body{background:#fff;color:#000}.prompt,.pf{border:1px solid #999}.q{color:inherit}}

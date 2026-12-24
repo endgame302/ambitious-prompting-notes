@@ -20,11 +20,16 @@
 <nav id="toc" aria-label="Contents">
   <div class="tochead"><a href="#top">Reels with Claude</a><button id="tochide" type="button">Hide</button></div>
   <div class="toclist"><ol><li><a href="#how"><span>How it works</span><time>0:00</time></a></li><li><a href="#rules"><span>Five rules</span><time>1:35</time></a></li><li><a href="#setup"><span>Set up</span><time>3:09</time></a></li><li class=st><a href="#words"><b>1</b><span>Words</span><time>4:17</time></a></li><li class=st><a href="#scenes"><b>2</b><span>Scenes</span><time>5:29</time></a></li><li class=st><a href="#photos"><b>3</b><span>Photos</span><time>6:46</time></a></li><li class=st><a href="#cut"><b>4</b><span>Cut out</span><time>7:49</time></a></li><li class=st><a href="#voice"><b>5</b><span>Voice</span><time>8:53</time></a></li><li class=st><a href="#build"><b>6</b><span>Build</span><time>9:34</time></a></li><li class=st><a href="#sound"><b>7</b><span>Sound and export</span><time>11:10</time></a></li><li><a href="#own"><span>Make it your own</span><time>13:01</time></a></li><li><a href="#skill"><span>Use the skill</span><time>13:48</time></a></li><li><a href="#remember"><span>What to remember</span><time>15:20</time></a></li></ol><p>Look it up</p><ol><li><a href="#fixes"><span>What went wrong, and the fix</span></a></li><li><a href="#prompts"><span>All the prompts</span></a></li><li><a href="#checklist"><span>Checklist</span></a></li><li><a href="#glossary"><span>Glossary</span></a></li><li><a href="#transcript"><span>Transcript</span></a></li><li><a href="#sources"><span>Sources</span></a></li></ol></div>
-  <label class="tocfoot" for="hov"><input type="checkbox" id="hov" checked> <span>When hidden, open at the screen edge</span></label>
+  <div class="tocfoot">
+    <div class="seg" role="group" aria-label="Which side the rail is on"><span>Rail</span><button type="button" data-rail="left">Left</button><button type="button" data-rail="right">Right</button><button type="button" data-rail="both">Both</button></div>
+    <label for="hov"><input type="checkbox" id="hov" checked> <span>Hover it to open contents</span></label>
+  </div>
   <div class="grip" id="tocgrip" role="separator" aria-orientation="vertical" aria-label="Resize contents" tabindex="0"></div>
 </nav>
 <div class="edge" data-side="left" aria-hidden="true"></div>
 <div class="edge" data-side="right" aria-hidden="true"></div>
+<div class="rail" data-side="left" aria-hidden="true"></div>
+<div class="rail" data-side="right" aria-hidden="true"></div>
 
 <div id="bar">
   <button id="tocbtn" type="button" aria-controls="toc" aria-expanded="false"><i class="ic list" aria-hidden="true"></i><span>Contents</span></button>
@@ -32,7 +37,6 @@
   <a class="play" href="https://www.youtube.com/watch?v=3ELRISn7FUk" data-t="0" target="_blank" rel="noopener">Play video</a>
   <button id="now" type="button" hidden aria-label="Play or pause"></button>
   <button id="laybtn" type="button" aria-haspopup="true" aria-expanded="false" hidden><i class="ic float" aria-hidden="true"></i><span>Video layout</span></button>
-  <i id="prog" aria-hidden="true"></i>
 </div>
 
 <main id="main">
