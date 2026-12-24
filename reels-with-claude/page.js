@@ -79,14 +79,45 @@ const count=()=>$('#cnt').textContent=`${boxes.filter(b=>b.checked).length} of $
 for(const b of boxes){const k=b.nextElementSibling.textContent;b.checked=!!done[k];b.onchange=()=>{b.checked?done[k]=1:delete done[k];save('checks',JSON.stringify(done));count()}}
 $('#reset').onclick=()=>{done={};boxes.forEach(b=>b.checked=false);save('checks','{}');count()};count();
 
-/* ---------- slides */
-const lb=$('#lb'),sl=$$('.gal button');let at=0;
-const show=i=>{at=(i+sl.length)%sl.length;const b=sl[at],t=+b.dataset.t,c=$('span',b).textContent;$('#lbi').src=$('img',b).src;$('#lbi').alt=c;$('#lbc').textContent=`${clock(t)}  ${c}`;const a=$('#lbt');a.href=ytUrl(t);a.dataset.t=t};
-sl.forEach((b,i)=>b.onclick=()=>{show(i);lb.showModal()});
+/* ---------- the preview window: any picture or slide, large, with the one before and after it */
+const lb=$('#lb'),lbi=$('#lbi'),lbs=$('#lbs'),lbt=$('#lbt'),behind=$$('main,#bar,#toc,.rail,.edge');
+const pics=$$('main a.shot').map(a=>({el:a,src:$('img',a).src,big:a.href,cap:a.dataset.cap,t:+a.dataset.at}));
+const slides=$$('.gal button').map(b=>{const s=$('img',b).src;return {el:b,src:s,big:s.replace('/frames/','/big/'),cap:$('span',b).textContent,t:+b.dataset.t}});
+let list=pics,at=0;
+const fresh=(it,n)=>{const i=new Image();i.onload=()=>{if(lb.open&&list[at]===it){lbi.src=it.big;scale()}};i.src=it.big;if(n)new Image().src=n.big};
+/* a picture with more in it than fits can be pressed again to see it at full size */
+const scale=()=>{const r=Math.min(lbs.clientWidth/lbi.naturalWidth,lbs.clientHeight/lbi.naturalHeight);lbs.classList.toggle('can',r<.85)};
+const show=i=>{at=(i+list.length)%list.length;const it=list[at];lbs.classList.remove('zoom');lbi.src=it.src;lbi.alt=it.cap;$('#lbc').textContent=it.cap;$('#lbk').textContent=`${list===pics?'Picture':'Slide'} ${at+1} of ${list.length}`;
+ lbt.href=ytUrl(it.t);lbt.dataset.t=it.t;lbt.textContent='Play from '+clock(it.t);fresh(it,list[(at+1)%list.length])};
+/* not a modal dialog: the video has to stay usable beside the picture */
+const view=(set,el)=>{list=set;closeLay();closePv();if(!isPinned())closeToc(false);lb.show();root.classList.add('viewing');for(const e of behind)e.inert=true;show(set.findIndex(p=>p.el===el));lb.focus()};
 $('#lbp').onclick=()=>show(at-1);$('#lbn').onclick=()=>show(at+1);$('#lbx').onclick=()=>lb.close();
-lb.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();show(at+d)}});
-lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
-lb.addEventListener('close',()=>{const b=sl[at],d=b.closest('details:not([open])');(d?$('summary',d):b).focus({preventScroll:true})});
+lbi.onclick=e=>{if(!lbs.classList.contains('can')&&!lbs.classList.contains('zoom'))return;const r=lbi.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ if(lbs.classList.toggle('zoom'))lbs.scrollTo(lbi.offsetWidth*x-lbs.clientWidth/2,lbi.offsetHeight*y-lbs.clientHeight/2)};
+lbi.onload=()=>scale();addEventListener('resize',()=>lb.open&&scale());
+addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&lb.open&&lay.hidden&&!e.target.closest('#dock')&&!lbs.classList.contains('zoom')){e.preventDefault();show(at+d)}});
+let sx=null;lbs.addEventListener('touchstart',e=>{sx=e.touches.length===1&&!lbs.classList.contains('zoom')?e.touches[0].clientX:null},{passive:true});
+lbs.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)show(at+(d<0?1:-1))});
+/* closing goes back to the picture you were looking at */
+lb.addEventListener('close',()=>{root.classList.remove('viewing');for(const e of behind)e.inert=false;const b=list[at].el,d=b.closest('details:not([open])'),off=b.closest('.nopics'),f=d?$('summary',d):off&&list===pics?$('.ptog',off)||picbtn:b;f.focus({preventScroll:true});f.scrollIntoView({block:'nearest'});check()});
+
+/* ---------- pictures on or off: everywhere, or in one part */
+const pv=$('#pv'),picbtn=$('#picbtn'),parts=[[$('#top'),'At the top'],...$$('main>section').filter(s=>$('.shot',s)).map(s=>[s,$(`.toclist a[href="#${s.id}"] span`).textContent])];
+let off=new Set;try{off=new Set(JSON.parse(load('pics'))||[])}catch(e){}
+pv.innerHTML='<label class="all"><input type="checkbox" id="pall"> <span>All pictures</span></label><div class="each">'+parts.map(([s,n])=>`<label><input type="checkbox" data-part="${s.id}"> <span>${n}</span></label>`).join('')+'</div><label class="all"><input type="checkbox" id="pgo"> <span>Play buttons by the pictures</span></label>';
+for(const [s] of parts){const l=$('.lab',s);if(!l)continue;const b=document.createElement('button');b.type='button';b.className='ptog';b.onclick=()=>setPics([s.id],off.has(s.id),b);l.append(b)}
+const paint=()=>{for(const [s] of parts){const o=off.has(s.id),b=$('.ptog',s);s.classList.toggle('nopics',o);if(b)b.textContent=o?'Show pictures':'Hide pictures';$(`[data-part="${s.id}"]`,pv).checked=!o}
+ const all=$('#pall');all.checked=!off.size;all.indeterminate=!!off.size&&off.size<parts.length};
+/* what you were reading stays where it was */
+const steady=(f,el)=>{const a=el?[el,el.getBoundingClientRect().top]:anchor();f();if(a)scrollBy(0,a[0].getBoundingClientRect().top-a[1])};
+const setPics=(ids,on,el)=>steady(()=>{for(const i of ids)on?off.delete(i):off.add(i);paint();save('pics',JSON.stringify([...off]))},el);
+const allPics=on=>setPics(parts.map(p=>p[0].id),on);
+const pgo=$('#pgo');pgo.checked=load('plays')!=='off';root.classList.toggle('noplay',!pgo.checked);
+pgo.onchange=()=>steady(()=>{root.classList.toggle('noplay',!pgo.checked);save('plays',pgo.checked?'on':'off')});
+$('#pall').onchange=e=>allPics(e.target.checked);for(const i of $$('[data-part]',pv))i.onchange=()=>setPics([i.dataset.part],i.checked);
+const closePv=()=>{if(pv.hidden)return;const had=pv.contains(document.activeElement);pv.hidden=true;picbtn.setAttribute('aria-expanded','false');if(had)picbtn.focus({preventScroll:true})};
+picbtn.onclick=()=>{if(!pv.hidden)return closePv();closeLay();pv.hidden=false;picbtn.setAttribute('aria-expanded','true');const r=picbtn.getBoundingClientRect();pv.style.top=r.bottom+6+'px';pv.style.left=clamp(r.right-pv.offsetWidth,8,innerWidth-pv.offsetWidth-8)+'px';$('#pall').focus({preventScroll:true})};
+document.addEventListener('pointerdown',e=>{if(!pv.hidden&&!e.target.closest('#pv,#picbtn')){closePv();ifLost(()=>picbtn.focus({preventScroll:true}))}});
 
 /* ---------- transcript search */
 const tr=$('#tr'),lines=$$('p[data-s]',tr).map(p=>({p,t:+p.dataset.s,s:$('span',p),text:$('span',p).textContent}));
@@ -106,7 +137,7 @@ const home=$('#slot'),dock=$('#dock'),stage=$('#stage'),msg=$('#plm'),dktr=$('#d
 const MODES=[['page','In the page'],['float','Floating'],['left','Dock left'],['right','Dock right'],['top','Dock top'],['bottom','Dock bottom'],['cinema','Cinema'],['full','Full screen']];
 let S={pref:'page',away:'',awayN:'',x:null,y:null,w:320,sw:400,swN:200,bh:0};try{S={...S,...JSON.parse(load('video')||'{}')}}catch(e){}
 const keep=()=>save('video',JSON.stringify(S)),vw=()=>root.clientWidth,narrow=()=>vw()<760,minW=()=>Math.min(320,vw()-16);
-let P=null,ready=false,state=-1,began=false,want=0,tries=0,api=null,stallT=0,slot=home,mode='page',auto=false,before='page',lineNow=null,tocNow=null;
+let P=null,ready=false,state=-1,began=false,want=0,tries=0,api=null,stallT=0,mode='page',auto=false,before='page',lineNow=null,tocNow=null;
 
 const getApi=()=>api=api||new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=()=>ok(window.YT);const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{api=null;no()};document.head.append(s)});
 const calm=()=>{clearTimeout(stallT);stallT=0};
@@ -127,29 +158,29 @@ const mount=(t,go)=>{want=t;P=null;ready=began=false;state=-1;calm();msg.hidden=
   onError:mine(()=>{calm();if(began)return note('YouTube stopped the video.');tries++;
    if(tries===1)mount(want,true);else if(tries===2){mount(want,false);note('YouTube didn’t start it by itself. Press the play button on the video.')}else note('YouTube won’t play the video here right now.')})}})}).catch(()=>{if(go)note('YouTube couldn’t load here.')})};
 
-const play=(t,spot)=>{want=t;msg.hidden=true;
- if(spot){slot=spot;setMode('page',true)}
- else{if(slot!==home&&mode==='page')slot=home;if(mode==='page'){if(S.pref!=='page')setMode(S.pref);else if(seen()<.3)setMode(away(),true)}}
+const play=t=>{want=t;msg.hidden=true;
+ if(mode==='page'){if(S.pref!=='page')setMode(S.pref);else if(lb.open||seen()<.3)setMode(away(),true)}
  if(ready&&began){P.seekTo(t,true);P.playVideo()}else{tries=0;mount(t,true)}
  place();ui();label(t)};
 const toggle=()=>{if(!ready||!began)play(want);else state===1?P.pauseVideo():P.playVideo()};
 $('#plr').onclick=()=>{tries=0;mount(want,true)};
 
-/* pictures shaped like the video play in place; narrower ones start the player beside the notes */
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-t]');if(!a||!canPlay||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(lb.open)lb.close();
- let spot=a.closest('#slot')?home:null;if(a.classList.contains('shot')&&S.pref==='page'){const r=a.getBoundingClientRect(),k=r.width/r.height;if(r.width>=340&&k>1.6&&k<1.95)spot=a}
- play(+a.dataset.t,spot)});
+/* a picture opens large; a time or a play button starts the video, and the picture stays */
+document.addEventListener('click',e=>{if(lb.open&&!e.target.closest('#lb,#dock,#lay')){e.preventDefault();return lb.close()}
+ const g=e.target.closest('.gal button');if(g)return view(slides,g);if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ const s=e.target.closest('a.shot');if(s){e.preventDefault();return view(pics,s)}
+ const a=e.target.closest('a[data-t]');if(!a||!canPlay)return;e.preventDefault();if(a.closest('#slot')&&mode!=='page')setMode('page',true);play(+a.dataset.t)});
 
 /* ---------- where the video sits */
 const away=()=>(narrow()?S.awayN:S.away)||(narrow()?'top':'float');
 const pad={l:0,r:0,t:0,b:0};
-const seen=()=>{const r=slot.getBoundingClientRect(),a=Math.max(r.top,pad.t+54),b=Math.min(r.bottom,innerHeight-pad.b);return r.height?Math.max(0,b-a)/r.height:0};
+const seen=()=>{const r=home.getBoundingClientRect(),a=Math.max(r.top,pad.t+54),b=Math.min(r.bottom,innerHeight-pad.b);return r.height?Math.max(0,b-a)/r.height:0};
 /* the first line you can see, so a change of layout can put it back where it was */
-const anchor=()=>{const top=pad.t+58;for(const e of $$('main p,main h2,main h3,main h4,main li,main tr')){const r=e.getBoundingClientRect();if(e.checkVisibility?.()!==false&&r.height&&r.top>=top&&r.top<innerHeight)return [e,r.top]}return null};
+const anchor=()=>{const top=pad.t+58;for(const e of $$('main p,main h2,main h3,main h4,main li,main tr')){const r=e.getBoundingClientRect();if(!e.closest('figure')&&e.checkVisibility?.()!==false&&r.height&&r.top>=top&&r.top<innerHeight)return [e,r.top]}return null};
 const place=()=>{if(dock.hidden)return;const st=dock.style,w=vw(),h=innerHeight,left=isPinned()?toc.offsetWidth:0,n=narrow();const p={l:0,r:0,t:0,b:0};
  st.left=st.top=st.right=st.bottom=st.width='';stage.style.height='';
- if(mode==='page'){const r=slot.getBoundingClientRect();st.left=r.left+scrollX+'px';st.top=r.top+scrollY+'px';st.width=r.width+'px';stage.style.height=r.height+'px'}
- else if(mode==='float'){const fw=n&&S.x==null?w-16:clamp(S.w,minW(),w-16);st.width=fw+'px';if(S.x!=null){st.left=clamp(S.x,8,Math.max(8,w-fw-8))+'px';st.top=clamp(S.y,8,Math.max(8,h-dock.offsetHeight-8))+'px'}else if(n)st.left=st.bottom='8px';else{st.right='30px';st.bottom='16px'}}
+ if(mode==='page'){const r=home.getBoundingClientRect();st.left=r.left+scrollX+'px';st.top=r.top+scrollY+'px';st.width=r.width+'px';stage.style.height=r.height+'px'}
+ else if(mode==='float'){const fw=n&&S.x==null?w-16:clamp(S.w,minW(),w-16);st.width=fw+'px';root.style.setProperty('--fw',fw+'px');if(S.x!=null){st.left=clamp(S.x,8,Math.max(8,w-fw-8))+'px';st.top=clamp(S.y,8,Math.max(8,h-dock.offsetHeight-8))+'px'}else if(n)st.left=st.bottom='8px';else{st.right='30px';st.bottom='16px'}}
  else if(mode==='left'||mode==='right'){const d=n?clamp(S.swN,200,w*.62):clamp(S.sw,300,Math.max(300,w-left-400));/* 200 is the video itself, the smallest YouTube allows; the dock's border comes on top */
   const dw=n?d+dock.offsetWidth-dock.clientWidth:d;st.width=dw+'px';p[mode[0]]=dw;st[mode]=mode==='left'?left+'px':'0'}
  else if(mode==='top'||mode==='bottom'){const full=w-left,d=clamp(S.bh||(n?full*9/16:300),200,h*(n?.5:.62));st.left=left+'px';st.right='0';stage.style.height=d+'px';st[mode]='0';p[mode[0]]=dock.offsetHeight}
@@ -158,33 +189,33 @@ const place=()=>{if(dock.hidden)return;const st=dock.style,w=vw(),h=innerHeight,
 const fit=()=>{const side=mode==='left'||mode==='right',slim=narrow()&&side;root.classList.toggle('slim',slim);dktr.hidden=slim;if(!slim&&(side||mode==='top'||mode==='bottom'))fillLines()};
 /* a side panel comes in from its own side. Not before the player is ready: YouTube stalls when it loads out of sight */
 const slideIn=m=>{const from={left:'-100%,0',right:'100%,0',top:'0,-100%',bottom:'0,100%'}[m];if(from&&ready&&!matchMedia('(prefers-reduced-motion:reduce)').matches)dock.animate([{transform:`translate(${from})`},{transform:'none'}],{duration:160,easing:'ease-out'})};
-const setMode=(m,isAuto)=>{closeLay();if(m==='full'){const go=()=>stage.requestFullscreen&&stage.requestFullscreen().catch(()=>setMode('cinema'));return stage.requestFullscreen?go():setMode('cinema')}
+const setMode=(m,isAuto)=>{closeLay();if(lb.open&&m==='page')lb.close();if(m==='full'){const go=()=>stage.requestFullscreen&&stage.requestFullscreen().catch(()=>setMode('cinema'));return stage.requestFullscreen?go():setMode('cinema')}
  if(m==='cinema'&&mode!=='cinema')before=mode;
  const a=mode==='float'&&m==='page'||mode==='page'&&m==='float'?null:anchor();
  if(m!==mode)slideIn(m);mode=m;auto=!!isAuto;if(!isAuto&&m!=='cinema'){S.pref=m;if(m!=='page')narrow()?S.awayN=m:S.away=m;keep()}
- dock.className='m-'+m+(narrow()?' n':'');root.classList.toggle('docked',m!=='page');root.classList.toggle('dim',m==='cinema');fit();
+ dock.className='m-'+m+(narrow()?' n':'');root.classList.toggle('docked',m!=='page');root.classList.toggle('corner',m==='float'&&S.x==null);root.classList.toggle('dim',m==='cinema');fit();
  place();place();if(a)scrollBy(0,a[0].getBoundingClientRect().top-Math.max(a[1],pad.t+70));ui();if(lineNow)follow(true)};
 /* scrolled away while it plays: move beside the notes, and return when its place is back in view */
-const check=()=>{if(dock.hidden)return;if(mode==='page'&&(state===1||state===3&&began)&&seen()<.3)setMode(away(),true);else if(auto&&mode!=='page'&&mode!=='cinema'&&seen()>.55)setMode('page',true)};
+const check=()=>{if(dock.hidden||lb.open)return;if(mode==='page'&&(state===1||state===3&&began)&&seen()<.3)setMode(away(),true);else if(auto&&mode!=='page'&&mode!=='cinema'&&seen()>.55)setMode('page',true)};
 let ct=0;addEventListener('scroll',()=>{ct=ct||requestAnimationFrame(()=>{ct=0;check()})},{passive:true});
 addEventListener('resize',()=>{dock.classList.toggle('n',narrow());fit();place();closeLay()});
 new ResizeObserver(()=>place()).observe($('main'));
-const goHome=()=>{setMode('page');if(seen()<.6)slot.scrollIntoView({block:'center'})};
+const goHome=()=>{setMode('page');if(seen()<.6)home.scrollIntoView({block:'center'})};
 $('#dkback').onclick=()=>mode==='cinema'?setMode(before==='cinema'?'page':before,before!=='page'&&S.pref==='page'):goHome();
 $('#dkx').onclick=()=>{if(ready&&state===1)P.pauseVideo();S.pref='page';keep();setMode('page',true)};
 $('#dkplay').onclick=nowb.onclick=toggle;
 
 /* layout menu, shared by the top bar and the player's own bar */
-lay.innerHTML=MODES.map(([k,n])=>`<button type="button" role="menuitemradio" data-m="${k}"><i class="ic ${k}"></i>${n}</button>`).join('')+'<p>Drag the floating video by its bar, and drop it at a screen edge to dock it there. Keys: K play or pause, J and L ten seconds back or on, T contents.</p><label class="ks" for="keys"><input type="checkbox" id="keys" checked> <span>Single-key shortcuts</span></label>';
+lay.innerHTML=MODES.map(([k,n])=>`<button type="button" role="menuitemradio" data-m="${k}"><i class="ic ${k}"></i>${n}</button>`).join('')+'<p>Drag the floating video by its bar, and drop it at a screen edge to dock it there. Keys: K play or pause, J and L ten seconds back or on, T contents, P pictures.</p><label class="ks" for="keys"><input type="checkbox" id="keys" checked> <span>Single-key shortcuts</span></label>';
 const keys=$('#keys'),dklay=$('#dklay');keys.checked=load('keys')!=='off';keys.onchange=()=>save('keys',keys.checked?'on':'off');
 let layFrom=null;
 /* cinema covers the top bar, and some layouts hide one of the two buttons */
 const shown=e=>e&&e.getClientRects().length&&(mode!=='cinema'||dock.contains(e));
 const layBack=()=>[layFrom,laybtn,dklay].find(shown)?.focus({preventScroll:true});
 const closeLay=()=>{if(lay.hidden)return;const had=lay.contains(document.activeElement);lay.hidden=true;layFrom.setAttribute('aria-expanded','false');if(had)layBack()};
-const openLay=b=>{if(!lay.hidden&&layFrom===b)return closeLay();closeLay();layFrom=b;lay.hidden=false;b.setAttribute('aria-expanded','true');for(const x of $$('button',lay))x.setAttribute('aria-checked',x.dataset.m===mode);const r=b.getBoundingClientRect(),w=lay.offsetWidth,h=lay.offsetHeight;lay.style.left=clamp(r.right-w,8,innerWidth-w-8)+'px';lay.style.top=clamp(r.bottom+6+h>innerHeight?r.top-h-6:r.bottom+6,8,Math.max(8,innerHeight-h-8))+'px';$('[aria-checked=true]',lay)?.focus({preventScroll:true})};
+const openLay=b=>{if(!lay.hidden&&layFrom===b)return closeLay();closeLay();closePv();layFrom=b;lay.hidden=false;b.setAttribute('aria-expanded','true');for(const x of $$('button',lay))x.setAttribute('aria-checked',x.dataset.m===mode);const r=b.getBoundingClientRect(),w=lay.offsetWidth,h=lay.offsetHeight;lay.style.left=clamp(r.right-w,8,innerWidth-w-8)+'px';lay.style.top=clamp(r.bottom+6+h>innerHeight?r.top-h-6:r.bottom+6,8,Math.max(8,innerHeight-h-8))+'px';$('[aria-checked=true]',lay)?.focus({preventScroll:true})};
 laybtn.onclick=()=>openLay(laybtn);dklay.onclick=()=>openLay(dklay);
-lay.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;closeLay();dock.hidden=false;if(!stage.firstChild)mount(want,false);m==='page'?(slot=slot.isConnected?slot:home,goHome()):setMode(m);layBack()};
+lay.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;closeLay();dock.hidden=false;if(!stage.firstChild)mount(want,false);m==='page'?goHome():setMode(m);layBack()};
 lay.addEventListener('keydown',e=>{const a=$$('button,input',lay),i=a.indexOf(document.activeElement),j={ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:-1}[e.key];if(j!==undefined){e.preventDefault();a.at(j%a.length).focus()}});
 document.addEventListener('pointerdown',e=>{if(!lay.hidden&&!e.target.closest('#lay,#laybtn,#dklay')){closeLay();ifLost(layBack)}});
 /* a press on the video never reaches this page, but it takes the focus */
@@ -210,13 +241,15 @@ setInterval(()=>{if(!ready||state!==1||!P.getCurrentTime)return;const t=P.getCur
  let n=null;for(const l of lines){if(l.t<=t+.2)n=l;else break}
  if(n===lineNow)return;if(lineNow){lineNow.p.classList.remove('now');twin&&twin.get(lineNow).classList.remove('now')}lineNow=n;if(!n)return;n.p.classList.add('now');twin&&twin.get(n).classList.add('now');follow()},300);
 
+paint();
 if(canPlay){laybtn.hidden=false;const first=()=>{if(!stage.firstChild){mount(0,false);if(S.pref!=='page'&&!narrow())setMode(S.pref)}};document.readyState==='complete'?first():addEventListener('load',first)}
 
-/* ---------- keys: T contents, K play or pause, J and L ten seconds (all can be switched off), Esc closes what's open */
+/* ---------- keys: T contents, P pictures, K play or pause, J and L ten seconds (all can be switched off), Esc closes what's open */
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.key==='Escape'){if(lb.open)return;if(!lay.hidden){closeLay();layBack()}else if(root.classList.contains('open'))closeToc();else if(mode==='cinema')$('#dkback').click();return}
+ if(e.key==='Escape'){if(!lay.hidden){closeLay();layBack()}else if(!pv.hidden)closePv();else if(mode==='cinema')$('#dkback').click();else if(lb.open)lb.close();else if(root.classList.contains('open'))closeToc();return}
  if(!keys.checked||e.target.matches('input:not([type=checkbox])'))return;const k=e.key.toLowerCase();
- if(k==='t'){wide.matches?pin(!isPinned()):tocbtn.click()}
+ if(k==='t'){if(!lb.open)wide.matches?pin(!isPinned()):tocbtn.click()}
+ else if(k==='p')allPics(off.size>0);
  else if(k==='k'&&canPlay)toggle();
  else if((k==='j'||k==='l')&&ready&&began)P.seekTo(Math.max(0,P.getCurrentTime()+(k==='j'?-10:10)),true)});
 }
