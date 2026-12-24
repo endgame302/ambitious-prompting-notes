@@ -83,7 +83,7 @@ h1 span {color:var(--acc)}
 #controls {padding-block:16px}
 .setup {aspect-ratio:auto;border:1px solid var(--line);padding:20px}
 .setup h3 {font-size:21px}
-#slot:has(#dock:not([hidden])) {margin-bottom:24px}
+#slot {margin-bottom:24px}
 #toast {width:max-content}
 #story,.band.alt {background:var(--bg)}
 #story {padding-block:0 50px}
