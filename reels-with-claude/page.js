@@ -161,11 +161,15 @@ let scrub=false;const pick=e=>{const r=film.getBoundingClientRect(),i=clamp(Math
 film.onpointerdown=e=>{if(e.button)return;e.preventDefault();lb.focus({preventScroll:true});film.setPointerCapture(e.pointerId);scrub=true;pick(e)};film.onpointermove=e=>scrub&&pick(e);film.onpointerup=film.onpointercancel=()=>scrub=false;
 
 /* hold a side button of the mouse, back or forward, and scroll: one picture for each notch, over the picture and over the strip alike.
-   The browser goes back when such a button is let go, so that is stopped after scrolling or a longer hold. A short press stays the browser's own */
+   The browser goes back when such a button is let go, so that is stopped after scrolling or a longer hold. A short press stays the browser's own.
+   Not every browser says in its scroll events that the button is down, so the press itself is remembered until the button is let go */
 const SIDES=8|16,isSide=e=>e.button===3||e.button===4;let thumb=null,small=0;
-addEventListener('mousedown',e=>{if(isSide(e))thumb=lb.open?{since:e.timeStamp,used:false}:null},true);
+addEventListener('mousedown',e=>{thumb=isSide(e)&&lb.open?{since:e.timeStamp,used:false,seen:false}:null},true);
+/* let go somewhere the page couldn't notice: the next move without the button tells */
+addEventListener('mousemove',e=>{if(!thumb)return;if(e.buttons&SIDES)thumb.seen=true;else if(thumb.seen)thumb=null},true);
+addEventListener('blur',()=>thumb=null);lb.addEventListener('close',()=>thumb=null);
 addEventListener('mouseup',e=>{if(!isSide(e)||!thumb)return;if(thumb.used||e.timeStamp-thumb.since>350)e.preventDefault();thumb=null},true);
-lb.addEventListener('wheel',e=>{if(!(e.buttons&SIDES)||lb.classList.contains('all'))return;e.preventDefault();e.stopPropagation();if(thumb)thumb.used=true;
+lb.addEventListener('wheel',e=>{if(!thumb&&!(e.buttons&SIDES)||lb.classList.contains('all'))return;e.preventDefault();e.stopPropagation();if(thumb)thumb.used=true;
  const v=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?33:1);
  /* a wheel with notches sends one large step each time, a smooth one many small ones */
  small=Math.abs(v)>=40?v:small+v;if(Math.abs(small)>=40){show(at+Math.sign(small));small=0}},{capture:true,passive:false});
