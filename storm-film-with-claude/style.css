@@ -194,7 +194,7 @@ h3.in{margin-top:58px;font-size:32px;line-height:1.05;font-weight:800;font-stret
 /* ---- tables and lists */
 .tw{overflow-x:auto;max-width:1040px}table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.5}
 th{text-align:left;font-weight:600;color:var(--mute);font-size:15px;padding:0 20px 8px 0;vertical-align:bottom}
-td{padding:11px 20px 11px 0;border-top:1px solid var(--line);vertical-align:top}td:first-child{font-weight:650}td:last-child,th:last-child{padding-right:0}
+td{padding:11px 20px 11px 0;border-top:1px solid var(--line);vertical-align:top}td:first-child{font-weight:650}td:last-child,th:last-child{padding-right:0}thead td{border:0;padding-block:0}
 .c2 td:first-child{width:42%}.c3 td:first-child{width:23%}.c3 td:nth-child(2){width:27%}.c4 td:first-child:has(.t){width:76px}
 .steps{counter-reset:n;display:grid;gap:17px;max-width:var(--read)}
 .steps li{counter-increment:n;padding-left:44px;position:relative}
@@ -294,6 +294,8 @@ footer{margin-top:80px;color:var(--mute);font-size:15px}
 .m-top.n,.m-bottom.n{display:block}.m-top.n #stage,.m-bottom.n #stage{width:100%;max-width:none;aspect-ratio:auto}
 #dock.m-cinema{position:fixed;inset:0!important;z-index:60;display:flex;flex-direction:column;background:#05090c}.m-cinema .dkbar{background:none;cursor:default}
 .m-cinema #stage{width:min(100vw,(100dvh - 60px)*16/9);aspect-ratio:16/9;margin:auto}.dim body{overflow:hidden}
+/* the page puts both transcripts at the spoken line itself. Without this, Safari moves them again when the layout changes */
+#dktr,#tr{overflow-anchor:none}
 #dktr{flex:1;min-height:0;overflow:auto;background:var(--deep);padding:10px 8px 24px;position:relative;overscroll-behavior:contain}.m-top #dktr,.m-bottom #dktr{height:0;min-height:100%}
 /* the transcript in the other layouts: under a floating video, at the right in cinema, under the video on a phone */
 :is(.m-float,.n.m-top,.n.m-bottom).withtext #dktr{height:var(--fh);min-height:0;flex:none}.m-float.withtext #stage{border-radius:0}.m-float #dktr{border-radius:0 0 11px 11px}
@@ -319,7 +321,7 @@ footer{margin-top:80px;color:var(--mute);font-size:15px}
 #zone{position:fixed;z-index:21;background:#ffb6483d;border:2px solid var(--saf);border-radius:10px;inset:8px}#zone.left{right:68%}#zone.right{left:68%}#zone.top{bottom:62%}#zone.bottom{top:62%}
 #lay{position:fixed;z-index:70;width:min(326px,calc(100vw - 16px));background:var(--up);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 18px 60px #000c;display:grid;grid-template-columns:1fr 1fr;gap:2px;max-height:calc(100dvh - 16px);overflow:auto;font-size:15px}
 #lay button{display:flex;align-items:center;gap:10px;min-height:44px;background:none;border:0;border-radius:8px;padding:6px 10px;text-align:left;line-height:1.3}#lay button:hover{background:var(--line)}#lay [aria-checked=true]{background:var(--saf)!important;color:var(--dark);font-weight:650}
-#lay p,.ks{grid-column:1/-1;margin:6px 10px;line-height:1.45;color:var(--mute)}.ks{display:flex;gap:10px;align-items:center;min-height:36px;color:var(--ink);cursor:pointer}
+#lay>[role=radiogroup]{display:contents}#lay p,.ks{grid-column:1/-1;margin:6px 10px;line-height:1.45;color:var(--mute)}.ks{display:flex;gap:10px;align-items:center;min-height:36px;color:var(--ink);cursor:pointer}
 
 /* no keys and no mouse on a touch screen, so no word about them */
 @media(hover:none){#lay .kt,.ks{display:none}}
@@ -390,9 +392,11 @@ footer{margin-top:80px;color:var(--mute);font-size:15px}
  .pn{font-size:15px;line-height:1.4}
 }
 @media(max-width:560px){
- #bar{gap:7px;padding-inline:10px}#bar .ic{display:inline-block}#bar button>span,#bar .lg{display:none}#bar :is(#tocbtn,#laybtn,#picbtn){width:44px;padding:0}
- .lbh{gap:5px;padding:7px 7px 7px 12px}#lbk span,#zr{display:none}#lb .lbh button{padding:0 11px}#lb #zv{min-width:46px}.zm{gap:4px}.zm button{min-width:38px}#film{--tw:56px;--th:32px}#sbar{margin-inline:14px}#wall{padding-inline:12px}#lb .tile{--h:82px}.tiles{gap:8px}
- .lbb{padding:6px 12px 10px}.lbb p{flex-basis:100%;max-height:4.3em;overflow:auto}#lb .lbb :is(a,button){flex:1;justify-content:center;padding:0 8px;white-space:nowrap}#lb .lbb a{flex:1 0 auto;padding:0 13px}
+ #bar{gap:7px;padding-inline:10px}#bar .ic{display:inline-block}#bar .lg{display:none}#bar button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#bar :is(#tocbtn,#laybtn,#picbtn){width:44px;padding:0}
+ .lbh{gap:5px;padding:7px 7px 7px 12px}#lbk span,#zr{display:none}#lb .lbh button{padding:0 8px}#lb #zv{min-width:46px}.zm{gap:4px}.zm button{min-width:38px}#film{--tw:56px;--th:32px}#sbar{margin-inline:14px}#wall{padding-inline:12px}#lb .tile{--h:82px}.tiles{gap:8px}
+ .lbb{padding:6px 12px 10px}.lbb p{flex-basis:100%;max-height:4.3em;overflow:auto}#lb .lbb{gap:8px}#lb .lbb :is(a,button){flex:1 1 auto;justify-content:center;padding:0 6px;white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important}}
 @media print{#toc,#toc2,#bar,.rail,#hp,.go,.ptog,#pv,#dock,#lay,.edge,.copy,.slides,.pn{display:none!important}body{padding:0!important;background:#fff;color:#000}.prompt,.pf{border:1px solid #999}.q{color:inherit}}
+/* the smallest phones: pinching and tapping zoom as well, so the counter gets the room */
+@media(max-width:374px){#lb :is(#zo,#zi){display:none}}

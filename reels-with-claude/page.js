@@ -14,7 +14,7 @@ const isPinned=()=>wide.matches&&root.classList.contains('pin');
 /* two panels only where the notes keep enough room between them */
 const two=()=>isPinned()&&side==='both'&&innerWidth-2*toc.offsetWidth>=640;
 const press=(k,v)=>{for(const b of $$(`[data-${k}]`,toc))b.setAttribute('aria-pressed',b.dataset[k]===v)};
-const dress=()=>{if(!asked)root.classList.toggle('pin',innerWidth>=1100);root.style.setProperty('--tocw',(wide.matches?Math.min(tocW,Math.round(innerWidth*.38)):tocW)+'px');
+const dress=()=>{if(!asked)root.classList.toggle('pin',innerWidth>=1100);const w=wide.matches?Math.min(tocW,Math.round(innerWidth*.38)):tocW;root.style.setProperty('--tocw',w+'px');$('#tocgrip').setAttribute('aria-valuenow',w);$('#tocgrip').setAttribute('aria-valuetext',w+' pixels');
  const on=isPinned(),t=two();if(on)root.classList.toggle('right',side==='right');root.classList.toggle('both',t);if(t&&!toc2)mirror();if(toc2)toc2.hidden=!t;
  /* one switch says when they show; below it stands only what belongs to that choice */
  const when=on?'shown':onHover==='off'?'hidden':'hover';press('when',when);press('side',side);press('how',onHover);for(const b of $$('[data-when=shown],[data-how=room]',toc))b.disabled=!wide.matches;$('.seg.sd',toc).hidden=when!=='shown';$('.seg.hv',toc).hidden=when!=='hover'};
@@ -296,13 +296,15 @@ const place=()=>{if(dock.hidden)return;const st=dock.style,w=vw(),h=innerHeight,
  else if(mode==='left'||mode==='right'){const d=n?clamp(S.swN,200,(w-left-right)*.62):clamp(S.sw,300,Math.max(300,w-left-right-400));/* 200 is the video itself, the smallest YouTube allows; the dock's border comes on top */
   const dw=n?d+dock.offsetWidth-dock.clientWidth:d;st.width=dw+'px';p[mode[0]]=dw;if(on&&S.th)stage.style.height=clamp(S.th,200,Math.max(200,h-bar-90))+'px';st[mode]=(mode==='left'?left:right)+'px'}
  else if(mode==='top'||mode==='bottom'){const full=w-left-right,d=clamp(S.bh||(n?full*9/16:300),200,h*(n?.5:.62));st.left=left+'px';st.right=right+'px';stage.style.height=d+'px';if(on&&!n&&S.tw)stage.style.cssText+=`;aspect-ratio:auto;max-width:none;width:${clamp(S.tw,200,Math.max(200,full-220))}px`;st[mode]='0';p[mode[0]]=dock.offsetHeight}
- for(const k in p)if(p[k]!==pad[k]){pad[k]=p[k];root.style.setProperty('--d'+k,p[k]+'px')}trsAt()};
+ for(const k in p)if(p[k]!==pad[k]){pad[k]=p[k];root.style.setProperty('--d'+k,p[k]+'px')}if(p.l||p.r)tell($('#dkrs'),p.l||p.r,w,true);else if(p.t||p.b)tell($('#dkrs'),p.t||p.b,h);trsAt()};
 /* the transcript by the video: on or off for docked, floating and cinema, each remembered. Beside a side dock on a phone there is no room for it */
 const kind=()=>narrow()?'phone':mode==='float'||mode==='cinema'?mode:'dock',tight=()=>narrow()&&(mode==='left'||mode==='right'),hasTr=()=>mode!=='page'&&!tight()&&!!S.tr[kind()];
 const fit=()=>{const on=hasTr();root.classList.toggle('slim',tight());dock.classList.toggle('withtext',on);dktr.hidden=!on;trb.hidden=tight();trb.setAttribute('aria-pressed',on);if(on)fillLines()};
 const setTr=on=>{S.tr={...S.tr,[kind()]:on?1:0};keep();steady(()=>{fit();place();place()});if(lineNow)follow(true)};
+/* what a handle says of itself: its share in percent, and whether it is an upright or a flat edge */
+const tell=(el,part,all,upright)=>{el.setAttribute('aria-valuenow',Math.round(100*part/Math.max(1,all)));el.setAttribute('aria-orientation',upright?'vertical':'horizontal')};
 /* the edge between the two. It lies on the transcript's side, never on YouTube's picture */
-const trsAt=()=>{const on=hasTr()&&(!narrow()||mode==='float'),t=trs.style;trs.hidden=!on;if(!on)return;const col=mode==='top'||mode==='bottom'||mode==='cinema';trs.className=col?'col':'';
+const trsAt=()=>{const on=hasTr()&&(!narrow()||mode==='float'),t=trs.style;trs.hidden=!on;if(!on)return;const col=mode==='top'||mode==='bottom'||mode==='cinema';trs.className=col?'col':'';tell(trs,col?dktr.offsetWidth:dktr.offsetHeight,col?dock.clientWidth:dock.clientHeight,col);
  t.cssText=mode==='cinema'?`left:${dktr.offsetLeft-6}px;top:${dktr.offsetTop}px;width:12px;height:${dktr.offsetHeight}px`:col?`left:${stage.offsetLeft+stage.offsetWidth}px;top:${stage.offsetTop}px;width:10px;height:${stage.offsetHeight}px`:`left:0;right:0;top:${stage.offsetTop+stage.offsetHeight}px;height:10px`};
 /* close to the video's own shape it snaps to it, so no black bars are left */
 const sizeTr=(x,y)=>{const s=stage.getBoundingClientRect(),snap=(v,own)=>Math.abs(v-own)<14?0:Math.round(v);
@@ -330,7 +332,7 @@ $('#dkx').onclick=()=>{if(ready&&state===1)P.pauseVideo();S.pref='page';keep();s
 $('#dkplay').onclick=nowb.onclick=toggle;
 
 /* layout menu, shared by the top bar and the player's own bar */
-lay.innerHTML=MODES.map(([k,n])=>`<button type="button" role="menuitemradio" data-m="${k}"><i class="ic ${k}"></i>${n}</button>`).join('')+'<p>Drag the video by its bar, and drop it at a screen edge to dock it there.</p><p class="kt">Keys: K play or pause, J and L ten seconds back or on, T contents, P pictures on or off, G gallery.</p><label class="lt" for="ltr"><input type="checkbox" id="ltr"> <span>Transcript by the video</span></label><label class="ks" for="keys"><input type="checkbox" id="keys" checked> <span>Single-key shortcuts</span></label>';
+lay.innerHTML='<div role="radiogroup" aria-label="Where the video sits">'+MODES.map(([k,n])=>`<button type="button" role="radio" data-m="${k}"><i class="ic ${k}"></i>${n}</button>`).join('')+'</div><p>Drag the video by its bar, and drop it at a screen edge to dock it there.</p><p class="kt">Keys: K play or pause, J and L ten seconds back or on, T contents, P pictures on or off, G gallery.</p><label class="lt" for="ltr"><input type="checkbox" id="ltr"> <span>Transcript by the video</span></label><label class="ks" for="keys"><input type="checkbox" id="keys" checked> <span>Single-key shortcuts</span></label>';
 const keys=$('#keys'),dklay=$('#dklay');keys.checked=load('keys')!=='off';keys.onchange=()=>save('keys',keys.checked?'on':'off');
 let layFrom=null;
 /* cinema covers the top bar, and some layouts hide one of the two buttons */
@@ -342,8 +344,9 @@ laybtn.onclick=()=>openLay(laybtn);dklay.onclick=()=>openLay(dklay);
 lay.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;closeLay();dock.hidden=false;if(!stage.firstChild)mount(want,false);m==='page'?goHome():setMode(m);layBack()};
 lay.addEventListener('keydown',e=>{const a=$$('button,input',lay),i=a.indexOf(document.activeElement),j={ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:-1}[e.key];if(j!==undefined){e.preventDefault();a.at(j%a.length).focus()}});
 document.addEventListener('pointerdown',e=>{if(!lay.hidden&&!e.target.closest('#lay,#laybtn,#dklay')){closeLay();ifLost(layBack)}});
-/* a press on the video never reaches this page, but it takes the focus */
-addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement?.tagName!=='IFRAME')return;closeLay();if(root.classList.contains('open')&&!isPinned())closeToc(false)}));
+/* a press on the video never reaches this page, but it takes the focus. Firefox sends no event for that, so the page also looks for itself */
+let onVid=false;const toVid=()=>{const was=onVid;onVid=document.activeElement?.tagName==='IFRAME';if(!onVid||was)return;closeLay();if(root.classList.contains('open')&&!isPinned())closeToc(false)};
+document.addEventListener('focusin',e=>{if(e.target.tagName!=='IFRAME')onVid=false});addEventListener('blur',()=>setTimeout(toVid));setInterval(toVid,200);
 
 /* move by the bar (drop at an edge to dock), resize from corners or the inner edge */
 const edgeAt=e=>e.clientX<26?'left':e.clientX>innerWidth-26?'right':e.clientY<20?'top':e.clientY>innerHeight-20?'bottom':'';
@@ -362,7 +365,7 @@ trs.ondblclick=()=>{Object.assign(S,mode==='float'?{fh:170,ph:170}:mode==='cinem
 trb.onclick=()=>setTr(!hasTr());$('#ltr').onchange=e=>{if(mode==='page')S.tr={...S.tr,[kind()]:e.target.checked?1:0},keep();else setTr(e.target.checked)};
 
 /* ---------- what's playing: chapter in the contents, line in the transcripts */
-const label=t=>{const i=secs.findIndex(s=>s.dataset.a&&t>=+s.dataset.a&&t<+s.dataset.b);$('#dkt').textContent=clock(t)+(i<0?'':'  '+$('span',links[i]).textContent);nowb.textContent=clock(t);
+const label=t=>{const i=secs.findIndex(s=>s.dataset.a&&t>=+s.dataset.a&&t<+s.dataset.b);$('#dkt').textContent=clock(t)+(i<0?'':'  '+$('span',links[i]).textContent);nowb.textContent=clock(t);nowb.setAttribute('aria-label','Play or pause, '+clock(t));
  if(tocNow!==i){marks(tocNow,a=>a.classList.remove('on'));marks(i,a=>a.classList.add('on'));for(const d of dots)d.forEach((b,j)=>b.classList.toggle('live',j===i));tocNow=i}};
 const ui=()=>{const live=began||tries||!msg.hidden||state===3;$('.play').hidden=canPlay&&!!live;nowb.hidden=!live;for(const b of [nowb,$('#dkplay')])b.classList.toggle('on',state===1||state===3);root.classList.toggle('playing',state===1);home.classList.toggle('empty',mode!=='page'||slot!==home)};
 let twin=null;
