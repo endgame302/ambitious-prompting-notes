@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Ambitious prompting video notes</title>
-<meta name="claude:search" content="Study notes for an 11-minute video on ambitious prompting: asking AI for 100x results instead of small improvements. Press Play video, then dock it top, bottom, left or right, float it, shrink it to audio only, or open it in cinema view while the notes scroll along with the narration. Dark charcoal page with coral accents, slides from the video beside each paragraph, charts, copyable prompts, a checklist and a glossary.">
+<meta name="claude:search" content="Study notes for an 11-minute video on ambitious prompting: asking AI for 100x results instead of small improvements. Press play on the video, then dock it top, bottom, left or right, float it, shrink it to audio only, or open it in cinema view while the notes scroll along with the narration. Dark charcoal page with coral accents, slides from the video beside each paragraph, charts, copyable prompts, a checklist and a glossary.">
 <script>try{const m=localStorage.getItem('apn-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
@@ -149,18 +149,23 @@ kbd{font:600 13px "Geist Mono",monospace;background:var(--card);border:1px solid
 
 /* setup card */
 #watch{padding-top:14px}
-.setup{position:relative;border-radius:16px;overflow:hidden;background:#0b0b0b;color:#f1ece4;aspect-ratio:16/9;display:grid;place-items:center;padding:clamp(16px,3vw,40px)}
-@media(max-width:700px){.setup{aspect-ratio:auto}}
-.setup>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18}
-.setup .in{position:relative;width:min(640px,100%);display:grid;gap:12px}
-.setup h3{margin:0;font-size:clamp(22px,2.6vw,30px)}
-.setup p{margin:0;color:#cfc8bf;font-size:15px}
+/* the video's picture with a play button, until the player takes its place */
+.poster{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:16px;overflow:hidden;background:#0b0b0b;cursor:pointer}
+.poster img{display:block;width:100%;height:100%;object-fit:cover}
+.poster .big{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#ff6a4a;color:#151210;display:grid;place-items:center;box-shadow:0 0 0 8px #0005,0 10px 40px #000a;transition:transform .15s}
+.poster .big svg{width:44px;height:44px}
+.poster:hover .big,.poster:focus-visible .big{transform:scale(1.08)}
+.poster .len{position:absolute;right:12px;bottom:12px;padding:3px 9px;border-radius:6px;background:#000c;color:#fff;font-size:14px;font-weight:600}
+.poster.busy .big{animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(.9);opacity:.7}}
+@media(max-width:600px){.poster .big{width:72px;height:72px;margin:-36px 0 0 -36px}.poster .big svg{width:34px;height:34px}}
+#dock:not([hidden])~.poster{display:none}
+.setup{display:grid;gap:14px}
+.setup .in{display:grid;gap:8px}
 .setup .row{display:flex;gap:8px;flex-wrap:wrap}
-.setup .row input{flex:1 1 260px;min-height:46px;border-radius:10px;border:1px solid #3a3a3a;background:#161616;color:#f1ece4;padding:0 12px;font-size:16px}
+.setup .row input{flex:1 1 260px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-size:16px}
 .setup .row input[readonly]{font-family:"Geist Mono",monospace;font-size:15px;color:#ffb29e}
-.setup .lbl{font-size:13px;color:#a7a097;margin-bottom:-6px}
-.setup .btn{background:#222;color:#f1ece4;border-color:#3a3a3a}
-.setup .btn.on{background:#ff6a4a;border-color:#ff6a4a;color:#fff}
+.setup .lbl{font-size:14px;color:var(--mute)}
 .note{font-size:15px;border-radius:10px;padding:10px 14px;background:#ff6a4a22;border:1px solid #ff6a4a66;color:#f1ece4}
 .note:empty{display:none}
 .note a{color:#ffb29e}
@@ -474,15 +479,13 @@ footer.end{color:var(--mute);font-size:15px}
 <section class="band" id="watch"><div class="wrap">
   <div id="slot">
     <div class="setup" id="setup">
-      <img src="frames/hero315.jpg" alt="">
+      <button class="poster" id="poster" type="button" aria-label="Play the video, 11 minutes 24 seconds"><img src="frames/poster.jpg" width="1280" height="720" alt=""><span class="big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z" fill="currentColor"/></svg></span><span class="len" aria-hidden="true">11:24</span></button>
       <div class="in">
-        <h3>Play the video here</h3>
-        <p>Press Play video, or any time in the notes to start from that moment. It plays straight from YouTube.</p>
-        <div class="lbl">The video’s link</div>
+        <div class="lbl">Press play, or any time in the notes to start from that moment. The video streams from this YouTube link:</div>
         <form class="row" id="ytf" novalidate>
           <input id="ytin" type="url" inputmode="url" autocomplete="off" value="https://www.youtube.com/watch?v=bs5dZr_g2NU" aria-label="The video’s link. You can paste a different one.">
           <button class="btn" id="copylink" type="button">Copy link</button>
-          <button class="btn on" type="submit">Play video</button>
+          <button class="btn" type="submit">Play this link</button>
         </form>
         <div class="note" id="yterr" role="status"></div>
       </div>
@@ -934,6 +937,7 @@ const playVideo=async(raw,t=0,fromNotes=false)=>{
   lg('player created',id,fsz(),'mode='+mode);
 };
 $('#ytf').addEventListener('submit',e=>{e.preventDefault();playVideo($('#ytin').value)});
+$('#poster').addEventListener('click',()=>playVideo(YTURL));
 $('#newlink').addEventListener('click',()=>{$('#setup').hidden=false;setMode('inline');dock.hidden=true;$('#ytin').focus()});
 const go=t=>{if(P.ready){P.seek(t);return}
   if(P.yt){pending=t;return}
@@ -978,7 +982,7 @@ const apply=()=>{dock.className='m-'+eff()+(narrow()?' narrow':'');geom();geom()
 const fullscreen=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{if(mode==='mini'||mode==='audio')setMode('inline');await $('#stage').requestFullscreen()}}catch(e){toast('Full screen is blocked here. Try Cinema instead.')}};
 const setMode=(m,{auto=false}={})=>{closeMenu();lg('layout',m,auto?'(auto)':'');
   if(m==='fs')return fullscreen();
-  if(!P.yt&&m!=='inline'){toast('Press Play video first.');$('#watch').scrollIntoView({block:'start'});return}
+  if(!P.yt&&m!=='inline'){toast('Press play on the video first.');$('#watch').scrollIntoView({block:'start'});return}
   if(m==='cinema'&&mode!=='cinema')prevMode=mode;
   mode=m;autoDocked=auto&&m!=='inline';
   if(!auto&&m!=='cinema'){S.mode=m;save()}
@@ -1241,7 +1245,7 @@ let lastLive=null;
 setInterval(tick,250);
 
 /* tell the reader when a newer copy of this page is online (browsers may keep an old copy for a while) */
-const BUILD='20261223233000';
+const BUILD='20261224000000';
 const checkNew=async()=>{if(!/^https?:$/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
     if(m&&m[1]!==BUILD&&m[1]!=='__BUILD__')toast('A newer version of these notes is online. <a href="'+location.pathname+'?v='+Date.now()+'">Reload to get it</a>.')}catch(e){}};
@@ -1252,7 +1256,7 @@ document.addEventListener('click',e=>{
   const s=e.target.closest('[data-seek]');if(s){go(+s.dataset.seek);return}
   const z=e.target.closest('[data-zoom]');if(z){openLb(+z.dataset.zoom);return}
   const m=e.target.closest('.mb');if(m){setMode(m.dataset.mode);return}
-  const sz=e.target.closest('[data-size]');if(sz){if(!P.yt){toast('Press Play video first.');return}setSize(sz.dataset.size);return}
+  const sz=e.target.closest('[data-size]');if(sz){if(!P.yt){toast('Press play on the video first.');return}setSize(sz.dataset.size);return}
   if(e.target.closest('[data-copylog]')){copyLog();return}
   const cn=e.target.closest('[data-corner]');if(cn){corner(cn.dataset.corner);closeMenu()}});
 

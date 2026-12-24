@@ -154,6 +154,17 @@ kbd{font:600 13px "Geist Mono",monospace;background:var(--card);border:1px solid
 
 /* setup card */
 
+/* the video's picture with a play button, until the player takes its place */
+.poster{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:16px;overflow:hidden;background:#0b0b0b;cursor:pointer}
+.poster img{display:block;width:100%;height:100%;object-fit:cover}
+.poster .big{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#ff6a4a;color:#151210;display:grid;place-items:center;box-shadow:0 0 0 8px #0005,0 10px 40px #000a;transition:transform .15s}
+.poster .big svg{width:44px;height:44px}
+.poster:hover .big,.poster:focus-visible .big{transform:scale(1.08)}
+.poster .len{position:absolute;right:12px;bottom:12px;padding:3px 9px;border-radius:6px;background:#000c;color:#fff;font-size:14px;font-weight:600}
+.poster.busy .big{animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(.9);opacity:.7}}
+@media(max-width:600px){.poster .big{width:72px;height:72px;margin:-36px 0 0 -36px}.poster .big svg{width:34px;height:34px}}
+#dock:not([hidden])~.poster{display:none}
 .setup{position:relative;border-radius:16px;overflow:hidden;background:#0b0b0b;color:#f1ece4;aspect-ratio:16/9;display:grid;place-items:center;padding:clamp(16px,3vw,40px)}
 @media(max-width:700px){.setup{aspect-ratio:auto}}
 .setup>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18}
@@ -509,6 +520,7 @@ footer.end{color:var(--mute);font-size:15px}
       <div class="dk-sp" id="dksp" title="Drag to share space between the video and the transcript" role="separator" tabindex="0" aria-label="Divider between the video and the transcript. Drag it, or use the arrow keys; double-click resets it."></div>
       <div id="hs"></div>
     </div>
+    <button class="poster" id="poster" type="button" aria-label="Play the video, 11 minutes 24 seconds"><img src="../frames/poster.jpg" width="1280" height="720" alt=""><span class="big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z" fill="currentColor"/></svg></span><span class="len" aria-hidden="true">11:24</span></button>
     <div class="ph"><img src="../frames/hero315.jpg" alt=""><div><p id="phmsg"></p><button class="btn on" id="phback" type="button">Bring the video back here</button></div></div>
   </div>
 
@@ -1004,13 +1016,13 @@ const playVideo=async (raw,t=0,fromNotes=false)=>{
   curId=id;
   try{localStorage.setItem('apn2-yt',raw.trim())}catch(_){}
   if(isFile){showError('YouTube needs a hosted page.');return}
-  loading=true;
+  loading=true;$('#poster').classList.add('busy');
   start.disabled=true;
   start.querySelector('span').textContent='Loading…';
   try{await loadApi()}catch(_){
     api=null;showError('YouTube couldn’t load here.');return;
   }finally{
-    loading=false;start.disabled=false;start.querySelector('span').textContent='Play video';
+    loading=false;$('#poster').classList.remove('busy');start.disabled=false;start.querySelector('span').textContent='Play video';
   }
   const restore=fromNotes?readingAnchor():null;
   err.textContent='';
@@ -1028,6 +1040,7 @@ const playVideo=async (raw,t=0,fromNotes=false)=>{
   lg('player created',id,fsz(),'mode='+mode);
 };
 $('#ytf').addEventListener('submit',e=>{e.preventDefault();playVideo(videoInput.value)});
+$('#poster').addEventListener('click',()=>playVideo(YTURL));
 $('#newlink').addEventListener('click',()=>{$('#setup').hidden=false;videoInput.focus()});
 start.onclick=()=>{
   if(!P.yt){playVideo(YTURL);return}
@@ -1603,7 +1616,7 @@ let lastLive=null;
 setInterval(tick,250);
 
 /* tell the reader when a newer copy of this page is online (browsers may keep an old copy for a while) */
-const BUILD='reader-inline-2';
+const BUILD='reader-inline-3';
 const checkNew=async()=>{if(!/^https?:$/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/const BUILD='([^']+)'/);
     if(m&&m[1]!==BUILD&&m[1]!=='__BUILD__')toast('A newer version of these notes is online. <a href="'+location.pathname+'?v='+Date.now()+'">Reload to get it</a>.')}catch(e){}};
