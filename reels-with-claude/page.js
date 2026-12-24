@@ -30,7 +30,7 @@ const openToc=(s,peek)=>{clearTimeout(closeT);closeT=0;const r=s==='right',room=
 const backToBtn=()=>tocbtn.focus({preventScroll:true});
 const closeToc=(back=true)=>{const had=toc.contains(document.activeElement),go=()=>root.classList.remove('open','push');clearTimeout(closeT);closeT=0;if(!root.classList.contains('push'))go();else if(home0&&Math.abs(scrollY-home0[1])<2){go();scrollTo(0,home0[0])}else steady(go);home0=null;peeking=false;dress();place();tocbtn.setAttribute('aria-expanded','false');if(back&&had)backToBtn()};
 /* the panel stays visibility:hidden until its slide has begun, and can't take focus before then */
-const enter=(n=0)=>{if(!root.classList.contains('open'))return;const a=$('a',toc);a.focus({preventScroll:true});if(document.activeElement!==a&&n<20)requestAnimationFrame(()=>enter(n+1))};
+const enter=(n=0)=>{if(!root.classList.contains('open')||n&&document.activeElement?.tagName==='IFRAME')return;const a=$('a',toc);a.focus({preventScroll:true});if(document.activeElement!==a&&n<20)requestAnimationFrame(()=>enter(n+1))};
 /* a press outside moves focus by itself; only if it landed on nothing, hand it back */
 const ifLost=f=>addEventListener('click',()=>{if(document.activeElement===document.body)f()},{once:true});
 /* part of the page or not, and on which side. What you were reading stays where it was */

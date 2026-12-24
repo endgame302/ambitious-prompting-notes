@@ -254,7 +254,7 @@ mark{background:#ffb6487a;color:inherit;border-radius:4px;padding:0 .18em;box-de
 .over span{font-size:17px}.over a{counter-increment:o;display:grid;grid-template-columns:var(--tm) minmax(0,236px) minmax(0,1fr);gap:4px 0;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);text-decoration:none}
 .over a::before{content:counter(o);color:var(--mute);font-weight:800;font-size:21px}.over b{font-size:21px;letter-spacing:-.02em}.over span{color:var(--soft)}.over a:hover :is(b,span){color:var(--ink)}.over a:hover b{text-decoration:underline;text-decoration-color:var(--saf);text-underline-offset:.2em}
 .checks{font-size:17px;columns:2;column-gap:40px;margin-top:18px}fieldset{border:0;margin:0 0 26px;padding:0;break-inside:avoid}legend{font-weight:750;margin-bottom:6px;padding:0}
-.checks label{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);line-height:1.45;cursor:pointer}.checks input{margin-top:3px}.checks input:checked+span{color:var(--mute);text-decoration:line-through}
+.checks label{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);line-height:1.45;cursor:pointer}.checks input{flex:none;width:19px;height:19px;margin:2px 0 0}.checks input:checked+span{color:var(--mute);text-decoration:line-through}
 #reset{margin-left:10px}
 .gloss{font-size:17px;columns:2;column-gap:44px}.gloss div{break-inside:avoid;padding:11px 0;border-top:1px solid var(--line)}.gloss dt{font-weight:750}.gloss dd{margin:1px 0 0;line-height:1.5;color:var(--soft)}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px 14px;padding-top:4px}
@@ -411,3 +411,4 @@ footer{margin-top:80px;color:var(--mute);font-size:15px}
 .slim #lb .zm{display:none}@container dock (max-width:250px){#dkt{visibility:hidden}}
 /* fingers: a time beside the notes is larger than it looks, and the rail only shows where you are */
 @media(hover:none){.rail{pointer-events:none}:is(.tm,.at)>.t{position:relative}:is(.tm,.at)>.t::after{content:"";position:absolute;inset:-14px -8px}}
+.band .go{flex:none}
