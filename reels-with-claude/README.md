@@ -11,7 +11,7 @@ Claude doesn’t generate video. It writes a small program that draws every pict
 
 | You are not multitasking. | You are just switching, again and again. | And every switch costs you your focus. | So pick one thing, and put the rest away. | Finish it, then start the next one. |
 |---|---|---|---|---|
-| <img src="img/reel-1.jpg" width="150" alt="Scene 1"> | <img src="img/reel-2.jpg" width="150" alt="Scene 2"> | <img src="img/reel-3.jpg" width="150" alt="Scene 3"> | <img src="img/reel-4.jpg" width="150" alt="Scene 4"> | <img src="img/reel-5.jpg" width="150" alt="Scene 5"> |
+| <img src="img/reel-1.webp" width="150" alt="Scene 1"> | <img src="img/reel-2.webp" width="150" alt="Scene 2"> | <img src="img/reel-3.webp" width="150" alt="Scene 3"> | <img src="img/reel-4.webp" width="150" alt="Scene 4"> | <img src="img/reel-5.webp" width="150" alt="Scene 5"> |
 
 *[12:39](https://www.youtube.com/watch?v=3ELRISn7FUk&t=759s) The finished reel: five spoken lines, one scene each, in saffron yellow, ink black and cream.*
 
@@ -59,7 +59,7 @@ All 129 slides are on the visual page; this archive shows the main ones.
 
 A passage on screen, headed In Anthropic’s own words, makes the same point: the model wasn’t trained specifically to produce images or video. “It does so by writing software.”
 
-<img src="img/program.jpg" width="600" alt="Code on the left that places a chess king, and the resulting picture on the right">
+<img src="img/program.webp" width="600" alt="Code on the left that places a chess king, and the resulting picture on the right">
 
 *[0:54](https://www.youtube.com/watch?v=3ELRISn7FUk&t=54s) The program behind one scene, and the picture it draws.*
 
@@ -78,25 +78,25 @@ The code is from the video. The explanations are a reading of it, since the narr
 
 [1:00](https://www.youtube.com/watch?v=3ELRISn7FUk&t=60s) · A 30-second reel is about **1,800 pictures**, which is 60 every second. The program knows what belongs in every one of them: which word is showing, where the king stands, how the light falls and where the shadow goes.
 
-<img src="img/frames/011.jpg" width="420" alt="The number 1,800 over thousands of tiny frames">
+<img src="img/frames/011.webp" width="420" alt="The number 1,800 over thousands of tiny frames">
 
 *Every tiny frame behind the number is one of those pictures.*
 
 [1:09](https://www.youtube.com/watch?v=3ELRISn7FUk&t=69s) · That sounds like more work, but it gives you something a video generator can’t: one change at a time. Ask Claude to make the king land a little earlier, and only the king moves. “Everything else stays exactly as it was.”
 
-<img src="img/frames/013.jpg" width="420" alt="Two copies of the chess king scene, before and after, with only the king’s timing changed">
+<img src="img/frames/013.webp" width="420" alt="Two copies of the chess king scene, before and after, with only the king’s timing changed">
 
 *The same scene twice. Only the moment of landing is different.*
 
 [1:22](https://www.youtube.com/watch?v=3ELRISn7FUk&t=82s) · So treat Claude as a motion designer who sits next to you. It’s fast and it’s patient, “but it still needs a good brief and honest feedback”. The rest of the video is about doing those two things well.
 
-<img src="img/frames/015.jpg" width="420" alt="A designer’s chair with Claude’s logo, beside the words a good brief and honest feedback">
+<img src="img/frames/015.webp" width="420" alt="A designer’s chair with Claude’s logo, beside the words a good brief and honest feedback">
 
 *The designer’s chair is Claude’s. The two notes are your job.*
 
 ### Taking it further: Ask for changes a program can make
 
-<img src="img/frames/012.jpg" width="420" alt="A finished scene with labels pointing to the word, the king, the light and the shadow">
+<img src="img/frames/012.webp" width="420" alt="A finished scene with labels pointing to the word, the king, the light and the shadow">
 
 *Four things you can change on their own.*
 
@@ -116,8 +116,8 @@ Because the reel is a program, each object has a position, a size and a time, an
 
 | | There is one prompting habit almost nobody teaches | Most people give Claude an order and leave it guessing | The best answers start with a question | Add one line to your prompt | Now Claude knows |
 |---|---|---|---|---|---|
-| **Version 1** | <img src="img/v1-1.jpg" width="130" alt="Version 1, line 1"> | <img src="img/v1-2.jpg" width="130" alt="Version 1, line 2"> | <img src="img/v1-3.jpg" width="130" alt="Version 1, line 3"> | <img src="img/v1-4.jpg" width="130" alt="Version 1, line 4"> | <img src="img/v1-5.jpg" width="130" alt="Version 1, line 5"> |
-| **Version 2** | <img src="img/v2-1.jpg" width="130" alt="Version 2, line 1"> | <img src="img/v2-2.jpg" width="130" alt="Version 2, line 2"> | <img src="img/v2-3.jpg" width="130" alt="Version 2, line 3"> | <img src="img/v2-4.jpg" width="130" alt="Version 2, line 4"> | <img src="img/v2-5.jpg" width="130" alt="Version 2, line 5"> |
+| **Version 1** | <img src="img/v1-1.webp" width="130" alt="Version 1, line 1"> | <img src="img/v1-2.webp" width="130" alt="Version 1, line 2"> | <img src="img/v1-3.webp" width="130" alt="Version 1, line 3"> | <img src="img/v1-4.webp" width="130" alt="Version 1, line 4"> | <img src="img/v1-5.webp" width="130" alt="Version 1, line 5"> |
+| **Version 2** | <img src="img/v2-1.webp" width="130" alt="Version 2, line 1"> | <img src="img/v2-2.webp" width="130" alt="Version 2, line 2"> | <img src="img/v2-3.webp" width="130" alt="Version 2, line 3"> | <img src="img/v2-4.webp" width="130" alt="Version 2, line 4"> | <img src="img/v2-5.webp" width="130" alt="Version 2, line 5"> |
 
 *[1:42](https://www.youtube.com/watch?v=3ELRISn7FUk&t=102s) Top row, version 1. Bottom row, version 2. Same voice, same script.*
 
@@ -125,23 +125,23 @@ Because the reel is a program, each object has a position, a size and a time, an
 
 1. **A new idea gets a new picture.** Every line gets its own scene, “so the picture changes when the idea changes”. [2:15](https://www.youtube.com/watch?v=3ELRISn7FUk&t=135s)
 
-   <img src="img/frames/020.jpg" width="420" alt="Six scenes from one reel, all different">
+   <img src="img/frames/020.webp" width="420" alt="Six scenes from one reel, all different">
 
 2. **One colour leads.** Each scene has one main colour, plus black or cream. “That is what makes it feel designed instead of decorated.” [2:22](https://www.youtube.com/watch?v=3ELRISn7FUk&t=142s)
 
-   <img src="img/frames/021.jpg" width="420" alt="Five scenes with their colours below: orange, lilac, red, green and blue, each with black and cream">
+   <img src="img/frames/021.webp" width="420" alt="Five scenes with their colours below: orange, lilac, red, green and blue, each with black and cream">
 
 3. **Photograph it, don’t draw it.** The objects are real photographs, cut out from their backgrounds. A real chess king “has scratches and shadows that a drawing doesn’t have”. [2:33](https://www.youtube.com/watch?v=3ELRISn7FUk&t=153s)
 
-   <img src="img/frames/022.jpg" width="420" alt="A photo of a chess king, the king cut out, and a flat drawing of it">
+   <img src="img/frames/022.webp" width="420" alt="A photo of a chess king, the king cut out, and a flat drawing of it">
 
 4. **Put things in front and behind.** Some things sit in front of the words and some sit behind them, “and the light moves across them slowly”. [2:45](https://www.youtube.com/watch?v=3ELRISn7FUk&t=165s)
 
-   <img src="img/frames/023.jpg" width="420" alt="A scene pulled apart: a statue behind, the word goal in the middle, a chess king in front">
+   <img src="img/frames/023.webp" width="420" alt="A scene pulled apart: a statue behind, the word goal in the middle, a chess king in front">
 
 5. **Everything arrives on its word.** Each word appears at the moment you hear it, “and each object lands on the word it belongs to”. [2:54](https://www.youtube.com/watch?v=3ELRISn7FUk&t=174s)
 
-   <img src="img/frames/024.jpg" width="420" alt="A sound wave with words placed along it, and a king landing on the word lands">
+   <img src="img/frames/024.webp" width="420" alt="A sound wave with words placed along it, and a king landing on the word lands">
 
 [3:03](https://www.youtube.com/watch?v=3ELRISn7FUk&t=183s) · The rest of the video works through the five, one after the other. This is where each one gets decided:
 
@@ -177,11 +177,11 @@ The first version of the statue reel fails the first question and does well on m
 4. **Change one setting.** In **Settings**, then **Capabilities**, let Claude use the internet while it makes files. That’s how the photos and the music get into your video. Allow these two websites: `images.unsplash.com` and `audiocdn.epidemicsound.com`. [3:58](https://www.youtube.com/watch?v=3ELRISn7FUk&t=238s)
 5. **Pick Opus 5.6** as the model. The narrator’s own screen shows it running with medium effort. [4:07](https://www.youtube.com/watch?v=3ELRISn7FUk&t=247s)
 
-<img src="img/frames/030.jpg" width="600" alt="Claude’s Plugins page with the reel-maker skill installed">
+<img src="img/frames/030.webp" width="600" alt="Claude’s Plugins page with the reel-maker skill installed">
 
 *[3:41](https://www.youtube.com/watch?v=3ELRISn7FUk&t=221s) After uploading, the skill is ready in every chat.*
 
-<img src="img/frames/032.jpg" width="600" alt="The Capabilities setting with internet access switched on and two allowed websites">
+<img src="img/frames/032.webp" width="600" alt="The Capabilities setting with internet access switched on and two allowed websites">
 
 *[4:03](https://www.youtube.com/watch?v=3ELRISn7FUk&t=243s) Both websites allowed under Capabilities.*
 
@@ -205,7 +205,7 @@ The names differ, so don’t be thrown: the file in the video is called `reel-ma
 
 **Step 1 of 7** · [Watch 4:17 to 5:29](https://www.youtube.com/watch?v=3ELRISn7FUk&t=257s)
 
-<img src="img/open-1.jpg" width="600" alt="Five statues in a row on a cream background">
+<img src="img/open-1.webp" width="600" alt="Five statues in a row on a cream background">
 
 *[4:34](https://www.youtube.com/watch?v=3ELRISn7FUk&t=274s) Everybody has felt this one, so nobody needs it explained.*
 
@@ -283,7 +283,7 @@ If you only ever pick the best version whole, you miss the better script you cou
 
 **Step 2 of 7** · [Watch 5:29 to 6:46](https://www.youtube.com/watch?v=3ELRISn7FUk&t=329s)
 
-<img src="img/open-2.jpg" width="600" alt="Five empty frames with question marks, one above each line of the script">
+<img src="img/open-2.webp" width="600" alt="Five empty frames with question marks, one above each line of the script">
 
 *[5:38](https://www.youtube.com/watch?v=3ELRISn7FUk&t=338s) Five lines, five scenes to fill.*
 
@@ -291,17 +291,17 @@ If you only ever pick the best version whole, you miss the better script you cou
 
 [5:41](https://www.youtube.com/watch?v=3ELRISn7FUk&t=341s) · Take line one. You could write the word multitasking on the screen, but that’s boring. A statue with a phone, a clock and a coffee cup flying around its head “says it in 1 second”.
 
-<img src="img/boring.jpg" width="600" alt="A purple gradient card with four icons and the word Multitasking, crossed out">
+<img src="img/boring.webp" width="600" alt="A purple gradient card with four icons and the word Multitasking, crossed out">
 
 *[5:45](https://www.youtube.com/watch?v=3ELRISn7FUk&t=345s) The word on a gradient, with icons.*
 
-<img src="img/statue.jpg" width="600" alt="A marble head on yellow with a telephone, an alarm clock and a cup around it">
+<img src="img/statue.webp" width="600" alt="A marble head on yellow with a telephone, an alarm clock and a cup around it">
 
 *[5:49](https://www.youtube.com/watch?v=3ELRISn7FUk&t=349s) The same line as something you can photograph.*
 
 [5:56](https://www.youtube.com/watch?v=3ELRISn7FUk&t=356s) · The planning prompt asks for four answers per scene: the real object, what moves, one main colour, and the single word that should be huge.
 
-<img src="img/four-questions.jpg" width="600" alt="Four cards: the real object, what moves, one main color, one huge word">
+<img src="img/four-questions.webp" width="600" alt="Four cards: the real object, what moves, one main color, one huge word">
 
 *[5:59](https://www.youtube.com/watch?v=3ELRISn7FUk&t=359s) What every scene in the plan has to answer.*
 
@@ -313,7 +313,7 @@ Plan one scene for each line. For every scene give me the real object that stand
 
 [6:08](https://www.youtube.com/watch?v=3ELRISn7FUk&t=368s) · The last part of the prompt says what you don’t want, and it matters as much as the rest. Leave it out and “you’ll often get icons and blue gradients”, which is the look this whole method is trying to avoid.
 
-<img src="img/frames/046.jpg" width="420" alt="The purple icon card crossed out, with the words Not this look">
+<img src="img/frames/046.webp" width="420" alt="The purple icon card crossed out, with the words Not this look">
 
 *What you get without the ‘don’t’ list.*
 
@@ -321,29 +321,29 @@ Plan one scene for each line. For every scene give me the real object that stand
 
 | Scene | Line | Object | What moves | Main colour | Huge word |
 |---|---|---|---|---|---|
-| <img src="img/scene-1a.jpg" width="80" alt="A cup and a phone pass in front of the statue"> <img src="img/scene-1b.jpg" width="80" alt="A notebook and a clock pass in front of the statue"> | You are not multitasking. | A statue’s head, with a phone, a clock and a coffee cup around it | They fly in circles around the head | Saffron yellow | multitasking |
-| <img src="img/scene-2a.jpg" width="80" alt="The switch lit, lever to the right"> <img src="img/scene-2b.jpg" width="80" alt="The switch dark, lever to the left"> | You are just switching, again and again. | An old metal toggle light switch, very close up | The lever snaps on “switching” and on each “again”; the light on it cuts out and returns | Ink black | switching |
-| <img src="img/scene-3a.jpg" width="80" alt="The word focus, blurred"> <img src="img/scene-3b.jpg" width="80" alt="The word focus, sharp under the glass"> | And every switch costs you your focus. | A brass magnifying glass, toned black and cream | It glides in and stops where “focus” lands sharp; then it slides away and the word blurs | Cream | focus |
-| <img src="img/scene-4a.jpg" width="80" alt="Phone, clock, notebook and cup on black"> <img src="img/scene-4b.jpg" width="80" alt="The orange alone in warm light"> | So pick one thing, and put the rest away. | One whole orange, among the four objects from scene 1 | The orange drops in on “one”; the others slide off into the dark on “away” | Ink black, so the orange is the only bright thing on screen | one |
-| <img src="img/scene-5a.jpg" width="80" alt="A strip of peel on a cream circle"> <img src="img/scene-5b.jpg" width="80" alt="The peel moved aside with a new orange next to it"> | Finish it, then start the next one. | A strip of orange peel, then a new orange | The peel drops in, then moves over as the next orange arrives | Saffron yellow | Finish |
+| <img src="img/scene-1a.webp" width="80" alt="A cup and a phone pass in front of the statue"> <img src="img/scene-1b.webp" width="80" alt="A notebook and a clock pass in front of the statue"> | You are not multitasking. | A statue’s head, with a phone, a clock and a coffee cup around it | They fly in circles around the head | Saffron yellow | multitasking |
+| <img src="img/scene-2a.webp" width="80" alt="The switch lit, lever to the right"> <img src="img/scene-2b.webp" width="80" alt="The switch dark, lever to the left"> | You are just switching, again and again. | An old metal toggle light switch, very close up | The lever snaps on “switching” and on each “again”; the light on it cuts out and returns | Ink black | switching |
+| <img src="img/scene-3a.webp" width="80" alt="The word focus, blurred"> <img src="img/scene-3b.webp" width="80" alt="The word focus, sharp under the glass"> | And every switch costs you your focus. | A brass magnifying glass, toned black and cream | It glides in and stops where “focus” lands sharp; then it slides away and the word blurs | Cream | focus |
+| <img src="img/scene-4a.webp" width="80" alt="Phone, clock, notebook and cup on black"> <img src="img/scene-4b.webp" width="80" alt="The orange alone in warm light"> | So pick one thing, and put the rest away. | One whole orange, among the four objects from scene 1 | The orange drops in on “one”; the others slide off into the dark on “away” | Ink black, so the orange is the only bright thing on screen | one |
+| <img src="img/scene-5a.webp" width="80" alt="A strip of peel on a cream circle"> <img src="img/scene-5b.webp" width="80" alt="The peel moved aside with a new orange next to it"> | Finish it, then start the next one. | A strip of orange peel, then a new orange | The peel drops in, then moves over as the next orange arrives | Saffron yellow | Finish |
 
 *The video shows Claude’s written plan for lines two, three and four, copied here word for word. Lines one and five are described from the narration and the finished reel.*
 
 [6:27](https://www.youtube.com/watch?v=3ELRISn7FUk&t=387s) · The first plan had a mistake in it. For line four Claude suggested **a red apple**, and red isn’t one of the colours. Asked to stay with yellow, black and cream, it chose an orange. Its note on screen reads: “Red is gone, so the apple is now an orange, color-corrected to saffron.” The scene also went from cream to ink black, which makes the orange the only bright thing in it.
 
-<img src="img/frames/048.jpg" width="420" alt="The first plan with the red apple, the three allowed colours, and the orange that replaced it">
+<img src="img/frames/048.webp" width="420" alt="The first plan with the red apple, the three allowed colours, and the orange that replaced it">
 
 *The first plan at the top, and its replacement below.*
 
 [6:36](https://www.youtube.com/watch?v=3ELRISn7FUk&t=396s) · Make your changes here, while the plan is still text. “Changing a sentence takes seconds, and changing a finished scene takes much longer.”
 
-<img src="img/frames/049.jpg" width="420" alt="A scene written on a card with coffee cup crossed out and a bag written in">
+<img src="img/frames/049.webp" width="420" alt="A scene written on a card with coffee cup crossed out and a bag written in">
 
 *At this stage, a change is one crossed-out word.*
 
 ### Taking it further: Choose objects that already do something
 
-<img src="img/scene-2a.jpg" width="200" alt="The switch lit, lever to the right"> <img src="img/scene-3b.jpg" width="200" alt="The word focus, sharp under the glass"> <img src="img/scene-4b.jpg" width="200" alt="The orange alone in warm light">
+<img src="img/scene-2a.webp" width="200" alt="The switch lit, lever to the right"> <img src="img/scene-3b.webp" width="200" alt="The word focus, sharp under the glass"> <img src="img/scene-4b.webp" width="200" alt="The orange alone in warm light">
 
 The objects that work best here have an action built in, and the action is the meaning. A switch snaps back and forth, which is what switching attention feels like. A magnifying glass brings a word into focus. An orange stays while everything else slides away.
 
@@ -359,7 +359,7 @@ For line [three], give me five real objects that could stand for it, and say wha
 
 **Step 3 of 7** · [Watch 6:46 to 7:49](https://www.youtube.com/watch?v=3ELRISn7FUk&t=406s)
 
-<img src="img/open-3.jpg" width="600" alt="Five statue photos numbered one to five, with number two ticked">
+<img src="img/open-3.webp" width="600" alt="Five statue photos numbered one to five, with number two ticked">
 
 *[7:08](https://www.youtube.com/watch?v=3ELRISn7FUk&t=428s) Claude’s numbered sheet, with one photo chosen.*
 
@@ -377,14 +377,14 @@ Find a photo for every object in the plan on Unsplash. The whole object should b
 
 | **The whole object** | **A plain background** | **Light from one side** |
 |---|---|---|
-| <img src="img/photo-1.jpg" width="260" alt="A telephone cropped too tightly, and a whole telephone"> | <img src="img/photo-2.jpg" width="260" alt="A statue in front of leaves, and a microphone on plain blue"> | <img src="img/photo-3.jpg" width="260" alt="An evenly lit crystal, and a stone head lit from one side"> |
+| <img src="img/photo-1.webp" width="260" alt="A telephone cropped too tightly, and a whole telephone"> | <img src="img/photo-2.webp" width="260" alt="A statue in front of leaves, and a microphone on plain blue"> | <img src="img/photo-3.webp" width="260" alt="An evenly lit crystal, and a stone head lit from one side"> |
 | In the picture “with nothing cut off”. | So Claude can tell the object from what’s behind it. | “Because that light is what makes it look solid later.” |
 
 [7:28](https://www.youtube.com/watch?v=3ELRISn7FUk&t=448s) · Claude then downloads your choices in full quality. “I didn’t open a single website and I didn’t save or crop anything.”
 
 [7:38](https://www.youtube.com/watch?v=3ELRISn7FUk&t=458s) · One warning: stay away from logos, famous products and well-known trophies. The narrator nearly used a gold trophy that “turned out to be the World Cup”, and chose a plain one instead.
 
-<img src="img/frames/058.jpg" width="420" alt="A plain gold trophy beside the list logos, famous products, well-known trophies">
+<img src="img/frames/058.webp" width="420" alt="A plain gold trophy beside the list logos, famous products, well-known trophies">
 
 *The plain trophy that took its place.*
 
@@ -398,7 +398,7 @@ On the trophy: a free photo licence covers the photograph. It doesn’t cover ri
 
 **Step 4 of 7** · [Watch 7:49 to 8:53](https://www.youtube.com/watch?v=3ELRISn7FUk&t=469s)
 
-<img src="img/open-4.jpg" width="600" alt="A marble head, a telephone and an alarm clock, cut out on lilac">
+<img src="img/open-4.webp" width="600" alt="A marble head, a telephone and an alarm clock, cut out on lilac">
 
 *[7:53](https://www.youtube.com/watch?v=3ELRISn7FUk&t=473s) Flat photos, turned into objects that can move.*
 
@@ -408,7 +408,7 @@ On the trophy: a free photo licence covers the photograph. It doesn’t cover ri
 
 [8:02](https://www.youtube.com/watch?v=3ELRISn7FUk&t=482s) · Claude finds the object and removes the background. Then it shows every cut-out on a bright colour, “because that’s where bad edges show up”.
 
-<img src="img/edges.jpg" width="600" alt="All nine cut-out objects on a bright green background">
+<img src="img/edges.webp" width="600" alt="All nine cut-out objects on a bright green background">
 
 *[8:06](https://www.youtube.com/watch?v=3ELRISn7FUk&t=486s) Everything in the reel on one bright background.*
 
@@ -420,11 +420,11 @@ Cut out every photo. Show me all of them on one bright background so I can check
 
 [8:12](https://www.youtube.com/watch?v=3ELRISn7FUk&t=492s) · This envelope from an earlier reel went wrong. Only the red seal was left, because to Claude the seal looked like the object and the paper looked like the background.
 
-<img src="img/envelope-wrong.jpg" width="600" alt="A sealed envelope and a cut-out where only the wax seal is left">
+<img src="img/envelope-wrong.webp" width="600" alt="A sealed envelope and a cut-out where only the wax seal is left">
 
 *[8:17](https://www.youtube.com/watch?v=3ELRISn7FUk&t=497s) Wrong: the paper was taken for background.*
 
-<img src="img/envelope-right.jpg" width="600" alt="The same envelope with a complete cut-out">
+<img src="img/envelope-right.webp" width="600" alt="The same envelope with a complete cut-out">
 
 *[8:31](https://www.youtube.com/watch?v=3ELRISn7FUk&t=511s) Right, after one sentence.*
 
@@ -440,11 +440,11 @@ Keep the whole envelope, not only the seal.
 
 [8:33](https://www.youtube.com/watch?v=3ELRISn7FUk&t=513s) · In the second pass, the narrator’s favourite, Claude works out which parts of the photo are close to you and which are far away. It saves that as a black and white picture. “White is near and black is far.”
 
-<img src="img/frames/064.jpg" width="600" alt="A statue with labels far away and close to you, beside its black and white depth map">
+<img src="img/frames/064.webp" width="600" alt="A statue with labels far away and close to you, beside its black and white depth map">
 
 *[8:35](https://www.youtube.com/watch?v=3ELRISn7FUk&t=515s) The shoulder is near, the head is further back.*
 
-<img src="img/frames/065.jpg" width="600" alt="The statue lit from one side with the words the light travels, the statue turns">
+<img src="img/frames/065.webp" width="600" alt="The statue lit from one side with the words the light travels, the statue turns">
 
 *[8:46](https://www.youtube.com/watch?v=3ELRISn7FUk&t=526s) What the map makes possible.*
 
@@ -467,7 +467,7 @@ In cut-out [number], [the handle] is missing. Go back to the original photo and 
 
 **Step 5 of 7** · [Watch 8:53 to 9:34](https://www.youtube.com/watch?v=3ELRISn7FUk&t=533s)
 
-<img src="img/open-5.jpg" width="600" alt="A microphone beside the words all the lines, in one go, in a quiet room">
+<img src="img/open-5.webp" width="600" alt="A microphone beside the words all the lines, in one go, in a quiet room">
 
 *[9:04](https://www.youtube.com/watch?v=3ELRISn7FUk&t=544s) One recording is all Claude needs.*
 
@@ -483,11 +483,11 @@ Here is one recording with all the lines. Cut it into lines, find the exact time
 
 [9:19](https://www.youtube.com/watch?v=3ELRISn7FUk&t=559s) · Claude listens and writes down the moment each word is spoken. It’s only a list of words and times, but from then on nobody has to guess. “When the voice says focus, the word focus appears.”
 
-<img src="img/frames/071.jpg" width="600" alt="A list of words and times: And 0.13, every 0.34, switch 0.71, costs 1.36, you 1.75, your 1.91, focus 2.02 seconds">
+<img src="img/frames/071.webp" width="600" alt="A list of words and times: And 0.13, every 0.34, switch 0.71, costs 1.36, you 1.75, your 1.91, focus 2.02 seconds">
 
 *[9:24](https://www.youtube.com/watch?v=3ELRISn7FUk&t=564s) The list for line three. The word focus starts 2.02 seconds in.*
 
-<img src="img/frames/072.jpg" width="600" alt="A sound wave above the word focus in large italics">
+<img src="img/frames/072.webp" width="600" alt="A sound wave above the word focus in large italics">
 
 *[9:30](https://www.youtube.com/watch?v=3ELRISn7FUk&t=570s) The word arrives exactly when the voice reaches it.*
 
@@ -503,7 +503,7 @@ At 60 pictures a second, 2.02 seconds is about the 121st picture of that line. T
 
 **Step 6 of 7** · [Watch 9:34 to 11:10](https://www.youtube.com/watch?v=3ELRISn7FUk&t=574s)
 
-<img src="img/open-6.jpg" width="600" alt="Six still frames of scene one side by side">
+<img src="img/open-6.webp" width="600" alt="Six still frames of scene one side by side">
 
 *[9:51](https://www.youtube.com/watch?v=3ELRISn7FUk&t=591s) Scene one as six stills. You can follow the objects without making a video.*
 
@@ -529,7 +529,7 @@ Build scene one only. Follow the plan and the word times. Then show me six still
 2. **Say where you see it:** in the first scene
 3. **Keep everything else:** the same
 
-<img src="img/first-try.jpg" width="260" alt="Scene one with the word multitasking touching both edges and a small statue"> <img src="img/second-try.jpg" width="260" alt="Scene one with room around the word and a larger statue">
+<img src="img/first-try.webp" width="260" alt="Scene one with the word multitasking touching both edges and a small statue"> <img src="img/second-try.webp" width="260" alt="Scene one with room around the word and a larger statue">
 
 *[10:00](https://www.youtube.com/watch?v=3ELRISn7FUk&t=600s) First attempt. The word is too wide and the statue feels far away.*
 
@@ -553,7 +553,7 @@ In frame [three] the [clock] covers [the letter t]. Move it to [the left of the 
 Scene one is the standard. Build the other four at that level, each with its own objects and movement. Then check every frame for overlaps before you show me.
 ```
 
-<img src="img/five-scenes.jpg" width="600" alt="All five scenes of the reel side by side">
+<img src="img/five-scenes.webp" width="600" alt="All five scenes of the reel side by side">
 
 *[10:43](https://www.youtube.com/watch?v=3ELRISn7FUk&t=643s) All five scenes, ready to be checked.*
 
@@ -565,7 +565,7 @@ Scene one is the standard. Build the other four at that level, each with its own
 
 [10:55](https://www.youtube.com/watch?v=3ELRISn7FUk&t=655s) · That turned up one more problem, in the third scene. The word focus was sharp before the glass arrived, “so there was nothing left to discover”.
 
-<img src="img/focus-before.jpg" width="260" alt="The word focus is already sharp while the magnifying glass is still at the edge"> <img src="img/focus-after.jpg" width="260" alt="The word focus is blurred while the magnifying glass passes over it">
+<img src="img/focus-before.webp" width="260" alt="The word focus is already sharp while the magnifying glass is still at the edge"> <img src="img/focus-after.webp" width="260" alt="The word focus is blurred while the magnifying glass passes over it">
 
 *[10:58](https://www.youtube.com/watch?v=3ELRISn7FUk&t=658s) Before. You can read the word too early, so the glass has nothing to do.*
 
@@ -579,7 +579,7 @@ Keep the word focus blurry until the voice says it.
 
 ### Taking it further: Describe the picture, not the feeling
 
-<img src="img/frames/076.jpg" width="420" alt="The message Make it better, crossed out, above the words Claude has to guess">
+<img src="img/frames/076.webp" width="420" alt="The message Make it better, crossed out, above the words Claude has to guess">
 
 *The message to avoid.*
 
@@ -596,7 +596,7 @@ You will often know something is off before you know what. Pause on the moment t
 
 **Step 7 of 7** · [Watch 11:10 to 13:01](https://www.youtube.com/watch?v=3ELRISn7FUk&t=670s)
 
-<img src="img/open-7.jpg" width="600" alt="Two sound waves: a tall one for the voice and a small one for the music">
+<img src="img/open-7.webp" width="600" alt="Two sound waves: a tall one for the voice and a small one for the music">
 
 *[11:44](https://www.youtube.com/watch?v=3ELRISn7FUk&t=704s) The voice leads. The music stays well below it.*
 
@@ -604,13 +604,13 @@ You will often know something is off before you know what. Pause on the moment t
 
 [11:35](https://www.youtube.com/watch?v=3ELRISn7FUk&t=695s) · Only a few soft sounds are used: a pop when something appears, a whoosh when a scene changes, and a click when something lands. The music “sits quietly behind the voice”.
 
-<img src="img/sounds.jpg" width="600" alt="Three cards: pop when something appears, whoosh when a scene changes, click when something lands">
+<img src="img/sounds.webp" width="600" alt="Three cards: pop when something appears, whoosh when a scene changes, click when something lands">
 
 *[11:37](https://www.youtube.com/watch?v=3ELRISn7FUk&t=697s) Three sounds are enough.*
 
 [11:47](https://www.youtube.com/watch?v=3ELRISn7FUk&t=707s) · For the music you have two choices. With an Epidemic Sound plan, Claude finds a calm track and downloads it. Or you give Claude any music file you like, and it mixes that in for you.
 
-<img src="img/frames/089.jpg" width="420" alt="Two cards: Claude finds a track, or you give it your own song">
+<img src="img/frames/089.webp" width="420" alt="Two cards: Claude finds a track, or you give it your own song">
 
 *The paid way on the left, the free way on the right.*
 
@@ -630,7 +630,7 @@ Add a soft sound for every object that lands or appears, on the exact frame. Kee
 
 [12:08](https://www.youtube.com/watch?v=3ELRISn7FUk&t=728s) · Then you wait. These 19 seconds took 7 minutes on the narrator’s computer, “because it draws 60 pictures for every second”. That makes about 1,140 pictures.
 
-<img src="img/frames/091.jpg" width="420" alt="Scene one beside the words 7 minutes">
+<img src="img/frames/091.webp" width="420" alt="Scene one beside the words 7 minutes">
 
 *The time it took on the narrator’s computer.*
 
@@ -670,11 +670,11 @@ Show me one still from the middle of each scene, in order, with no sound and no 
 
 | Reel | Colours and objects | |
 |---|---|---|
-| **The briefing reel** | Black and red. A chess king, a leather bag and a trophy. [13:17](https://www.youtube.com/watch?v=3ELRISn7FUk&t=797s) | <img src="img/world-context.jpg" width="240" alt="The briefing reel"> |
-| **The usage reel** | Banknote green, torn paper and gold coins. [13:23](https://www.youtube.com/watch?v=3ELRISn7FUk&t=803s) | <img src="img/world-usage.jpg" width="240" alt="The usage reel"> |
-| **The last one** | A white studio, cobalt blue and one rough stone head. [13:28](https://www.youtube.com/watch?v=3ELRISn7FUk&t=808s) | <img src="img/world-better.jpg" width="240" alt="The last one"> |
-| **If you sell coffee** | Warm brown. Beans and cups. [13:39](https://www.youtube.com/watch?v=3ELRISn7FUk&t=819s) | <img src="img/world-coffee.jpg" width="240" alt="If you sell coffee"> |
-| **If you teach history** | Maps, coins and old paper. [13:44](https://www.youtube.com/watch?v=3ELRISn7FUk&t=824s) | <img src="img/world-history.jpg" width="240" alt="If you teach history"> |
+| **The briefing reel** | Black and red. A chess king, a leather bag and a trophy. [13:17](https://www.youtube.com/watch?v=3ELRISn7FUk&t=797s) | <img src="img/world-context.webp" width="240" alt="The briefing reel"> |
+| **The usage reel** | Banknote green, torn paper and gold coins. [13:23](https://www.youtube.com/watch?v=3ELRISn7FUk&t=803s) | <img src="img/world-usage.webp" width="240" alt="The usage reel"> |
+| **The last one** | A white studio, cobalt blue and one rough stone head. [13:28](https://www.youtube.com/watch?v=3ELRISn7FUk&t=808s) | <img src="img/world-better.webp" width="240" alt="The last one"> |
+| **If you sell coffee** | Warm brown. Beans and cups. [13:39](https://www.youtube.com/watch?v=3ELRISn7FUk&t=819s) | <img src="img/world-coffee.webp" width="240" alt="If you sell coffee"> |
+| **If you teach history** | Maps, coins and old paper. [13:44](https://www.youtube.com/watch?v=3ELRISn7FUk&t=824s) | <img src="img/world-history.webp" width="240" alt="If you teach history"> |
 
 ### Taking it further: If your objects could share a room, they can share a reel
 
@@ -716,17 +716,17 @@ Make me a reel about [topic].
 
 [14:12](https://www.youtube.com/watch?v=3ELRISn7FUk&t=852s) · For the coffee reel, Claude wrote five lines, planned a scene for each, and stopped to ask for an opinion. After a yes it found the photos, cut them out, checked every edge and picked the music. “The only thing it needs from you is the recording of your voice.”
 
-<img src="img/frames/111.jpg" width="600" alt="Claude’s plan for the coffee reel: five lines, each with an object">
+<img src="img/frames/111.webp" width="600" alt="Claude’s plan for the coffee reel: five lines, each with an object">
 
 *[14:15](https://www.youtube.com/watch?v=3ELRISn7FUk&t=855s) Stop one: the plan, with an object for every line.*
 
-<img src="img/frames/114.jpg" width="600" alt="Coffee objects cut out on bright green">
+<img src="img/frames/114.webp" width="600" alt="Coffee objects cut out on bright green">
 
 *[14:26](https://www.youtube.com/watch?v=3ELRISn7FUk&t=866s) Between the stops: the bright-background check from step 4.*
 
 [14:35](https://www.youtube.com/watch?v=3ELRISn7FUk&t=875s) · At the second stop Claude shows stills of every scene, and you say what you would change. Here the grinder was covering the words, so the request was for more room.
 
-<img src="img/grinder.jpg" width="600" alt="The grinder scene before and after the message Give the words more room">
+<img src="img/grinder.webp" width="600" alt="The grinder scene before and after the message Give the words more room">
 
 *[14:42](https://www.youtube.com/watch?v=3ELRISn7FUk&t=882s) Stop two: one short correction.*
 
@@ -740,13 +740,13 @@ Give the words more room.
 
 | Your morning coffee is probably stale. | The flavor starts leaving the moment you grind it. | So buy whole beans, | and grind only what you need. | Same cup, completely different morning. |
 |---|---|---|---|---|
-| <img src="img/coffee-1.jpg" width="150" alt="Scene 1"> | <img src="img/coffee-2.jpg" width="150" alt="Scene 2"> | <img src="img/coffee-3.jpg" width="150" alt="Scene 3"> | <img src="img/coffee-4.jpg" width="150" alt="Scene 4"> | <img src="img/coffee-5.jpg" width="150" alt="Scene 5"> |
+| <img src="img/coffee-1.webp" width="150" alt="Scene 1"> | <img src="img/coffee-2.webp" width="150" alt="Scene 2"> | <img src="img/coffee-3.webp" width="150" alt="Scene 3"> | <img src="img/coffee-4.webp" width="150" alt="Scene 4"> | <img src="img/coffee-5.webp" width="150" alt="Scene 5"> |
 
 *[14:57](https://www.youtube.com/watch?v=3ELRISn7FUk&t=897s) The coffee reel, made from one sentence.*
 
 [15:12](https://www.youtube.com/watch?v=3ELRISn7FUk&t=912s) · That was one sentence, one recording and two answers. Don’t skip the answers, “because that’s where your own taste comes in”.
 
-<img src="img/frames/125.jpg" width="420" alt="Three cards: one sentence, one recording, two answers">
+<img src="img/frames/125.webp" width="420" alt="Three cards: one sentence, one recording, two answers">
 
 *Everything you put in yourself.*
 
@@ -766,7 +766,7 @@ The two stops sit exactly where changes are cheap: the plan is still text, and t
 
 [15:25](https://www.youtube.com/watch?v=3ELRISn7FUk&t=925s) · If you remember one thing, remember that the tool isn’t what makes a video look expensive. “The brief does it, and so do the small corrections that you’re willing to make.”
 
-<img src="img/frames/126.jpg" width="420" alt="The brief, and the small corrections, between the plain statue scene and the typewriter scene">
+<img src="img/frames/126.webp" width="420" alt="The brief, and the small corrections, between the plain statue scene and the typewriter scene">
 
 *The statue reel’s two versions, on either side of the reason.*
 

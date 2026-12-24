@@ -11,9 +11,9 @@ A pirate ship in a storm, 28 seconds long, made on one laptop in two nights with
 
 | The flag | The whole ship | Along the side |
 |---|---|---|
-| <img src="img/frames/145.jpg" width="260" alt="The flag"> | <img src="img/frames/146.jpg" width="260" alt="The whole ship"> | <img src="img/frames/147.jpg" width="260" alt="Along the side"> |
+| <img src="img/frames/145.webp" width="260" alt="The flag"> | <img src="img/frames/146.webp" width="260" alt="The whole ship"> | <img src="img/frames/147.webp" width="260" alt="Along the side"> |
 | **The bow** | **Over the wave** | **From behind** |
-| <img src="img/frames/148.jpg" width="260" alt="The bow"> | <img src="img/frames/149.jpg" width="260" alt="Over the wave"> | <img src="img/frames/150.jpg" width="260" alt="From behind"> |
+| <img src="img/frames/148.webp" width="260" alt="The bow"> | <img src="img/frames/149.webp" width="260" alt="Over the wave"> | <img src="img/frames/150.webp" width="260" alt="From behind"> |
 
 *[13:13](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=793s) The six shots of the finished film, 28 seconds in all.*
 
@@ -59,17 +59,17 @@ All 154 slides are on the visual page; this archive shows the main ones.
 
 [0:12](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=12s) · Two things made it: Claude Opus 5.6, and Blender, “a free 3D program”. You will see both names again in every step.
 
-<img src="img/frames/003.jpg" width="420" alt="Claude’s logo, a plus sign, and a grey ship model in a Blender window">
+<img src="img/frames/003.webp" width="420" alt="Claude’s logo, a plus sign, and a grey ship model in a Blender window">
 
 [0:18](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=18s) · It wasn’t quick. It took two nights, a car that had to be thrown away, and a crew that was sacked at two in the morning. The whole film waits at the end, because “you will enjoy it much more once you know what happened on the way there”.
 
-<img src="img/frames/004.jpg" width="420" alt="Three snapshots: two moons, a car with a red cross, and a ship’s deck">
+<img src="img/frames/004.webp" width="420" alt="Three snapshots: two moons, a car with a red cross, and a ship’s deck">
 
 [0:35](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=35s) · All of it is also packed into a free skill. “You describe a picture in one sentence and it takes you through these same steps.”
 
 The seven steps on this slide are the seven steps of these notes. You can do them by hand and learn why each one is there, or let the skill do them for you.
 
-<img src="img/frames/008.jpg" width="420" alt="The sentence A pirate ship fighting a storm at sea, seven steps on the left, and the finished ship on the right">
+<img src="img/frames/008.webp" width="420" alt="The sentence A pirate ship fighting a storm at sea, seven steps on the left, and the finished ship on the right">
 
 *[0:48](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=48s) One sentence goes in at the top. The ship is what came out.*
 
@@ -105,7 +105,7 @@ That is a different thing from asking an AI for a video clip. A clip is a finish
 
 [1:19](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=79s) · Then came what the narrator calls “the question that saved me”: can this laptop even do it? On screen it reads “Will a tornado be a lot for my Mac?” Claude didn’t guess. It looked at the computer first.
 
-<img src="img/frames/013.jpg" width="420" alt="A line drawing of a tornado, a truck and a barn above the message I want to create a photorealistic shot of a tornado">
+<img src="img/frames/013.webp" width="420" alt="A line drawing of a tornado, a truck and a barn above the message I want to create a photorealistic shot of a tornado">
 
 *[1:05](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=65s) The first message, and all that would have to move.*
 
@@ -118,17 +118,17 @@ The list is short, and every line decides something:
 
 *What each line decides is explained by these notes, not by the video.*
 
-<img src="img/frames/015.jpg" width="420" alt="A laptop beside a list: MacBook Pro, M1 Pro chip, 14 graphics cores, 16 GB of memory, 29 GB of free disk, Blender 5.3">
+<img src="img/frames/015.webp" width="420" alt="A laptop beside a list: MacBook Pro, M1 Pro chip, 14 graphics cores, 16 GB of memory, 29 GB of free disk, Blender 5.3">
 
 *[1:37](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=97s) What Claude found out.*
 
 [1:35](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=95s) · It is a good laptop, but “it is not a studio machine”. A tornado is millions of pieces of dust and wood “that all push each other around”.
 
-<img src="img/frames/016.jpg" width="420" alt="A tornado made of thousands of small pieces next to the words Millions of pieces, and a memory bar that is full">
+<img src="img/frames/016.webp" width="420" alt="A tornado made of thousands of small pieces next to the words Millions of pieces, and a memory bar that is full">
 
 [1:47](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=107s) · So the honest answer was no. It came before anything was built, and that made it cheap.
 
-<img src="img/frames/017.jpg" width="420" alt="The word No in large red letters, and Not on this machine below it">
+<img src="img/frames/017.webp" width="420" alt="The word No in large red letters, and Not on this machine below it">
 
 [1:49](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=109s) · This is the first step, and “most people skip it”. Ask before you are in love with the idea, because afterwards a no is much harder to hear.
 
@@ -164,7 +164,7 @@ My idea is too heavy for this computer. Keep the feeling of [the storm] and give
 
 **Step 2 of 7** · [Watch 2:13 to 3:34](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=133s)
 
-<img src="img/open-plan.jpg" width="600" alt="Eight small pictures of a car at night: road, headlamps, wheel, splash, hand, driver, back of the car, street">
+<img src="img/open-plan.webp" width="600" alt="Eight small pictures of a car at night: road, headlamps, wheel, splash, hand, driver, back of the car, street">
 
 *[3:06](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=186s) The storyboard of the car film. Every small picture is one moment.*
 
@@ -176,17 +176,17 @@ My idea is too heavy for this computer. Keep the feeling of [the storm] and give
 Think like a proper movie, with a cinematographer, a director and sound design.
 ```
 
-<img src="img/frames/022.jpg" width="420" alt="A dark classic car with rain drawn over it">
+<img src="img/frames/022.webp" width="420" alt="A dark classic car with rain drawn over it">
 
 *[2:13](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=133s) One car, one street, one kind of weather.*
 
 [2:32](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=152s) · The first thing they made was a mood board. It is one page with real photos that have the right feeling, and “the five or six colors you are allowed to use”. It sounds like decoration, “but it is really a promise”. Later, when a picture looks wrong, you hold it next to this page and ask what the slide asks: “Does the new picture belong on this page?”
 
-<img src="img/frames/024.jpg" width="420" alt="Six photos of neon streets, a classic car, a wheel and wet glass, with six colour swatches below">
+<img src="img/frames/024.webp" width="420" alt="Six photos of neon streets, a classic car, a wheel and wet glass, with six colour swatches below">
 
 [2:51](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=171s) · Then came the storyboard: eight small pictures, each one a moment of the shot. They weren’t sketches. Claude took them inside the 3D scene, “so every camera position was already real”. Four of them are lit up here: “The headlamp, the wheel, the splash, the driver.”
 
-<img src="img/frames/028.jpg" width="420" alt="The storyboard with four of the eight pictures lit up">
+<img src="img/frames/028.webp" width="420" alt="The storyboard with four of the eight pictures lit up">
 
 [3:08](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=188s) · After that the work was split into roles. Each Claude cared about one thing only, and a director read all the notes and decided.
 
@@ -195,7 +195,7 @@ Think like a proper movie, with a cinematographer, a director and sound design.
 - **Sound** cared about what you hear: “A held breath, then the splash.”
 - **The director** made the decision: “One final plan.”
 
-<img src="img/frames/030.jpg" width="420" alt="Four director’s chairs labelled Camera and light, Water, Sound and Director, each with a handwritten note">
+<img src="img/frames/030.webp" width="420" alt="Four director’s chairs labelled Camera and light, Water, Sound and Director, each with a handwritten note">
 
 *[3:23](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=203s) Every chair has its own note.*
 
@@ -203,7 +203,7 @@ Think like a proper movie, with a cinematographer, a director and sound design.
 
 It didn’t. The next part is about why.
 
-<img src="img/frames/031.jpg" width="420" alt="A page called Final shot: locked plan, a small storyboard, and a grey model of a car">
+<img src="img/frames/031.webp" width="420" alt="A page called Final shot: locked plan, a small storyboard, and a grey model of a car">
 
 *[3:25](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=205s) Everything a film needs, except something real.*
 
@@ -231,7 +231,7 @@ Review this picture four times, each time as a different person. The camera pers
 
 [Watch 3:34 to 5:06](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=214s)
 
-<img src="img/open-car.jpg" width="600" alt="A dark classic car on a wet road at night, under pink and blue neon signs">
+<img src="img/open-car.webp" width="600" alt="A dark classic car on a wet road at night, under pink and blue neon signs">
 
 *[3:43](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=223s) The picture from the first night.*
 
@@ -239,15 +239,15 @@ Review this picture four times, each time as a different person. The camera pers
 
 [3:53](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=233s) · In the morning, it was time to press play.
 
-<img src="img/frames/038.jpg" width="600" alt="The front of the car with two glowing headlamps">
+<img src="img/frames/038.webp" width="600" alt="The front of the car with two glowing headlamps">
 
 *[3:58](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=238s) Follow the curve of the front, from lamp to lamp.*
 
-<img src="img/frames/039.jpg" width="600" alt="A driver with long hair and a stiff arm out of the window">
+<img src="img/frames/039.webp" width="600" alt="A driver with long hair and a stiff arm out of the window">
 
 *[4:00](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=240s) Look at the face and the arm.*
 
-<img src="img/frames/040.jpg" width="600" alt="A wet street with neon signs and the car far away">
+<img src="img/frames/040.webp" width="600" alt="A wet street with neon signs and the car far away">
 
 *[4:02](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=242s) The street was invented too.*
 
@@ -263,15 +263,15 @@ This shot is not looking good. Let’s look into some other ideas.
 
 [4:33](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=273s) · Then came the reason, which the narrator calls “the most useful thing I learned”. Everything in that shot was invented: “the car, the street, and the man were all shaped from nothing”.
 
-<img src="img/frames/047.jpg" width="420" alt="The car picture with three labels: the man: invented, the car: invented, the street: invented">
+<img src="img/frames/047.webp" width="420" alt="The car picture with three labels: the man: invented, the car: invented, the street: invented">
 
 [4:44](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=284s) · And they were the two things people know best. “You have looked at faces and cars every day of your life. So you notice one wrong curve immediately.”
 
-<img src="img/frames/048.jpg" width="420" alt="The driver’s face labelled Faces, and the car labelled Cars, above the words One wrong curve, and you notice">
+<img src="img/frames/048.webp" width="420" alt="The driver’s face labelled Faces, and the car labelled Cars, above the words One wrong curve, and you notice">
 
 [4:56](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=296s) · It hurt to throw away a whole night. But from then on there was one rule, and everything got better because of it: **start from real things**.
 
-<img src="img/frames/049.jpg" width="420" alt="A picture of the car sinks into a cardboard box labelled Attempt 1">
+<img src="img/frames/049.webp" width="420" alt="A picture of the car sinks into a cardboard box labelled Attempt 1">
 
 ### Taking it further: There are two lessons here, not one
 
@@ -290,7 +290,7 @@ How it ended is worth copying as well. Twelve minutes after the car was given up
 
 **Step 3 of 7** · [Watch 5:06 to 6:35](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=306s)
 
-<img src="img/open-real.jpg" width="600" alt="A dark storm sky over an empty grey sea">
+<img src="img/open-real.webp" width="600" alt="A dark storm sky over an empty grey sea">
 
 *[6:30](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=390s) The first picture of the new film.*
 
@@ -304,11 +304,11 @@ How about a pirate ship in the sea, with some kind of small storm?
 
 [5:20](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=320s) · A ship is “perfect for this”, for four reasons. It is far away. It is dark. There is rain in front of it. “And almost nobody has seen one in a real storm.”
 
-<img src="img/frames/054.jpg" width="420" alt="The ship in a storm next to four ticks: Far away, Dark, Rain in front of it, Almost never seen">
+<img src="img/frames/054.webp" width="420" alt="The ship in a storm next to four ticks: Far away, Dark, Rain in front of it, Almost never seen">
 
 [5:29](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=329s) · So your eye “forgives small mistakes that it would never forgive on a car”. It is the same program in both pictures. Only the judge has changed.
 
-<img src="img/frames/055.jpg" width="420" alt="The ship with a green tick and Your eye forgives it, the car with a red cross and Your eye never forgives it">
+<img src="img/frames/055.webp" width="420" alt="The ship with a green tick and Your eye forgives it, the car with a red cross and Your eye never forgives it">
 
 ### The sky is a photo
 
@@ -316,15 +316,15 @@ How about a pirate ship in the sea, with some kind of small storm?
 
 [5:46](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=346s) · That one photo does two jobs. “The photo is the background and it is the light.” The bright gap in the clouds really shines on the sails.
 
-<img src="img/frames/057.jpg" width="420" alt="A photo of dark storm clouds over the sea, labelled A real photo of a storm">
+<img src="img/frames/057.webp" width="420" alt="A photo of dark storm clouds over the sea, labelled A real photo of a storm">
 
 *[5:38](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=338s) The photo, by Daniel Lerman on Unsplash.*
 
-<img src="img/frames/058.jpg" width="600" alt="The ship under a dome made of the storm photo, labelled It is the background">
+<img src="img/frames/058.webp" width="600" alt="The ship under a dome made of the storm photo, labelled It is the background">
 
 *[5:47](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=347s) First job: what you see behind the ship.*
 
-<img src="img/frames/059.jpg" width="600" alt="The same dome with light falling on the sails, labelled and it is the light">
+<img src="img/frames/059.webp" width="600" alt="The same dome with light falling on the sails, labelled and it is the light">
 
 *[5:52](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=352s) Second job: the light on the sails.*
 
@@ -332,15 +332,15 @@ How about a pirate ship in the sea, with some kind of small storm?
 
 [5:54](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=354s) · The ship is a finished model from Poly Haven, “a library where everything is free to use”. The careful work on the planks and the ropes was already done.
 
-<img src="img/frames/061.jpg" width="420" alt="A wooden ship model beside close-ups of its planks and ropes">
+<img src="img/frames/061.webp" width="420" alt="A wooden ship model beside close-ups of its planks and ropes">
 
 [6:07](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=367s) · The third one is the sea, “and nobody drew it”. People have measured how storm waves are built, and Claude uses those measurements, “so the water behaves like water”.
 
-<img src="img/frames/064.jpg" width="420" alt="Three lines: long swells, shorter waves and small ripples">
+<img src="img/frames/064.webp" width="420" alt="Three lines: long swells, shorter waves and small ripples">
 
 [6:23](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=383s) · Long swells, shorter waves and small ripples are simple lines, each on its own. Added together, they make a storm.
 
-<img src="img/frames/065.jpg" width="420" alt="One jagged line of water made from all three">
+<img src="img/frames/065.webp" width="420" alt="One jagged line of water made from all three">
 
 [6:24](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=384s) · Then came the first picture, with no ship in it at all. It is only water and sky, “and I already believed it more than the car”.
 
@@ -368,7 +368,7 @@ Before you build anything, list every part of this scene. For each part, say whe
 
 **Step 4 of 7** · [Watch 6:35 to 7:57](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=395s)
 
-<img src="img/ship-a.jpg" width="600" alt="The first picture of the ship in the storm, with bright lanterns, thick rain and a cloudy splash">
+<img src="img/ship-a.webp" width="600" alt="The first picture of the ship in the storm, with bright lanterns, thick rain and a cloudy splash">
 
 *[6:47](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=407s) Three things in this picture look fake.*
 
@@ -376,15 +376,15 @@ Before you build anything, list every part of this scene. For each part, say whe
 
 <details><summary><b>Show the three fakes</b></summary>
 
-<img src="img/frames/071.jpg" width="420" alt="An arrow at the lanterns, labelled Street lights">
+<img src="img/frames/071.webp" width="420" alt="An arrow at the lanterns, labelled Street lights">
 
 *[7:00](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=420s) The lanterns are so bright that the ship looks “parked under street lights”.*
 
-<img src="img/frames/072.jpg" width="420" alt="An arrow at the splash, labelled Dust">
+<img src="img/frames/072.webp" width="420" alt="An arrow at the splash, labelled Dust">
 
 *[7:03](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=423s) The splash in front “looks like dust”.*
 
-<img src="img/frames/073.jpg" width="420" alt="An arrow at the rain, labelled Scratches">
+<img src="img/frames/073.webp" width="420" alt="An arrow at the rain, labelled Scratches">
 
 *[7:07](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=427s) The rain looks “like somebody scratched the picture”.*
 
@@ -402,7 +402,7 @@ Open your last picture at full size. List the three things that look most fake, 
 
 [7:28](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=448s) · “Then you fix only the worst one. You look again and you do the next one.”
 
-<img src="img/frames/076.jpg" width="420" alt="A list: 1. The lanterns light the ship like street lights. 2. The splash looks like dust, not water. 3. The rain looks like scratches on the picture.">
+<img src="img/frames/076.webp" width="420" alt="A list: 1. The lanterns light the ship like street lights. 2. The splash looks like dust, not water. 3. The rain looks like scratches on the picture.">
 
 *[7:25](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=445s) Claude’s own list, worst first.*
 
@@ -412,7 +412,7 @@ Open your last picture at full size. List the three things that look most fake, 
 
 | Street lights | Warm wood |
 |---|---|
-| <img src="img/lan-a.jpg" width="400" alt="Street lights"> | <img src="img/lan-b.jpg" width="400" alt="Warm wood"> |
+| <img src="img/lan-a.webp" width="400" alt="Street lights"> | <img src="img/lan-b.webp" width="400" alt="Warm wood"> |
 
 *[7:38](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=458s) Look at the wood around the lamps. They came down until only that was warm.*
 
@@ -420,7 +420,7 @@ Open your last picture at full size. List the three things that look most fake, 
 
 | Dust | Tiny drops |
 |---|---|
-| <img src="img/spl-a.jpg" width="400" alt="Dust"> | <img src="img/spl-b.jpg" width="400" alt="Tiny drops"> |
+| <img src="img/spl-a.webp" width="400" alt="Dust"> | <img src="img/spl-b.webp" width="400" alt="Tiny drops"> |
 
 *[7:41](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=461s) Look at the edge of the white water. A cloud became hundreds of thousands of tiny drops.*
 
@@ -428,7 +428,7 @@ Open your last picture at full size. List the three things that look most fake, 
 
 | Scratches | Thinner |
 |---|---|
-| <img src="img/rain-a.jpg" width="400" alt="Scratches"> | <img src="img/rain-b.jpg" width="400" alt="Thinner"> |
+| <img src="img/rain-a.webp" width="400" alt="Scratches"> | <img src="img/rain-b.webp" width="400" alt="Thinner"> |
 
 *[7:45](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=465s) Look at the longest streaks. The rain is still there, but it no longer lies on top of the picture.*
 
@@ -436,7 +436,7 @@ Open your last picture at full size. List the three things that look most fake, 
 
 | First version | Later version |
 |---|---|
-| <img src="img/ship-a.jpg" width="400" alt="First version"> | <img src="img/ship-b.jpg" width="400" alt="Later version"> |
+| <img src="img/ship-a.webp" width="400" alt="First version"> | <img src="img/ship-b.webp" width="400" alt="Later version"> |
 
 *[7:50](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=470s) The camera has moved as well, so compare the light, the water and the rain.*
 
@@ -462,21 +462,21 @@ Look at this picture at full size. Write down the three things that look most fa
 
 **Step 5 of 7** · [Watch 7:57 to 9:34](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=477s)
 
-<img src="img/open-move.jpg" width="600" alt="The ship side on, riding a large wave under dark clouds">
+<img src="img/open-move.webp" width="600" alt="The ship side on, riding a large wave under dark clouds">
 
 *[8:30](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=510s) The version that looked amazing, until it was watched again.*
 
 [8:03](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=483s) · Then the ship moved for the first time. The clip is four seconds long and very small, “because at this point I only wanted to know if the movement felt right”.
 
-<img src="img/frames/085.jpg" width="420" alt="A small clip of the ship, labelled 4 seconds and very small">
+<img src="img/frames/085.webp" width="420" alt="A small clip of the ship, labelled 4 seconds and very small">
 
 [8:09](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=489s) · The film crew “was not impressed”. The effects critic gave it five out of ten, and wrote that “the ship looks nailed in place”.
 
-<img src="img/frames/086.jpg" width="420" alt="The clip next to The effects critic, 5/10, and the note The ship looks nailed in place">
+<img src="img/frames/086.webp" width="420" alt="The clip next to The effects critic, 5/10, and the note The ship looks nailed in place">
 
 [8:21](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=501s) · So the narrator asked for bigger waves, a real storm, splashes, and more than one camera. It looked amazing, until it was watched a second time. The ship and the waves “did not belong together”.
 
-<img src="img/frames/089.jpg" width="420" alt="The ship in the waves, with an arrow and the label Something is off here">
+<img src="img/frames/089.webp" width="420" alt="The ship in the waves, with an arrow and the label Something is off here">
 
 [8:41](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=521s) · What came next is “my favorite part of working like this”. Claude measured the ship against the water under it every half second. The ship was tipping “up to one and a half seconds too late”. The feeling had been right, “and now it had a number”.
 
@@ -486,25 +486,25 @@ Look at this picture at full size. Write down the three things that look most fa
 The waves and the boat going down are not matching.
 ```
 
-<img src="img/frames/092.jpg" width="600" alt="Two waving lines, the ship in orange and the water in blue, measured every half second">
+<img src="img/frames/092.webp" width="600" alt="Two waving lines, the ship in orange and the water in blue, measured every half second">
 
 *[8:50](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=530s) Ship and water, measured every half second.*
 
-<img src="img/frames/093.jpg" width="600" alt="The same two lines apart from each other, with 1.5 s above them">
+<img src="img/frames/093.webp" width="600" alt="The same two lines apart from each other, with 1.5 s above them">
 
 *[8:55](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=535s) The orange line comes too late.*
 
-<img src="img/frames/094.jpg" width="600" alt="The two lines on top of each other, with the word Matched">
+<img src="img/frames/094.webp" width="600" alt="The two lines on top of each other, with the word Matched">
 
 *[8:58](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=538s) After the repair they are one line.*
 
 [8:57](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=537s) · The next version still had “a little jerk”. Again there was only a feeling. Claude compared every picture with the one after it, “and there it was in a single frame”.
 
-<img src="img/frames/098.jpg" width="420" alt="A row of short blue bars with one tall red bar, and the words There it is. One single frame.">
+<img src="img/frames/098.webp" width="420" alt="A row of short blue bars with one tall red bar, and the words There it is. One single frame.">
 
 [9:12](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=552s) · The ship was also turning too fast “for something so heavy”, so it was slowed down. How heavy something looks is mostly a matter of time.
 
-<img src="img/frames/100.jpg" width="420" alt="The ship from behind, with the words Slower, because it is heavy">
+<img src="img/frames/100.webp" width="420" alt="The ship from behind, with the words Slower, because it is heavy">
 
 1. **Watch:** “You only have to watch carefully”
 2. **Trust the feeling:** even when you can’t name it
@@ -536,7 +536,7 @@ Something about [the way the ship tips] feels wrong and I can’t say what. Don�
 
 **Step 6 of 7** · [Watch 9:34 to 11:02](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=574s)
 
-<img src="img/open-render.jpg" width="600" alt="A wall of hundreds of tiny pictures, row after row, from the flag to the last wave">
+<img src="img/open-render.webp" width="600" alt="A wall of hundreds of tiny pictures, row after row, from the flag to the last wave">
 
 *[9:47](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=587s) All 668 pictures. Every one has to be drawn.*
 
@@ -546,17 +546,17 @@ Something about [the way the ship tips] feels wrong and I can’t say what. Don�
 
 [9:59](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=599s) · Together that is about eight hours. The charger went in, and the laptop ran through the night.
 
-<img src="img/frames/105.jpg" width="420" alt="A bar chart: one picture takes 14 s, 31 s, 31 s, 60 s, 74 s and 2 min 40 s for the six cameras">
+<img src="img/frames/105.webp" width="420" alt="A bar chart: one picture takes 14 s, 31 s, 31 s, 60 s, 74 s and 2 min 40 s for the six cameras">
 
 *[9:59](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=599s) The red bar is the shot with the splash.*
 
 [10:04](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=604s) · At a quarter to two in the morning, the narrator looked at the finished pictures “and I saw him”. There were a few sailors on the deck, standing there “like small statues”.
 
-<img src="img/frames/109.jpg" width="420" alt="A stiff sailor in a long coat stands at the rail under two lanterns">
+<img src="img/frames/109.webp" width="420" alt="A stiff sailor in a long coat stands at the rail under two lanterns">
 
 [10:18](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=618s) · Four of the six cameras were already done, and nobody wants to stop at that point. The slide says it too: “I really did not want to stop it.”
 
-<img src="img/frames/111.jpg" width="420" alt="Six small pictures, four with a green tick and two still dark">
+<img src="img/frames/111.webp" width="420" alt="Six small pictures, four with a green tick and two still dark">
 
 [10:25](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=625s) · “But I knew this feeling from the car.” So the message was sent anyway.
 
@@ -568,19 +568,19 @@ The crew looks very rigid. Can you please remove them?
 
 [10:34](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=634s) · It didn’t mean starting from zero. Claude “drew only the small places where a sailor had been standing” and blended them into the pictures that were already there.
 
-<img src="img/frames/116.jpg" width="420" alt="The ship darkened, with three small yellow frames around the places where sailors stood">
+<img src="img/frames/116.webp" width="420" alt="The ship darkened, with three small yellow frames around the places where sailors stood">
 
 [10:37](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=637s) · This is the largest of the three places, close up. Drag the line to the left, and the sailor at the rail is gone.
 
 | With the crew | Without |
 |---|---|
-| <img src="img/crew-a.jpg" width="400" alt="With the crew"> | <img src="img/crew-b.jpg" width="400" alt="Without"> |
+| <img src="img/crew-a.webp" width="400" alt="With the crew"> | <img src="img/crew-b.webp" width="400" alt="Without"> |
 
 [10:43](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=643s) · At seven in the morning all 668 pictures were done, “and nobody was on board”. The ship is “scarier like this”.
 
 [10:53](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=653s) · The rule that came out of it: if something doesn’t hold up, “take it out before you spend a day on repairing it”.
 
-<img src="img/frames/120.jpg" width="420" alt="The dark side of the ship with the label and scarier like this">
+<img src="img/frames/120.webp" width="420" alt="The dark side of the ship with the label and scarier like this">
 
 *[10:43](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=643s) An empty ship says more than a stiff crew.*
 
@@ -607,7 +607,7 @@ Before the long render, time one picture from every camera, and pick the busiest
 
 **Step 7 of 7** · [Watch 11:02 to 11:48](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=662s)
 
-<img src="img/open-sound.jpg" width="600" alt="Three sound tracks: wind and rain in blue, the ship in yellow, the hits in red">
+<img src="img/open-sound.webp" width="600" alt="Three sound tracks: wind and rain in blue, the ship in yellow, the hits in red">
 
 *[11:26](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=686s) Three layers. Only the red one has to be exact.*
 
@@ -615,7 +615,7 @@ Before the long render, time one picture from every camera, and pick the busiest
 
 [11:15](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=675s) · So the storm was added in layers: first the wind and the rain, then the ship, “with wood that creaks and ropes that pull tight, and then the hits”.
 
-<img src="img/frames/123.jpg" width="420" alt="The side of the ship with a muted loudspeaker sign over it">
+<img src="img/frames/123.webp" width="420" alt="The side of the ship with a muted loudspeaker sign over it">
 
 *[11:02](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=662s) Finished pictures, no storm yet.*
 
@@ -629,11 +629,11 @@ Before the long render, time one picture from every camera, and pick the busiest
 
 [11:25](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=685s) · “And every hit sits on the exact picture where the bow meets the wave.” The film can only sound right because the pictures were finished first.
 
-<img src="img/splash.jpg" width="420" alt="The bow of the ship breaks through a wave and throws spray into the sky">
+<img src="img/splash.webp" width="420" alt="The bow of the ship breaks through a wave and throws spray into the sky">
 
 [11:36](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=696s) · There are 14 sounds in it, all from Epidemic Sound, “and they do half of the work”. Close your eyes while the film plays “and you will still see the ship”.
 
-<img src="img/frames/128.jpg" width="420" alt="The words 14 sounds from Epidemic Sound, they do half of the work">
+<img src="img/frames/128.webp" width="420" alt="The words 14 sounds from Epidemic Sound, they do half of the work">
 
 ### Taking it further: Write the sound list from the pictures
 
@@ -658,17 +658,17 @@ Go through the finished film and list every moment that should make a sound: the
 
 [Watch 11:48 to 13:00](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=708s)
 
-<img src="img/open-skill.jpg" width="600" alt="An old wooden lantern glows on a tree stump in a green, misty forest">
+<img src="img/open-skill.webp" width="600" alt="An old wooden lantern glows on a tree stump in a green, misty forest">
 
 *[12:55](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=775s) What came out of one sentence.*
 
 [11:53](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=713s) · That was the road. Here it is on one slide, with the same seven steps you have just read.
 
-<img src="img/frames/132.jpg" width="420" alt="Seven small pictures in order: check the computer, make a plan, start from real things, fix one picture, test the movement, render at night, add the sound">
+<img src="img/frames/132.webp" width="420" alt="Seven small pictures in order: check the computer, make a plan, start from real things, fix one picture, test the movement, render at night, add the sound">
 
 [12:04](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=724s) · “You do not have to remember any of it because all of it is inside the free skill.” You need three things: the skill, Claude, and Blender, “which is free, too”.
 
-<img src="img/frames/134.jpg" width="420" alt="Three pictures: Download it, Add it to Claude, Install Blender">
+<img src="img/frames/134.webp" width="420" alt="Three pictures: Download it, Add it to Claude, Install Blender">
 
 [12:16](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=736s) · Then you write one sentence about the picture you want. The narrator picks a scene “that has nothing to do with the sea”, to show that the steps aren’t about ships.
 
@@ -687,17 +687,17 @@ Use the photoreal-shot skill. Make me an old lantern, glowing on a tree stump in
 5. **It says what looks fake in it.** The lantern is dark, the ground is empty, “and you can see where the ground ends”. [12:42](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=762s)
 6. **It fixes them one by one.** [12:47](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=767s)
 
-<img src="img/frames/137.jpg" width="420" alt="A plan on paper: subject, place, light, lens and feeling, with a green Yes">
+<img src="img/frames/137.webp" width="420" alt="A plan on paper: subject, place, light, lens and feeling, with a green Yes">
 
 *[12:34](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=754s) The plan fits on one small page.*
 
-<img src="img/frames/140.jpg" width="420" alt="The first lantern picture with three labels: the lantern is dark, the ground is empty, you see where it ends">
+<img src="img/frames/140.webp" width="420" alt="The first lantern picture with three labels: the lantern is dark, the ground is empty, you see where it ends">
 
 *[12:47](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=767s) Three fakes, just like the ship.*
 
 | First picture | Finished |
 |---|---|
-| <img src="img/lamp-a.jpg" width="400" alt="First picture"> | <img src="img/lamp-b.jpg" width="400" alt="Finished"> |
+| <img src="img/lamp-a.webp" width="400" alt="First picture"> | <img src="img/lamp-b.webp" width="400" alt="Finished"> |
 
 *[12:50](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=770s) The dark lantern in an empty forest, and the same one with its candle lit.*
 
@@ -725,12 +725,12 @@ And one habit for any skill from the internet: open it and read it before you ad
 
 | Shot | | What happens | What to look at | One picture |
 |---|---|---|---|---|
-| **1. The flag** [13:13](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=793s) | <img src="img/frames/145.jpg" width="220" alt="The flag"> | The flag snaps in the wind, with only sky behind it. | There is no sea in this shot at all. That makes it the cheapest picture in the film, and a good first one. | 14 seconds |
-| **2. The whole ship** [13:16](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=796s) | <img src="img/frames/146.jpg" width="220" alt="The whole ship"> | You see all of the ship for the first time, small against the storm. | The bright gap in the clouds sits behind the dark hull, so the shape of the ship is easy to read. | 31 seconds |
-| **3. Along the side** [13:21](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=801s) | <img src="img/frames/147.jpg" width="220" alt="Along the side"> | A wave climbs the planks, below lanterns that are lit. | Only the wood near each lantern is warm. This is the first fake, after its repair. | 1 minute 14 seconds |
-| **4. The bow** [13:25](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=805s) | <img src="img/frames/148.jpg" width="220" alt="The bow"> | The bow comes over a wave and breaks it. | Look at the spray, not at the ship. It is the most expensive thing in the film. | 2 minutes 40 seconds |
-| **5. Over the wave** [13:31](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=811s) | <img src="img/frames/149.jpg" width="220" alt="Over the wave"> | The ship leans back as the wave passes under it. | Watch the front and the water rise together. They were matched after measuring. | 1 minute |
-| **6. From behind** [13:36](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=816s) | <img src="img/frames/150.jpg" width="220" alt="From behind"> | The ship sails away from you, slowly. | The turn was slowed down here, because the ship is heavy. Nobody stands at the rail. | 31 seconds |
+| **1. The flag** [13:13](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=793s) | <img src="img/frames/145.webp" width="220" alt="The flag"> | The flag snaps in the wind, with only sky behind it. | There is no sea in this shot at all. That makes it the cheapest picture in the film, and a good first one. | 14 seconds |
+| **2. The whole ship** [13:16](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=796s) | <img src="img/frames/146.webp" width="220" alt="The whole ship"> | You see all of the ship for the first time, small against the storm. | The bright gap in the clouds sits behind the dark hull, so the shape of the ship is easy to read. | 31 seconds |
+| **3. Along the side** [13:21](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=801s) | <img src="img/frames/147.webp" width="220" alt="Along the side"> | A wave climbs the planks, below lanterns that are lit. | Only the wood near each lantern is warm. This is the first fake, after its repair. | 1 minute 14 seconds |
+| **4. The bow** [13:25](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=805s) | <img src="img/frames/148.webp" width="220" alt="The bow"> | The bow comes over a wave and breaks it. | Look at the spray, not at the ship. It is the most expensive thing in the film. | 2 minutes 40 seconds |
+| **5. Over the wave** [13:31](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=811s) | <img src="img/frames/149.webp" width="220" alt="Over the wave"> | The ship leans back as the wave passes under it. | Watch the front and the water rise together. They were matched after measuring. | 1 minute |
+| **6. From behind** [13:36](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=816s) | <img src="img/frames/150.webp" width="220" alt="From behind"> | The ship sails away from you, slowly. | The turn was slowed down here, because the ship is heavy. Nobody stands at the rail. | 31 seconds |
 
 ### Taking it further: What the film never shows you
 
@@ -759,7 +759,7 @@ None of that feels like something is missing. It feels like a storm. That is the
 - If something doesn’t hold up, take it out.
 - Sound does half of the work, so put every hit on its exact picture.
 
-<img src="img/frames/154.jpg" width="420" alt="A glowing ring of light around a black hole, with a tiny space station in front">
+<img src="img/frames/154.webp" width="420" alt="A glowing ring of light around a black hole, with a tiny space station in front">
 
 *[13:42](https://www.youtube.com/watch?v=kpFBYwBBWuc&t=822s) Where the narrator is going next: “there are no waves there”.*
 
