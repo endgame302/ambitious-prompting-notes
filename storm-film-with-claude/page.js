@@ -7,28 +7,43 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const ytUrl=t=>`https://www.youtube.com/watch?v=${VID}&t=${Math.floor(t)}s`;
 
-/* ---------- contents: pinned, a drawer, or opened from the side whose rail you hover */
-const toc=$('#toc'),tocbtn=$('#tocbtn'),wide=matchMedia('(min-width:1100px)'),hov=$('#hov');
-let peeking=false,closeT=0,shut=false;
+/* ---------- contents: part of the page on the left, the right or both sides; a drawer on small screens; or opened from the side whose rail you point at, on top of the notes or beside them */
+const toc=$('#toc'),tocbtn=$('#tocbtn'),tochide=$('#tochide'),wide=matchMedia('(min-width:1100px)'),one=(v,L)=>L.includes(v)?v:L[0];
+let peeking=false,home0=null,closeT=0,shut=false,toc2=null,links2=[],side=one(load('side'),['left','right','both']),onHover=one(load('hover'),['over','room','off']);
 const isPinned=()=>wide.matches&&root.classList.contains('pin');
-const openToc=(side,peek)=>{clearTimeout(closeT);closeT=0;const r=side==='right';
- /* put it behind the right edge first, unseen, or it would slide in across the page from the other side */
- if(root.classList.contains('right')!==r){toc.style.transition='none';root.classList.remove('open');root.classList.toggle('right',r);toc.offsetWidth;toc.style.transition=''}
- root.classList.add('open');peeking=!!peek;tocbtn.setAttribute('aria-expanded','true')};
+/* two panels only where the notes keep enough room between them */
+const two=()=>isPinned()&&side==='both'&&innerWidth-2*toc.offsetWidth>=640;
+const press=(k,v)=>{for(const b of $$(`[data-${k}]`,toc))b.setAttribute('aria-pressed',b.dataset[k]===v)};
+const dress=()=>{const on=isPinned(),t=two();if(on)root.classList.toggle('right',side==='right');root.classList.toggle('both',t);if(t&&!toc2)mirror();if(toc2)toc2.hidden=!t;
+ tochide.textContent=peeking&&wide.matches?'Keep open':'Hide';press('side',on?side:'')};
+/* the second panel is a copy of the first, without the settings */
+const mirror=()=>{toc2=document.createElement('nav');toc2.id='toc2';toc2.setAttribute('aria-label','Contents, right side');toc2.innerHTML='<div class="tochead"><a href="#top"></a><button type="button">Hide</button></div><div class="grip" aria-hidden="true"></div>';
+ $('a',toc2).textContent=$('.tochead a',toc).textContent;$('.tochead',toc2).after($('.toclist',toc).cloneNode(true));toc.after(toc2);links2=$$('.toclist a',toc2);
+ $('button',toc2).onclick=()=>pin(true,'left');drag($('.grip',toc2),()=>ev=>setW(innerWidth-ev.clientX))};
+const openToc=(s,peek)=>{clearTimeout(closeT);closeT=0;const r=s==='right',room=!!peek&&onHover==='room'&&wide.matches;
+ const go=()=>{/* put it behind the right edge first, unseen, or it would slide in across the page from the other side */
+  if(root.classList.contains('right')!==r){toc.style.transition='none';root.classList.remove('open');root.classList.toggle('right',r);toc.offsetWidth;toc.style.transition=''}
+  root.classList.add('open');root.classList.toggle('push',room)};
+ const y=scrollY,was=root.classList.contains('push');room||was?steady(go):go();if(room&&!was)home0=[y,scrollY];peeking=!!peek;dress();if(room||was)place();tocbtn.setAttribute('aria-expanded','true')};
 const backToBtn=()=>tocbtn.focus({preventScroll:true});
-const closeToc=(back=true)=>{const had=toc.contains(document.activeElement);clearTimeout(closeT);closeT=0;root.classList.remove('open');peeking=false;tocbtn.setAttribute('aria-expanded','false');if(back&&had)backToBtn()};
+const closeToc=(back=true)=>{const had=toc.contains(document.activeElement),go=()=>root.classList.remove('open','push');clearTimeout(closeT);closeT=0;if(!root.classList.contains('push'))go();else if(home0&&Math.abs(scrollY-home0[1])<2){go();scrollTo(0,home0[0])}else steady(go);home0=null;peeking=false;dress();place();tocbtn.setAttribute('aria-expanded','false');if(back&&had)backToBtn()};
 /* the panel stays visibility:hidden until its slide has begun, and can't take focus before then */
 const enter=(n=0)=>{if(!root.classList.contains('open'))return;const a=$('a',toc);a.focus({preventScroll:true});if(document.activeElement!==a&&n<20)requestAnimationFrame(()=>enter(n+1))};
 /* a press outside moves focus by itself; only if it landed on nothing, hand it back */
 const ifLost=f=>addEventListener('click',()=>{if(document.activeElement===document.body)f()},{once:true});
-const pin=on=>{const had=toc.contains(document.activeElement);closeToc(false);root.classList.toggle('pin',on);if(on)root.classList.remove('right');else if(had)backToBtn();save('toc',on?'on':'off');place()};
-hov.checked=load('hover')!=='off';hov.onchange=()=>save('hover',hov.checked?'on':'off');
+/* part of the page or not, and on which side. What you were reading stays where it was */
+const pin=(on,s)=>{const had=toc.contains(document.activeElement);if(s)save('side',side=s);clearTimeout(closeT);closeT=0;
+ steady(()=>{root.classList.remove('open','push');peeking=false;root.classList.toggle('pin',on);dress()});tocbtn.setAttribute('aria-expanded','false');if(!on&&had)backToBtn();save('toc',on?'on':'off');place()};
 tocbtn.onclick=()=>{if(wide.matches)return pin(true);root.classList.contains('open')?closeToc():(openToc('left'),enter())};
-$('#tochide').onclick=()=>isPinned()?(pin(false),tocbtn.focus()):closeToc();
+/* a panel opened by pointing can stay. With two panels, hiding one leaves the other */
+tochide.onclick=()=>peeking&&wide.matches?pin(true,root.classList.contains('right')?'right':'left'):two()?pin(true,'right'):isPinned()?(pin(false),tocbtn.focus()):closeToc();
+for(const b of $$('[data-side]',toc))b.onclick=()=>pin(true,b.dataset.side);
+press('hover',onHover);for(const b of $$('[data-hover]',toc))b.onclick=()=>{save('hover',onHover=b.dataset.hover);press('hover',onHover);if(peeking&&onHover!=='off')openToc(root.classList.contains('right')?'right':'left',true)};
+{const ly=$('#ly');ly.open=load('ly')==='on';ly.ontoggle=()=>save('ly',ly.open?'on':'off')}
 /* the rails sit beside the notes. Next to a docked video its resize handle is close by, so there only the thin strip at the screen's edge opens contents */
 const rails=$$('.rail'),strips=[...rails,...$$('.edge')];let wakeT=0;
 const opens=t=>{const e=t.closest('.rail,.edge');return e&&(e.className==='edge'||!$('#dock').classList.contains('m-'+e.dataset.side))};
-for(const e of strips){e.addEventListener('pointerenter',ev=>{clearTimeout(wakeT);if(ev.pointerType==='mouse'&&opens(e))wakeT=setTimeout(()=>{if(hov.checked&&!isPinned()&&(peeking||!root.classList.contains('open')))openToc(e.dataset.side,true)},110)});e.addEventListener('pointerleave',()=>clearTimeout(wakeT))}
+for(const e of strips){e.addEventListener('pointerenter',ev=>{clearTimeout(wakeT);if(ev.pointerType==='mouse'&&opens(e))wakeT=setTimeout(()=>{if(onHover!=='off'&&!isPinned()&&(peeking||!root.classList.contains('open')))openToc(e.dataset.side,true)},110)});e.addEventListener('pointerleave',()=>clearTimeout(wakeT))}
 const setRail=s=>{if(!['left','right','both'].includes(s))s='both';for(const e of strips)e.hidden=s!=='both'&&e.dataset.side!==s;for(const b of $$('[data-rail]'))b.setAttribute('aria-pressed',b.dataset.rail===s);return s};
 setRail(load('rail'));for(const b of $$('[data-rail]'))b.onclick=()=>{save('rail',setRail(b.dataset.rail));measure()};
 /* a panel opened by hovering closes once the mouse is clearly away, whether or not it ever got inside */
@@ -39,15 +54,16 @@ const track=e=>{if(!peeking||e.pointerType!=='mouse')return;const x=e.clientX,l=
 document.addEventListener('pointermove',track);document.addEventListener('pointerover',track);root.addEventListener('pointerleave',leave);
 toc.addEventListener('click',e=>{if(e.target.closest('a')&&!isPinned())closeToc(false)});
 document.addEventListener('pointerdown',e=>{shut=root.classList.contains('open')&&!isPinned()&&!e.target.closest('#toc,#tocbtn');if(shut){const had=toc.contains(document.activeElement);closeToc(false);if(had)ifLost(backToBtn)}});
-wide.addEventListener('change',closeToc);
-const setW=w=>{w=clamp(Math.round(w),220,460);root.style.setProperty('--tocw',w+'px');save('tocw',w);place()};
+wide.addEventListener('change',()=>{closeToc();place()});addEventListener('resize',()=>dress());
+const setW=w=>{w=clamp(Math.round(w),220,460);root.style.setProperty('--tocw',w+'px');save('tocw',w);dress();place()};
 const drag=(el,move,end)=>el.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button,a'))return;e.preventDefault();el.setPointerCapture(e.pointerId);root.classList.add('moving');const m=move(e),up=()=>{root.classList.remove('moving');el.removeEventListener('pointermove',m);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);end&&end()};el.addEventListener('pointermove',m);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
 const grip=$('#tocgrip');
 drag(grip,()=>ev=>setW(root.classList.contains('right')?innerWidth-ev.clientX:ev.clientX));
 grip.addEventListener('keydown',e=>{const d={ArrowLeft:-20,ArrowRight:20}[e.key];if(d){e.preventDefault();setW(toc.offsetWidth+(root.classList.contains('right')?-d:d))}});
+dress();
 
 /* ---------- where am I */
-const links=$$('.toclist a'),secs=links.map(a=>$(a.getAttribute('href'))),where=$('#where');
+const links=$$('.toclist a',toc),marks=(i,f)=>{for(const L of [links,links2])if(L[i])f(L[i])},secs=links.map(a=>$(a.getAttribute('href'))),where=$('#where');
 /* the rail is the whole page from top to bottom: a dot for each part, filled in as far as you have read. Dots of short parts are kept apart, so places on the rail and in the page are matched dot by dot */
 for(const r of rails)r.innerHTML='<i></i>'+links.map((a,i)=>`<span data-i="${i}"${$('time',a)?'':' class="ref"'} data-n="${$('span',a).textContent}"></span>`).join('');
 const dots=rails.map(r=>$$('span',r)),far=()=>Math.max(1,root.scrollHeight-innerHeight);let inPage=[0,1],onRail=[0,1];
@@ -61,9 +77,8 @@ for(const r of rails)r.onclick=e=>{clearTimeout(wakeT);if(shut)return;if(!matchM
 let cur=-1,tick=0;
 const spot=()=>{tick=0;let n=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)n=i});
  fill();
- if(n===cur)return;if(links[cur])links[cur].removeAttribute('aria-current');cur=n;for(const d of dots)d.forEach((b,i)=>{b.classList.toggle('on',i===n);b.classList.toggle('past',i<n)});const a=links[n];
- where.textContent=a?$('span',a).textContent:'';if(!a)return;a.setAttribute('aria-current','true');
- const L=$('.toclist'),r=a.getBoundingClientRect(),b=L.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)L.scrollTop+=r.top-b.top-b.height/2};
+ if(n===cur)return;marks(cur,a=>a.removeAttribute('aria-current'));cur=n;for(const d of dots)d.forEach((b,i)=>{b.classList.toggle('on',i===n);b.classList.toggle('past',i<n)});const a=links[n];
+ where.textContent=a?$('span',a).textContent:'';marks(n,a=>{a.setAttribute('aria-current','true');const L=a.closest('.toclist'),r=a.getBoundingClientRect(),b=L.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)L.scrollTop+=r.top-b.top-b.height/2})};
 addEventListener('scroll',()=>{tick=tick||requestAnimationFrame(spot)},{passive:true});addEventListener('resize',()=>{measure();spot()});new ResizeObserver(measure).observe($('main'));measure();spot();
 
 /* ---------- copy */
@@ -80,7 +95,7 @@ for(const b of boxes){const k=b.nextElementSibling.textContent;b.checked=!!done[
 $('#reset').onclick=()=>{done={};boxes.forEach(b=>b.checked=false);save('checks','{}');count()};count();
 
 /* ---------- the preview window: any picture or slide, large. Zoom, pan, scrub along the strip, or see them all */
-const lb=$('#lb'),lbi=$('#lbi'),lbs=$('#lbs'),lbt=$('#lbt'),film=$('#film'),trk=$('#trk'),sbar=$('#sbar'),wall=$('#wall'),behind=$$('main,#bar,#toc,.rail,.edge,.wd');
+const lb=$('#lb'),lbi=$('#lbi'),lbs=$('#lbs'),lbt=$('#lbt'),film=$('#film'),trk=$('#trk'),sbar=$('#sbar'),wall=$('#wall'),behind=()=>$$('main,#bar,#toc,#toc2,.rail,.edge,.wd');
 const pic=(el,im,big,cap,t)=>{const s=el.closest('section'),src=im.src;return {el,src,big,cap,t,tiny:src.startsWith('data:')?src:src.replace('/frames/','/').replace('/img/','/img/t/'),r:im.getAttribute('width')/im.getAttribute('height'),part:s?$(`.toclist a[href="#${s.id}"] span`).textContent:TOP}};
 /* the six small ones at the top are the six at the end, so they count once */
 const pics=$$('main a.shot:not(.again)').map(a=>pic(a,$('img',a),a.href,a.dataset.cap,+a.dataset.at));
@@ -116,7 +131,7 @@ const tiles=()=>{wall.replaceChildren();const tabs=document.createElement('div')
 const setWall=on=>{lb.classList.toggle('all',on);$('#lbg').textContent=on?'Back':'Gallery';$('#lbg').hidden=on&&!looked;hideHp();if(!on)return;tiles();$('#lbk').innerHTML='<b>Gallery</b>';const t=looked&&$(`.tile[data-i="${at}"]`,wall);if(t){t.scrollIntoView({block:'center'});t.focus({preventScroll:true})}else $('button',wall).focus({preventScroll:true})};
 
 /* not a modal dialog: the video has to stay usable beside the picture */
-const openLb=()=>{opener=document.activeElement;openedAt=performance.now();closeLay();closePv();if(!isPinned())closeToc(false);looked=false;lb.show();root.classList.add('viewing');for(const e of behind)e.inert=true};
+const openLb=()=>{opener=document.activeElement;openedAt=performance.now();closeLay();closePv();if(!isPinned())closeToc(false);looked=false;lb.show();root.classList.add('viewing');for(const e of behind())e.inert=true};
 const view=(set,el)=>{openLb();use(set);setWall(false);const i=set.findIndex(p=>p.el===el);show(i<0?set.findIndex(p=>p.big===el.href):i);lb.focus()};
 const gallery=()=>{if(!lb.open){openLb();use(pics)}setWall(true)};
 $('#lbp').onclick=()=>show(at-1);$('#lbn').onclick=()=>show(at+1);$('#lbx').onclick=()=>lb.close();$('#seeall').onclick=gallery;
@@ -153,7 +168,7 @@ addEventListener('keydown',e=>{if(!lb.open||!lay.hidden||e.ctrlKey||e.metaKey||e
  else if(k==='Home'||k==='End'){e.preventDefault();show(k==='Home'?0:list.length-1)}
  else if(k==='+'||k==='=')zoom(z*1.5);else if(k==='-')zoom(z/1.5);else if(k==='0')zoom(1)});
 /* closing goes back to the picture you were looking at */
-lb.addEventListener('close',()=>{root.classList.remove('viewing');lb.classList.remove('all');hideHp();clearTimeout(loadT);for(const e of behind)e.inert=false;check();
+lb.addEventListener('close',()=>{root.classList.remove('viewing');lb.classList.remove('all');hideHp();clearTimeout(loadT);for(const e of behind())e.inert=false;check();
  if(!looked)return (opener&&opener.isConnected&&opener!==document.body?opener:picbtn).focus({preventScroll:true});
  const b=opener?.classList.contains('again')&&opener.href===list[at].big?opener:list[at].el,d=b.closest('details:not([open])'),o=b.closest('.nopics'),f=d?$('summary',d):o&&list===pics?[$('.ptog',o),picbtn].find(e=>e&&e.getClientRects().length):b;f.focus({preventScroll:true});f.scrollIntoView({block:'nearest'})});
 
@@ -190,7 +205,7 @@ document.addEventListener('pointerdown',e=>{if(!pv.hidden&&!e.target.closest('#p
 const main=$('main'),sides=$$('.wd'),nw=$('#nw'),LEAST=520;let NW=+load('width')||0;
 const room=()=>{const b=getComputedStyle(document.body);return document.body.clientWidth-parseFloat(b.paddingLeft)-parseFloat(b.paddingRight)};
 const showW=()=>{const R=room(),r=main.getBoundingClientRect(),p=parseFloat(getComputedStyle($('#overview')).paddingLeft),few=R<760;
- sides[0].style.left=r.left+p-20+'px';sides[1].style.left=r.right-p+8+'px';for(const e of [...sides,nw.parentNode])e.hidden=few;
+ const free=(R-r.width)/2+p-8-(R<1000?14:28),z=clamp(free,12,44);sides[0].style.left=r.left+p-8-z+'px';sides[1].style.left=r.right-p+8+'px';for(const e of sides)e.style.width=z+'px';for(const e of [...sides,nw.parentNode])e.hidden=few;
  const all=!NW||NW>=R;nw.value=all?100:(NW-LEAST)/(R-LEAST)*100;nw.setAttribute('aria-valuetext',all?'Edge to edge':NW+' pixels')};
 const putW=w=>{const R=room();NW=w>=R-8?0:Math.round(clamp(w,LEAST,R));root.style.setProperty('--nw',NW?NW+'px':'100%');showW()};
 /* the line you were reading stays where it was, however the page gets longer or shorter around it */
@@ -199,7 +214,7 @@ const keepW=()=>save('width',NW);
 for(const [i,h] of sides.entries()){drag(h,e=>{const set=hold(),r=main.getBoundingClientRect(),mid=(r.left+r.right)/2,off=i?r.right-e.clientX:e.clientX-r.left;h.classList.add('held');
   return ev=>set(2*((i?ev.clientX-mid:mid-ev.clientX)+off))},()=>{h.classList.remove('held');keepW()});
  h.ondblclick=()=>{hold()(1e5);keepW()}}
-let sliding=null;nw.oninput=()=>{sliding=sliding||hold();const R=room();sliding(+nw.value>=99?1e5:LEAST+(R-LEAST)*nw.value/100)};nw.onchange=()=>{sliding=null;keepW()};
+let sliding=null,seenT=0;nw.oninput=()=>{sliding=sliding||hold();root.classList.add('sizing');clearTimeout(seenT);seenT=setTimeout(()=>root.classList.remove('sizing'),900);const R=room();sliding(+nw.value>=99?1e5:LEAST+(R-LEAST)*nw.value/100)};nw.onchange=()=>{sliding=null;keepW()};
 if(NW)root.style.setProperty('--nw',NW+'px');
 
 /* ---------- transcript search */
@@ -262,13 +277,14 @@ const pad={l:0,r:0,t:0,b:0};
 const seen=()=>{const r=home.getBoundingClientRect(),a=Math.max(r.top,pad.t+54),b=Math.min(r.bottom,innerHeight-pad.b);return r.height?Math.max(0,b-a)/r.height:0};
 /* the first line you can see, so a change of layout can put it back where it was */
 const anchor=()=>{const top=pad.t+58;for(const e of $$('main p,main h2,main h3,main h4,main li,main tr')){const r=e.getBoundingClientRect();if(!e.closest('figure')&&e.checkVisibility?.()!==false&&r.height&&r.top>=top&&r.top<innerHeight)return [e,r.top]}return null};
-const place=()=>{if(dock.hidden)return;const st=dock.style,w=vw(),h=innerHeight,left=isPinned()?toc.offsetWidth:0,n=narrow();const p={l:0,r:0,t:0,b:0};
+const inset=k=>parseFloat(getComputedStyle(root).getPropertyValue(k))||0;
+const place=()=>{if(dock.hidden)return;const st=dock.style,w=vw(),h=innerHeight,left=inset('--tp'),right=inset('--tq'),n=narrow();const p={l:0,r:0,t:0,b:0};
  st.left=st.top=st.right=st.bottom=st.width='';stage.style.height='';
  if(mode==='page'){const r=home.getBoundingClientRect();st.left=r.left+scrollX+'px';st.top=r.top+scrollY+'px';st.width=r.width+'px';stage.style.height=r.height+'px'}
- else if(mode==='float'){const fw=n&&S.x==null?w-16:clamp(S.w,minW(),w-16);st.width=fw+'px';root.style.setProperty('--fw',fw+'px');if(S.x!=null){st.left=clamp(S.x,8,Math.max(8,w-fw-8))+'px';st.top=clamp(S.y,8,Math.max(8,h-dock.offsetHeight-8))+'px'}else if(n)st.left=st.bottom='8px';else{st.right='30px';st.bottom='16px'}}
- else if(mode==='left'||mode==='right'){const d=n?clamp(S.swN,200,w*.62):clamp(S.sw||clamp(Math.round(w*.26),320,460),300,Math.max(300,w-left-400));/* 200 is the video itself, the smallest YouTube allows; the dock's border comes on top */
-  const dw=n?d+dock.offsetWidth-dock.clientWidth:d;st.width=dw+'px';p[mode[0]]=dw;st[mode]=mode==='left'?left+'px':'0'}
- else if(mode==='top'||mode==='bottom'){const full=w-left,d=clamp(S.bh||(n?full*9/16:300),200,h*(n?.5:.62));st.left=left+'px';st.right='0';stage.style.height=d+'px';st[mode]='0';p[mode[0]]=dock.offsetHeight}
+ else if(mode==='float'){const fw=n&&S.x==null?w-16:clamp(S.w,minW(),w-16);st.width=fw+'px';root.style.setProperty('--fw',fw+'px');if(S.x!=null){st.left=clamp(S.x,8,Math.max(8,w-fw-8))+'px';st.top=clamp(S.y,8,Math.max(8,h-dock.offsetHeight-8))+'px'}else if(n)st.left=st.bottom='8px';else{st.right=30+right+'px';st.bottom='16px'}}
+ else if(mode==='left'||mode==='right'){const d=n?clamp(S.swN,200,w*.62):clamp(S.sw||clamp(Math.round(w*.26),320,460),300,Math.max(300,w-left-right-400));/* 200 is the video itself, the smallest YouTube allows; the dock's border comes on top */
+  const dw=n?d+dock.offsetWidth-dock.clientWidth:d;st.width=dw+'px';p[mode[0]]=dw;st[mode]=(mode==='left'?left:right)+'px'}
+ else if(mode==='top'||mode==='bottom'){const full=w-left-right,d=clamp(S.bh||(n?full*9/16:300),200,h*(n?.5:.62));st.left=left+'px';st.right=right+'px';stage.style.height=d+'px';st[mode]='0';p[mode[0]]=dock.offsetHeight}
  for(const k in p)if(p[k]!==pad[k]){pad[k]=p[k];root.style.setProperty('--d'+k,p[k]+'px')}};
 /* a side dock on a phone leaves no room for the second transcript */
 const fit=()=>{const side=mode==='left'||mode==='right',slim=narrow()&&side;root.classList.toggle('slim',slim);dktr.hidden=slim;if(!slim&&(side||mode==='top'||mode==='bottom'))fillLines()};
@@ -311,13 +327,13 @@ const edgeAt=e=>e.clientX<26?'left':e.clientX>innerWidth-26?'right':e.clientY<20
 let drop='';
 drag($('.dkbar'),e=>{const r=dock.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,sx=e.clientX,sy=e.clientY,dy=Math.min(e.clientY-r.top,40);let on=false;drop='';return ev=>{if(mode==='cinema')return;if(!on){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<10)return;on=true;if(mode!=='float')setMode('float');if(S.x==null)S.w=dock.offsetWidth}S.x=ev.clientX-dock.offsetWidth*fx;S.y=ev.clientY-dy;auto=false;place();drop=edgeAt(ev);zone.hidden=!drop;zone.className=drop}},()=>{zone.hidden=true;if(drop)setMode(drop);else if(mode==='float'&&S.x!=null){const r=dock.getBoundingClientRect();S.x=r.left;S.y=r.top;S.pref='float';narrow()?S.awayN='float':S.away='float';keep()}drop=''});
 for(const h of $$('.rs'))drag(h,()=>{const r=dock.getBoundingClientRect(),L=/tl|bl/.test(h.className),T=/ tl| tr/.test(h.className);return ev=>{S.w=clamp(L?r.right-ev.clientX:ev.clientX-r.left,minW(),vw()-16);dock.style.width=S.w+'px';S.x=L?r.right-S.w:r.left;S.y=T?r.bottom-dock.offsetHeight:r.top;place()}},keep);
-const grow=(x,y)=>{const left=isPinned()?toc.offsetWidth:0;if(mode==='left'||mode==='right'){const d=mode==='left'?x-left:innerWidth-x;narrow()?S.swN=clamp(d,200,vw()*.62):S.sw=Math.max(210,d)}const b=$('.dkbar').offsetHeight;if(mode==='top')S.bh=y-b;if(mode==='bottom')S.bh=innerHeight-y-b;if(S.bh)S.bh=Math.max(200,S.bh);place()};
+const grow=(x,y)=>{if(mode==='left'||mode==='right'){const d=mode==='left'?x-inset('--tp'):innerWidth-inset('--tq')-x;narrow()?S.swN=clamp(d,200,vw()*.62):S.sw=Math.max(210,d)}const b=$('.dkbar').offsetHeight;if(mode==='top')S.bh=y-b;if(mode==='bottom')S.bh=innerHeight-y-b;if(S.bh)S.bh=Math.max(200,S.bh);place()};
 drag($('#dkrs'),()=>ev=>grow(ev.clientX,ev.clientY),keep);
 $('#dkrs').addEventListener('keydown',e=>{const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(!d)return;e.preventDefault();const r=dock.getBoundingClientRect();grow((mode==='left'?r.right:r.left)+d[0],(mode==='top'?r.bottom:r.top)+d[1]);keep()});
 
 /* ---------- what's playing: chapter in the contents, line in the transcripts */
 const label=t=>{const i=secs.findIndex(s=>s.dataset.a&&t>=+s.dataset.a&&t<+s.dataset.b);$('#dkt').textContent=clock(t)+(i<0?'':'  '+$('span',links[i]).textContent);nowb.textContent=clock(t);
- if(tocNow!==i){if(links[tocNow])links[tocNow].classList.remove('on');if(links[i])links[i].classList.add('on');for(const d of dots)d.forEach((b,j)=>b.classList.toggle('live',j===i));tocNow=i}};
+ if(tocNow!==i){marks(tocNow,a=>a.classList.remove('on'));marks(i,a=>a.classList.add('on'));for(const d of dots)d.forEach((b,j)=>b.classList.toggle('live',j===i));tocNow=i}};
 const ui=()=>{const live=began||tries||!msg.hidden||state===3;$('.play').hidden=canPlay&&!!live;nowb.hidden=!live;for(const b of [nowb,$('#dkplay')])b.classList.toggle('on',state===1||state===3);root.classList.toggle('playing',state===1);home.classList.toggle('empty',mode!=='page'||slot!==home)};
 let twin=null;
 const fillLines=()=>{if(twin)return;twin=new Map();const f=document.createDocumentFragment();for(const l of lines){const p=document.createElement('p'),a=$('a',l.p).cloneNode(true),s=document.createElement('span');s.textContent=l.text;p.append(a,s);p.onclick=e=>{if(!e.target.closest('a')&&!String(getSelection()))a.click()};twin.set(l,p);f.append(p)}dktr.append(f);if(lineNow)twin.get(lineNow).classList.add('now')};

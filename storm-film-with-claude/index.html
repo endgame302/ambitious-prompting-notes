@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
 <link rel="stylesheet" href="style.css">
-<script>try{if(localStorage.getItem('swc-toc')==='off')document.documentElement.classList.remove('pin');const w=+localStorage.getItem('swc-tocw');if(w)document.documentElement.style.setProperty('--tocw',w+'px')}catch(e){}</script>
+<script>try{if(localStorage.getItem('swc-toc')==='off')document.documentElement.classList.remove('pin');else if(localStorage.getItem('swc-side')==='right')document.documentElement.classList.add('right');const w=+localStorage.getItem('swc-tocw');if(w)document.documentElement.style.setProperty('--tocw',w+'px')}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the notes</a>
@@ -20,11 +20,12 @@
 <nav id="toc" aria-label="Contents">
   <div class="tochead"><a href="#top">Storm film</a><button id="tochide" type="button">Hide</button></div>
   <div class="toclist"><ol><li><a href="#start"><b></b><span>The storm</span><time>0:00</time></a></li><li class=st><a href="#check"><b>1</b><span>Check the computer</span><time>1:04</time></a></li><li class=st><a href="#plan"><b>2</b><span>Make a plan</span><time>2:13</time></a></li><li><a href="#car"><b></b><span>The car that failed</span><time>3:34</time></a></li><li class=st><a href="#real"><b>3</b><span>Start from real things</span><time>5:06</time></a></li><li class=st><a href="#fakes"><b>4</b><span>Fix what looks fake</span><time>6:35</time></a></li><li class=st><a href="#move"><b>5</b><span>Test the movement</span><time>7:57</time></a></li><li class=st><a href="#render"><b>6</b><span>Render at night</span><time>9:34</time></a></li><li class=st><a href="#sound"><b>7</b><span>Add the sound</span><time>11:02</time></a></li><li><a href="#skill"><b></b><span>Use the skill</span><time>11:48</time></a></li><li><a href="#finished"><b></b><span>The finished film</span><time>13:00</time></a></li><li><a href="#remember"><b></b><span>What to remember</span><time>13:42</time></a></li></ol><p>Look it up</p><ol><li><a href="#ideas"><b></b><span>Ideas to think over</span></a></li><li><a href="#fixes"><b></b><span>What went wrong, and the fix</span></a></li><li><a href="#prompts"><b></b><span>All the prompts</span></a></li><li><a href="#checklist"><b></b><span>Checklist</span></a></li><li><a href="#glossary"><b></b><span>Glossary</span></a></li><li><a href="#transcript"><b></b><span>Transcript</span></a></li><li><a href="#sources"><b></b><span>Sources</span></a></li></ol></div>
-  <div class="tocfoot">
-    <div class="seg" role="group" aria-label="Which side the rail is on"><span>Rail</span><button type="button" data-rail="left">Left</button><button type="button" data-rail="right">Right</button><button type="button" data-rail="both">Both</button></div>
-    <label for="hov"><input type="checkbox" id="hov" checked> <span>Hover it to open contents</span></label>
-    <div class="nw"><label for="nw">Notes width</label><input id="nw" type="range" min="0" max="100" value="100"></div>
-  </div>
+  <details class="tocfoot" id="ly"><summary><i class="ic left" aria-hidden="true"></i>Page layout</summary>
+    <div class="seg sd" role="group" aria-label="Contents beside the notes"><span>Contents beside the notes</span><div><button type="button" data-side="left">Left</button><button type="button" data-side="right">Right</button><button type="button" data-side="both">Both</button></div></div>
+    <div class="seg hv" role="group" aria-label="When you point at the rail, contents open"><span>Point at the rail: contents open</span><div><button type="button" data-hover="over">On top</button><button type="button" data-hover="room">Beside</button><button type="button" data-hover="off">Not</button></div></div>
+    <div class="seg" role="group" aria-label="Which side the rail is on"><span>Rail</span><div><button type="button" data-rail="left">Left</button><button type="button" data-rail="right">Right</button><button type="button" data-rail="both">Both</button></div></div>
+    <div class="nw"><label for="nw">Width of the notes</label><input id="nw" type="range" min="0" max="100" value="100"></div>
+  </details>
   <div class="grip" id="tocgrip" role="separator" aria-orientation="vertical" aria-label="Resize contents" tabindex="0"></div>
 </nav>
 <div class="edge" data-side="left" aria-hidden="true"></div>
@@ -32,7 +33,7 @@
 <div class="rail" data-side="left" aria-hidden="true"></div>
 <div class="rail" data-side="right" aria-hidden="true"></div>
 <div class="wd" aria-hidden="true" title="Pull to change the width of the notes. Double-click: edge to edge"></div>
-<div class="wd" aria-hidden="true" title="Pull to change the width of the notes. Double-click: edge to edge"></div>
+<div class="wd r" aria-hidden="true" title="Pull to change the width of the notes. Double-click: edge to edge"></div>
 
 <div id="bar">
   <button id="tocbtn" type="button" aria-controls="toc" aria-expanded="false"><i class="ic list" aria-hidden="true"></i><span>Contents</span></button>
